@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>创刊号：Shibarium 首笔 x402 结算，交易量降温但巨头继续进场 · x402 Agent 付费日报</title><meta name="description" content="今天 x402 生态三条线：新链继续接入——Shibarium 完成首笔 x402 结算（12-16）、TRON 与 Cardano 绑定相继落地；协议层 clearing 清算方案合并进规范，解决逐笔上链的成本问题；但真实交易量在降温，近 30 天 $4.2M、较前 30 天 $17.5M 大幅回落，Base 仍占近七成。巨头侧 AWS AgentCore 与 Stripe 的 Agent 支付产品继续推进。">
+<meta property="og:title" content="创刊号：Shibarium 首笔 x402 结算，交易量降温但巨头继续进场 · x402 Agent 付费日报"><meta property="og:description" content="今天 x402 生态三条线：新链继续接入——Shibarium 完成首笔 x402 结算（12-16）、TRON 与 Cardano 绑定相继落地；协议层 clearing 清算方案合并进规范，解决逐笔上链的成本问题；但真实交易量在降温，近 30 天 $4.2M、较前 30 天 $17.5M 大幅回落，Base 仍占近七成。巨头侧 AWS AgentCore 与 Stripe 的 Agent 支付产品继续推进。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>创刊号：Shibarium 首笔 x402 结算，交易量降温但巨头继续进场</h2><span class="date">2026-12-16 · 第 1 期 · 10 条</span></div>
+<p class="intro">今天 x402 生态三条线：新链继续接入——Shibarium 完成首笔 x402 结算（12-16）、TRON 与 Cardano 绑定相继落地；协议层 clearing 清算方案合并进规范，解决逐笔上链的成本问题；但真实交易量在降温，近 30 天 $4.2M、较前 30 天 $17.5M 大幅回落，Base 仍占近七成。巨头侧 AWS AgentCore 与 Stripe 的 Agent 支付产品继续推进。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">新链上线</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. Shibarium 完成首笔 x402 支付，facilitator 代付 gas</h3><p>12 月 16 日 Shibarium 上 x402 支付轨道上线并完成首笔结算：付款方签名发送 0.01 WBONE，facilitator 以 BONE 代付约 0.0001 BONE 手续费。支持 USDC、USDT、DAI、SHIB、TREAT、WBONE 按请求付费，每种代币一次 Permit2 授权，发送方无需账户、API Key 和 gas。代码已开源可自建 facilitator。</p>
+<div class="meta"><b>影响：</b> x402 扩到 meme 生态 L2，免 gas 按次付费成新卖点</div>
+<div class="foot"><span>来源：The Bull Signal（12-16）</span><a class="go" href="https://thebullsignal.com/news/shiba-inus-shibarium-settles-its-first-x402-payment-as-ai-agent-rails-go-live/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">协议更新</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. clearing 清算方案合并进 x402 规范（Base 绑定）</h3><p>12 月 12 日 x402 Foundation 将新支付方案 clearing 合并进协议规范，并附 Base 主网与 Base Sepolia 绑定。思路是 Agent 一次存入 USDC、链下运营商为每笔付款联署、每周期只在 Base 上提交一笔净额结算，避免一次请求一笔链上交易。</p>
+<div class="meta"><b>影响：</b> 微支付成本结构改变：从逐笔上链到周期净额清算</div>
+<div class="foot"><span>来源：true402 x402 新闻（12-12）</span><a class="go" href="https://true402.dev/news" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">协议更新</span><span class="hot">热度 ★★★★</span></div>
+<h3>3. TRON 绑定进入 x402 规范：exact 方案支持 TRC-20</h3><p>12 月 8 日 x402 Foundation 合并 TRON 绑定，exact 方案可用两种方式转移固定金额 TRC-20，默认 tip3009；主网标识 tron:728126428，含 Nile、Shasta 测试网。TRON 的 USDT 存量若接入 Agent 付费，想象空间不小。</p>
+<div class="meta"><b>影响：</b> x402 覆盖面扩到 TRON 生态与 USDT 流量</div>
+<div class="foot"><span>来源：true402 x402 新闻（12-08）</span><a class="go" href="https://true402.dev/news" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新链上线</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. Cardano x402 facilitator 主网上线，门槛约 1 ADA</h3><p>12 月 10 日 Cardano Foundation 确认 x402 facilitator 在 Cardano 主网运行：API 或付费内容可按请求向 Agent 收 ADA，无需账户和 API Key，facilitator 只验证和提交、不托管资金。注意买方自付网络费，且输出最小余额接近 1 ADA，小额支付摩擦明显；也支持美元锚定代币 USDM 定价。</p>
+<div class="meta"><b>影响：</b> 新链接入但最小余额门槛高，微支付体验待优化</div>
+<div class="foot"><span>来源：Pioneer Web3（12-10）</span><a class="go" href="https://pioneerweb3.com/2026/12/10/cardanos-x402-facilitator-goes-live-for-ai-agent-payments-with-a-floor-near-1-ada/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. AgentPay402 接入比特币闪电网络：Claude/Muse 里按次买数据</h3><p>12 月 14 日 x402 Inc. 发布 AgentPay402 MCP alpha 更新，在 Claude 与 Muse 对话中可用比特币闪电网络（L402 / lnbtc）为 API 数据按次付费，此前已支持 Base、Solana USDC 与 Polygon JPYC。实测 7 个服务中确认 1–50 sats 付款并取回数据；默认限额单笔 150 sats、24 小时 1,500 sats。</p>
+<div class="meta"><b>影响：</b> x402 与 L402 两条机器支付路线开始互通</div>
+<div class="foot"><span>来源：AI.info（12-14）</span><a class="go" href="https://AI.INFO/news/agentpay402-alpha-lightning-payments-claude-muse" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★★★</span></div>
+<h3>6. 交易量降温：近 30 天 $4.2M，前 30 天 $17.5M</h3><p>DefiLlama 统计至 12 月 15 日：x402 近 30 天支付量 $4.2M，远低于此前 30 天的 $17.5M；Base 占 67.7%（$2.8M），Arc 24.1%，Solana 7.7%。自 2025 年 5 月以来累计结算 $55.7M，最忙一周是 11 月 2 日当周的 $11.2M。热度退潮后，真实需求成色是接下来要盯的。</p>
+<div class="meta"><b>影响：</b> 量能回落明显，Base 一家独大格局未变</div>
+<div class="foot"><span>来源：Castle Labs 研究（数据至 12-15）</span><a class="go" href="https://castlelabs.io/research/topics/ai" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">融资</span><span class="hot">热度 ★★★</span></div>
+<h3>7. X Pay 完成超 $3M 战略融资，做 x402 按次付费层</h3><p>12 月 12 日 X Pay 宣布完成超 300 万美元战略轮（UOB Venture Management 与 Everwood Capital 领投），基于 x402 为 AI 软件提供稳定币按请求付费，带单次限额与滚动预算防失控。其支付服务器 9 月上 Base、10 月扩 BNB Chain，融资后计划扩到 Solana。</p>
+<div class="meta"><b>影响：</b> 资本继续押注 Agent 付费基础设施</div>
+<div class="foot"><span>来源：Bitcoins News（12-13）</span><a class="go" href="https://bitcoinsnews.com/x-pay-raises-over-3-million-usd-to-power-pay-per-request-ai-agent-payments-111396" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★</span></div>
+<h3>8. AWS AgentCore 支付：Agent 用 USDC 在 Base 上买 API/MCP 服务</h3><p>AWS Bedrock AgentCore 支付基于 x402 + Coinbase 钱包基础设施，开发者可设支付钱包与消费限额，让 Agent 自主购买付费 API、MCP 服务器与在线内容；AgentCore Gateway 已连接 Coinbase x402 Bazaar（10,000+ 按次付费端点）。该服务 5 月预览、8 月 GA，Coinbase 称 x402 累计处理超 1 亿笔支付、99% 以上为 USDC。</p>
+<div class="meta"><b>影响：</b> 云巨头把 x402 做成 Agent 标准能力</div>
+<div class="foot"><span>来源：Base Daily News（12-11）</span><a class="go" href="https://basedaily.news/article/base/aws-enables-ai-agents-make-usdc-payments-base-through" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★</span></div>
+<h3>9. Stripe 推出 Agent 捐赠与稳定币结算，机器支付双线布局</h3><p>12 月 15 日 Stripe 宣布面向非营利组织的新功能：捐赠者可通过 AI Agent 捐款、覆盖手续费、稳定币结算与自动税务披露。Stripe 同时支持 x402（Base 上 USDC）并与 Tempo 推 Machine Payments Protocol，卡支付与稳定币两条 Agent 付费路线都在押。</p>
+<div class="meta"><b>影响：</b> 支付巨头不站队，x402 与自有协议并行</div>
+<div class="foot"><span>来源：SaaS Week 2026-51（12-16）</span><a class="go" href="https://saassoftware.org/news/week/2026-51/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">协议更新</span><span class="hot">热度 ★★★</span></div>
+<h3>10. SDK 2.33：Solana exact 方案支持多收款方分账</h3><p>12 月 1 日 x402 TypeScript/Go SDK 2.33.0 与 Python 2.30.0 发布，Solana exact 方案支持一笔报价拆分给 payTo 加最多 8 个收款方，facilitator 可选启用；12 月 3 日 EVM upto 方案的 EIP-3009 路径合并（签一次上限、按量扣费、余款退回），尚未进正式版。</p>
+<div class="meta"><b>影响：</b> 分账与按量扣费补齐复杂商业场景</div>
+<div class="foot"><span>来源：PayAPI Market x402 动态（12-06 更新）</span><a class="go" href="https://medium.com/@chetparker/whats-new-in-x402-and-how-to-hire-an-agent-payapi-market-a3542dbedd82" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">说明：交易量数据来自 DefiLlama 对已知 facilitator 的链上统计，不含未收录的 facilitator；协议草案与已合并规范已在条目中区分。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。</div></footer>
+</body></html>
