@@ -72,7 +72,7 @@ def page(title, desc, body, prefix=""):
 <nav><a href="{prefix}index.html">今日一期</a><a href="{prefix}archive.html">往期归档</a><a href="{prefix}feed.xml">RSS</a></nav>
 </div></header>
 {body}
-<footer><div class="wrap">{esc(site['footer'])}<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。</div></footer>
+<footer><div class="wrap">{esc(site['footer'])}<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
 </body></html>"""
 
 def card(it, i):
