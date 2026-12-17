@@ -128,4 +128,13 @@ items_xml = "\n".join(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
     f"<title>{esc(site['name'])}</title><link>https://{site['domain']}/</link>"
     f"<description>{esc(site['lead'])}</description>{items_xml}</channel></rss>", encoding="utf-8")
+
+urls = [f"https://{site['domain']}/", f"https://{site['domain']}/archive.html"] + \
+    [f"https://{site['domain']}/issues/{i['date']}.html" for i in issues]
+sm = "\n".join(f"<url><loc>{u}</loc></url>" for u in urls)
+(ROOT / "sitemap.xml").write_text(
+    f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>',
+    encoding="utf-8")
+(ROOT / "robots.txt").write_text(
+    f"User-agent: *\nAllow: /\nSitemap: https://{site['domain']}/sitemap.xml\n", encoding="utf-8")
 print(f"built {site['domain']}: {len(issues)} issues, {total_items} items")
