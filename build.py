@@ -73,7 +73,7 @@ def page(title, desc, body, prefix=""):
 </div></header>
 {body}
 <footer><div class="wrap">{esc(site['footer'])}<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
-</body></html>"""
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}}'></script></body></html>"""
 
 def card(it, i):
     return f"""<article class="card">
