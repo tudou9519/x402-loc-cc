@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>x402 Agent 付费日报 · 创刊号：Shibarium 首笔 x402 结算，交易量降温但巨头继续进场</title><meta name="description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
-<meta property="og:title" content="x402 Agent 付费日报 · 创刊号：Shibarium 首笔 x402 结算，交易量降温但巨头继续进场"><meta property="og:description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
+<title>x402 Agent 付费日报 · 量能被拆穿：x402 两周 370 万笔，剔除竞赛与循环只剩 $5.8 万</title><meta name="description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
+<meta property="og:title" content="x402 Agent 付费日报 · 量能被拆穿：x402 两周 370 万笔，剔除竞赛与循环只剩 $5.8 万"><meta property="og:description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
 <style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
@@ -59,74 +59,56 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);fon
 <span class="kicker">AGENT PAYMENTS DAILY</span>
 <h1>AI Agent 开始自己付钱<br><span class="hl">x402 付费协议</span>日报</h1><p class="lead">每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。</p>
 <div class="stats">
-<div class="stat"><b>1</b><span>已发布期数</span></div>
-<div class="stat"><b>10</b><span>累计收录条目</span></div>
-<div class="stat"><b>2026-12-16</b><span>最新一期</span></div>
+<div class="stat"><b>2</b><span>已发布期数</span></div>
+<div class="stat"><b>17</b><span>累计收录条目</span></div>
+<div class="stat"><b>2026-12-17</b><span>最新一期</span></div>
 <div class="stat"><b>每日更新</b><span>北京时间上午发布</span></div>
 </div></div></section><section class="wrap">
-<div class="issue-head"><h2>创刊号：Shibarium 首笔 x402 结算，交易量降温但巨头继续进场</h2><span class="date">2026-12-16 · 第 1 期 · 10 条</span></div>
-<p class="intro">今天 x402 生态三条线：新链继续接入——Shibarium 完成首笔 x402 结算（12-16）、TRON 与 Cardano 绑定相继落地；协议层 clearing 清算方案合并进规范，解决逐笔上链的成本问题；但真实交易量在降温，近 30 天 $4.2M、较前 30 天 $17.5M 大幅回落，Base 仍占近七成。巨头侧 AWS AgentCore 与 Stripe 的 Agent 支付产品继续推进。</p>
+<div class="issue-head"><h2>量能被拆穿：x402 两周 370 万笔，剔除竞赛与循环只剩 $5.8 万</h2><span class="date">2026-12-17 · 第 2 期 · 7 条</span></div>
+<p class="intro">过去 24 小时没有新的协议大版本或巨头接入，真正的热点是数据被认真拆了一遍：C Research 12 月 16 日发布 Base 链上逐笔统计，x402 两周 370 万笔支付里一个竞赛收款方占 55%、一个循环付款方占金额一半，剔除后只剩约 $5.8 万。另一边钱还在进场：Coinflow 宣布 $42M 战略轮做稳定币结算，Prava 把 Mastercard Agent Pay 接进 Agent 支付栈。今天只收 7 条核实过的，不拿旧闻凑数。</p>
 <div class="grid"><article class="card">
-<div class="top"><span class="tag">新链上线</span><span class="hot">热度 ★★★★★</span></div>
-<h3>1. Shibarium 完成首笔 x402 支付，facilitator 代付 gas</h3><p>12 月 16 日 Shibarium 上 x402 支付轨道上线并完成首笔结算：付款方签名发送 0.01 WBONE，facilitator 以 BONE 代付约 0.0001 BONE 手续费。支持 USDC、USDT、DAI、SHIB、TREAT、WBONE 按请求付费，每种代币一次 Permit2 授权，发送方无需账户、API Key 和 gas。代码已开源可自建 facilitator。</p>
-<div class="meta"><b>影响：</b> x402 扩到 meme 生态 L2，免 gas 按次付费成新卖点</div>
-<div class="foot"><span>来源：The Bull Signal（12-16）</span><a class="go" href="https://thebullsignal.com/news/shiba-inus-shibarium-settles-its-first-x402-payment-as-ai-agent-rails-go-live/" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">协议更新</span><span class="hot">热度 ★★★★★</span></div>
-<h3>2. clearing 清算方案合并进 x402 规范（Base 绑定）</h3><p>12 月 12 日 x402 Foundation 将新支付方案 clearing 合并进协议规范，并附 Base 主网与 Base Sepolia 绑定。思路是 Agent 一次存入 USDC、链下运营商为每笔付款联署、每周期只在 Base 上提交一笔净额结算，避免一次请求一笔链上交易。</p>
-<div class="meta"><b>影响：</b> 微支付成本结构改变：从逐笔上链到周期净额清算</div>
-<div class="foot"><span>来源：true402 x402 新闻（12-12）</span><a class="go" href="https://true402.dev/news" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">协议更新</span><span class="hot">热度 ★★★★</span></div>
-<h3>3. TRON 绑定进入 x402 规范：exact 方案支持 TRC-20</h3><p>12 月 8 日 x402 Foundation 合并 TRON 绑定，exact 方案可用两种方式转移固定金额 TRC-20，默认 tip3009；主网标识 tron:728126428，含 Nile、Shasta 测试网。TRON 的 USDT 存量若接入 Agent 付费，想象空间不小。</p>
-<div class="meta"><b>影响：</b> x402 覆盖面扩到 TRON 生态与 USDT 流量</div>
-<div class="foot"><span>来源：true402 x402 新闻（12-08）</span><a class="go" href="https://true402.dev/news" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">新链上线</span><span class="hot">热度 ★★★★</span></div>
-<h3>4. Cardano x402 facilitator 主网上线，门槛约 1 ADA</h3><p>12 月 10 日 Cardano Foundation 确认 x402 facilitator 在 Cardano 主网运行：API 或付费内容可按请求向 Agent 收 ADA，无需账户和 API Key，facilitator 只验证和提交、不托管资金。注意买方自付网络费，且输出最小余额接近 1 ADA，小额支付摩擦明显；也支持美元锚定代币 USDM 定价。</p>
-<div class="meta"><b>影响：</b> 新链接入但最小余额门槛高，微支付体验待优化</div>
-<div class="foot"><span>来源：Pioneer Web3（12-10）</span><a class="go" href="https://pioneerweb3.com/2026/12/10/cardanos-x402-facilitator-goes-live-for-ai-agent-payments-with-a-floor-near-1-ada/" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★★</span></div>
-<h3>5. AgentPay402 接入比特币闪电网络：Claude/Muse 里按次买数据</h3><p>12 月 14 日 x402 Inc. 发布 AgentPay402 MCP alpha 更新，在 Claude 与 Muse 对话中可用比特币闪电网络（L402 / lnbtc）为 API 数据按次付费，此前已支持 Base、Solana USDC 与 Polygon JPYC。实测 7 个服务中确认 1–50 sats 付款并取回数据；默认限额单笔 150 sats、24 小时 1,500 sats。</p>
-<div class="meta"><b>影响：</b> x402 与 L402 两条机器支付路线开始互通</div>
-<div class="foot"><span>来源：AI.info（12-14）</span><a class="go" href="https://AI.INFO/news/agentpay402-alpha-lightning-payments-claude-muse" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
 <div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★★★</span></div>
-<h3>6. 交易量降温：近 30 天 $4.2M，前 30 天 $17.5M</h3><p>DefiLlama 统计至 12 月 15 日：x402 近 30 天支付量 $4.2M，远低于此前 30 天的 $17.5M；Base 占 67.7%（$2.8M），Arc 24.1%，Solana 7.7%。自 2025 年 5 月以来累计结算 $55.7M，最忙一周是 11 月 2 日当周的 $11.2M。热度退潮后，真实需求成色是接下来要盯的。</p>
-<div class="meta"><b>影响：</b> 量能回落明显，Base 一家独大格局未变</div>
-<div class="foot"><span>来源：Castle Labs 研究（数据至 12-15）</span><a class="go" href="https://castlelabs.io/research/topics/ai" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>1. C Research 拆账：x402 两周 370 万笔，剔除竞赛与循环只剩 $58,207</h3><p>12 月 16 日 C Research 发布逐笔统计：12 月 2–15 日 Base 上 x402 共 3,704,473 笔、$737,857，中位数仅 1.85 美分。做积分竞赛的 AX1 一家收走 55.3% 的笔数；一个付款方的资金循环占金额 50.0%（$368,760，12 月 8 日起停止）；另有两笔各 $100,000 用途不明。按五条规则剔除自付、竞赛、循环、少买家收款方与返款对子后，剩 830,077 笔、$58,207（金额的 7.9%，约 $4,158/天）。78.8% 的付款方只付过一个收款方。研究同时强调：剩余部分也含真人程序与卖家自测，不能读成 AI 真实需求占比。</p>
+<div class="meta"><b>影响：</b> 与昨日 DefiLlama 口径互证：量能大头是激励与循环，真实付费需求仍小</div>
+<div class="foot"><span>来源：C Research（12-16）</span><a class="go" href="https://cresearch.jp/en/research/world-003-x402-payments-2026-12" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
-<div class="top"><span class="tag">融资</span><span class="hot">热度 ★★★</span></div>
-<h3>7. X Pay 完成超 $3M 战略融资，做 x402 按次付费层</h3><p>12 月 12 日 X Pay 宣布完成超 300 万美元战略轮（UOB Venture Management 与 Everwood Capital 领投），基于 x402 为 AI 软件提供稳定币按请求付费，带单次限额与滚动预算防失控。其支付服务器 9 月上 Base、10 月扩 BNB Chain，融资后计划扩到 Solana。</p>
-<div class="meta"><b>影响：</b> 资本继续押注 Agent 付费基础设施</div>
-<div class="foot"><span>来源：Bitcoins News（12-13）</span><a class="go" href="https://bitcoinsnews.com/x-pay-raises-over-3-million-usd-to-power-pay-per-request-ai-agent-payments-111396" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">融资</span><span class="hot">热度 ★★★★</span></div>
+<h3>2. Coinflow 宣布 $42M 战略轮：卡与电汇收款、稳定币近实时结算</h3><p>12 月 16 日 Coinflow 通过 Business Wire 宣布完成 $42M 战略轮，HSG 领投，Cohen Private Ventures、Lightspeed Faction 与老股东跟投，累计融资超 $70M；据 Fortune 报道该轮 7 月已交割、估值超 $5 亿（公司公告未披露估值）。其模式是商家照常用卡/电汇收款，后台用稳定币基础设施近实时结算，正对 Agent 秒级下单、商家却要等数天到账的错位。公司自报 10 月年化支付与出款量超 $12B、月量同比 18 倍，未经独立审计。资金用于扩美国、欧洲、亚洲。</p>
+<div class="meta"><b>影响：</b> 资本押注从 Agent 结账层转向结算层，稳定币做后台管道</div>
+<div class="foot"><span>来源：Business Wire / Morningstar（12-16）</span><a class="go" href="https://www.morningstar.com/news/business-wire/20261216506929/coinflow-raises-42m-strategic-round-as-it-expands-global-payments-infrastructure" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
 <div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★</span></div>
-<h3>8. AWS AgentCore 支付：Agent 用 USDC 在 Base 上买 API/MCP 服务</h3><p>AWS Bedrock AgentCore 支付基于 x402 + Coinbase 钱包基础设施，开发者可设支付钱包与消费限额，让 Agent 自主购买付费 API、MCP 服务器与在线内容；AgentCore Gateway 已连接 Coinbase x402 Bazaar（10,000+ 按次付费端点）。该服务 5 月预览、8 月 GA，Coinbase 称 x402 累计处理超 1 亿笔支付、99% 以上为 USDC。</p>
-<div class="meta"><b>影响：</b> 云巨头把 x402 做成 Agent 标准能力</div>
-<div class="foot"><span>来源：Base Daily News（12-11）</span><a class="go" href="https://basedaily.news/article/base/aws-enables-ai-agents-make-usdc-payments-base-through" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>3. Prava 接入 Mastercard Agent Pay：每笔 Agent 购买绑定可验证意图记录</h3><p>12 月 15 日 Prava 宣布接入 Mastercard Agent Pay，先在美国向合格客户开放（受发卡行参与与网络可用性限制，后续扩亚太）。AI 购物、出行、礼宾类应用可通过其 API/SDK 让 Agent 代用户完成 Mastercard 付款：代币化凭证不暴露真实卡号，用户逐笔批准或预设商家/金额/频次/期限限额，Verifiable Intent 生成防篡改记录，把用户身份、指令与最终购买绑定。公告未披露发卡行、商家名单与交易量，属厂商自述、未经独立评估。</p>
+<div class="meta"><b>影响：</b> 卡网络路线补上授权证据层，与 x402 的免账户路线形成对照</div>
+<div class="foot"><span>来源：Prava 官方（12-15）</span><a class="go" href="https://www.prava.space/blog/prava-integrates-mastercard-agent-pay" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
-<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★</span></div>
-<h3>9. Stripe 推出 Agent 捐赠与稳定币结算，机器支付双线布局</h3><p>12 月 15 日 Stripe 宣布面向非营利组织的新功能：捐赠者可通过 AI Agent 捐款、覆盖手续费、稳定币结算与自动税务披露。Stripe 同时支持 x402（Base 上 USDC）并与 Tempo 推 Machine Payments Protocol，卡支付与稳定币两条 Agent 付费路线都在押。</p>
-<div class="meta"><b>影响：</b> 支付巨头不站队，x402 与自有协议并行</div>
-<div class="foot"><span>来源：SaaS Week 2026-51（12-16）</span><a class="go" href="https://saassoftware.org/news/week/2026-51/" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★</span></div>
+<h3>4. 付费端点目录快照：98,607 个 x402 端点，45,653 个验证可付</h3><p>据 Script Master Labs 12 月 16 日的 x402 Daily 目录快照（07:10 UTC）：全网收录 98,607 个付费端点，其中 45,653 个验证可实际付款，2,444 个运营方、8 条支付轨道，验证数较 12 月 15 日 +188。端点供给增长快于真实付费需求（见今日头条拆账），目录数字是单一来源口径、未经第三方复核，适合看供给侧趋势、不适合当需求证据。</p>
+<div class="meta"><b>影响：</b> 供给侧膨胀、需求侧待证，端点数与交易量要分开看</div>
+<div class="foot"><span>来源：Script Master Labs（12-16）</span><a class="go" href="https://scriptmasterlabs.com/402-daily" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
-<div class="top"><span class="tag">协议更新</span><span class="hot">热度 ★★★</span></div>
-<h3>10. SDK 2.33：Solana exact 方案支持多收款方分账</h3><p>12 月 1 日 x402 TypeScript/Go SDK 2.33.0 与 Python 2.30.0 发布，Solana exact 方案支持一笔报价拆分给 payTo 加最多 8 个收款方，facilitator 可选启用；12 月 3 日 EVM upto 方案的 EIP-3009 路径合并（签一次上限、按量扣费、余款退回），尚未进正式版。</p>
-<div class="meta"><b>影响：</b> 分账与按量扣费补齐复杂商业场景</div>
-<div class="foot"><span>来源：PayAPI Market x402 动态（12-06 更新）</span><a class="go" href="https://medium.com/@chetparker/whats-new-in-x402-and-how-to-hire-an-agent-payapi-market-a3542dbedd82" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★</span></div>
+<h3>5. 主库无新版，生态补工具：跨 facilitator 搜卖家、付款前验报价</h3><p>Lumière 的 x402 Daily（12 月 15 日刊、12 月 16 日发布）记录：主 x402 库当天无新版本，新项目集中在发现与风控——nirholas/x402-bazaar 跨 facilitator 合并搜索付费 API 与 MCP 工具，x402verify 在 Agent 付款前用独立观察者核对支付请求，另有按次付费的安全/数据 API 与本地 x402 测试台（付费墙服务器+模拟 facilitator+付款客户端一体的 Go 程序）。卖家发现与报价验证，正是 C Research 数据里暴露的信任缺口。</p>
+<div class="meta"><b>影响：</b> 生态重心从协议本身转向发现、验证与测试工具</div>
+<div class="foot"><span>来源：Lumière x402 Daily（12-16）</span><a class="go" href="https://lumierepaycheck.org/briefs/x402-daily-december-15-tools-for-finding-and-checking-sellers" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★</span></div>
+<h3>6. Crypto APIs 推 x402 买方 SDK 与 MCP 工具：限额在授权层强制</h3><p>12 月 16 日 Crypto APIs 在 dev.to 发布 x402 买方方案（厂商自述）：Agent 钱包设单笔/日/月限额与白名单，API 返回 402 后先向授权服务核限额再本地签名重试，私钥不离开用户侧；提供 fetch 包装 SDK 与 MCP 工具 x402_pay / x402_discover，USDC 在 Base 或 Solana 结算。把限额放在模型之外的授权层，正是行业共识的安全做法。</p>
+<div class="meta"><b>影响：</b> Agent 钱包产品化：限额与白名单成为标配卖点</div>
+<div class="foot"><span>来源：Crypto APIs / dev.to（12-16）</span><a class="go" href="https://dev.to/cryptoapis/how-to-let-an-ai-agent-pay-for-apis-with-x402-3cac" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全</span><span class="hot">热度 ★★★</span></div>
+<h3>7. 安全提醒：402 响应是不可信输入，稳定币结算无拒付</h3><p>12 月 16 日 base58.io 的 x402 解析指出协议边界：x402 只规定钱怎么动，不规定 Agent 该不该付。402 响应里的金额与收款方由服务器决定、属不可信输入，真实限额必须放在模型之外（单笔上限、日预算、收款方白名单、超额人工批准）；Agent 签名密钥处于热环境；稳定币结算即最终、无信用卡式拒付。适合场景仍窄而真实：付费 API/数据、MCP 工具、出版商向爬虫按页收费。</p>
+<div class="meta"><b>影响：</b> 机会与风险同源：免账户越方便，授权层越不能省</div>
+<div class="foot"><span>来源：base58.io（12-16）</span><a class="go" href="https://base58.io/blog/agentic-payments-and-x402-how-ai-agents-pay-with-stablecoins" target="_blank" rel="noopener">原文直达 →</a></div>
 </article></div>
-<div class="note">说明：交易量数据来自 DefiLlama 对已知 facilitator 的链上统计，不含未收录的 facilitator；协议草案与已合并规范已在条目中区分。本站只做信息跟踪，不构成投资建议。</div>
+<div class="note">说明：C Research 口径为 Base 上已知 facilitator（245 个地址）发送的 USDC EIP-3009 支付，不含 Solana 等其他链与未收录 facilitator；链上记录无法区分付款方是 AI 还是人，剔除后剩余金额不等于真实 AI 需求。融资与交易量为公司自报口径的已注明。本站只做信息跟踪，不构成投资建议。</div>
 </section>
 <footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。</div></footer>
 </body></html>
