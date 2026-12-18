@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-18",
+ "no": 3,
+ "title": "Sui 把 x402 搬上主网：50+ API 按次付费，限额写进智能合约",
+ "intro": "过去 24 小时最热的一条是 Sui：12 月 17 日 Agent Payments 在主网进入公开 Beta，基于 x402 让 Agent 用 USDC 按次购买 50 多个 API 服务，总预算、单笔上限和到期时间由智能合约在链上强制执行——这是又一条公链把 x402 做成官方产品，而不只是社区 facilitator。另一边，卡网络继续扩围：Visa 把 Agentic Ready 验收计划扩到 CEMEA、50 多个参与方，Mastercard 与阿联酋 Wio Bank 宣布做该国首家全面 Agent 商务就绪银行（目标 2027 年一季度上线，尚未落地）。数据面依然冷静：Base 过去 24 小时 208,325 笔 x402 式签名支付里，只有 73 个付款钱包属于已注册 AI Agent。供给和巨头都在加速，真实 Agent 付费需求仍待证明。今天收 8 条，均在 24 小时窗口内核实。",
+ "note": "口径说明：Base 数据为 Agentic Finance Graph 按 EIP-3009 签名方式统计的链上支付，89% 为抽样中由已知 x402 facilitator 发送的比例，不等于全部是 AI Agent 付款；端点目录为 Script Master Labs 单一来源快照，未经第三方复核。Beta、计划中与已上线已在条目中区分。本站只做信息跟踪，不构成投资建议。",
+ "items": [
+  {
+   "name": "Sui Agent Payments 主网公开 Beta：x402 按次买 API，限额由合约强制",
+   "tag": "新链上线",
+   "score": "★★★★★",
+   "detail": "12 月 17 日 Sui 官方宣布 Agent Payments 在 Sui 主网进入公开 Beta（10 月 Basecamp 宣布、此前为测试网邀请制）。基于 x402 标准：用户用任意 Sui 钱包登录控制台、把 USDC 存入自托管金库，通过 MCP 服务器连接自己的 Agent 框架，并设定总预算、单笔上限与到期时间，智能合约在链上强制执行这些限额，用户可随时停止 Agent 或提回资金，无需逐笔批准、无需为每个服务单独开账户或买 API Key，每次付款有链上回执。首发目录 50 多个 API 服务，含 Qwen、DeepSeek 等模型的 LLM 推理按次调用。据 SuiWire 核查，服务目录 llms.txt 列出 54 个可付费服务，12 月 17 日上午公开结算流 24 分钟内有 25 笔主网 USDC 付款，含一笔 0.005 USDC 的 Workers AI 文本调用。官方未公布 Beta 结束时间。",
+   "meta": "公链官方下场做 x402 产品层：金库+限额合约是与裸 facilitator 的关键区别",
+   "source": "Sui 官方博客（12-17）",
+   "url": "https://www.sui.io/blog/sui-agent-payments-launches-on-sui-in-public-beta"
+  },
+  {
+   "name": "Base 24 小时数据：208,325 笔 x402 式支付，仅 73 个钱包是已注册 Agent",
+   "tag": "市场数据",
+   "score": "★★★★★",
+   "detail": "Agentic Finance Graph 12 月 18 日 00:17 UTC 更新的链上统计：截至 12 月 17 日 23:52 UTC 的 24 小时，Base 上 USDC 出现 208,325 笔以 x402 方式签名（EIP-3009、付款方签名他人提交）的支付，随机抽样 3,669 笔中 89.0% 由已知 x402 facilitator 发送；付款钱包共 8,317 个，其中属于已注册 AI Agent 的只有 73 个。注意这批支付金额合计 $2,383,904，但抽样中已知 facilitator 只承载金额的 0.4%——大额转账多是借同种签名做别的事，不能读成 x402 交易额。Coinbase x402 目录中 835 个卖家在 Base 收到钱，合计 $98,037；Solana 同期 1,815 笔、$77,602。作者强调：签名的是程序，不等于 AI Agent 在付款；未收录 facilitator 的支付不在内，标记量是下限。",
+   "meta": "与前两期拆账互证：笔数热闹、金额小、真 Agent 占比极低",
+   "source": "Agentic Finance Graph（12-18 更新）",
+   "url": "https://agenticfinancegraph.com/how-many-x402-payments-per-day"
+  },
+  {
+   "name": "Visa Agentic Ready 扩到 CEMEA：50 多个验收参与方加入测试",
+   "tag": "巨头接入",
+   "score": "★★★★",
+   "detail": "12 月 17 日 Visa 宣布把 Agentic Ready 计划扩到中东欧、中东和非洲（CEMEA）的验收生态，属 Visa Intelligent Commerce 的一部分：商户、支付服务商与收单机构加入共同框架，测试可信 Agent 发起的交易如何被识别、认证与处理。这一阶段以 50 多个区域验收参与方启动，全球伙伴包括 Adyen、Checkout.com、Fiserv、Global Payments、PayPal、Revolut 与 Stripe，区域名单含 Al Rajhi、QNB、Network International、Tap Payments 等；更多机构预计 2027 年内加入。这是继 11 月全球验收扩围（140 多个参与方、175 多家发卡行）后的区域落地，性质是准备与测试框架，不是已大规模上线的 Agent 结账量，Visa 未披露交易数据。",
+   "meta": "卡网络路线继续扩围：先把验收侧准备好，再谈 Agent 交易量",
+   "source": "Visa 中东新闻室（12-17）",
+   "url": "https://km.visamiddleeast.com/en_KM/about-visa/newsroom/press-releases/visa-agentic-ready-acceptance-cemea.html"
+  },
+  {
+   "name": "Wio Bank 联手 Mastercard：目标 2027 年一季度成阿联酋首家 Agent 就绪银行",
+   "tag": "巨头接入",
+   "score": "★★★★",
+   "detail": "12 月 17 日 Mastercard 与阿联酋 Wio Bank 宣布合作，目标是让 Wio 成为该国首家提供全面 Agent 商务能力的银行，集成开发进行中、计划 2027 年一季度末上线，尚未落地。规划能力包括：App 内开启 Payment Passkeys 并对含 Agent 发起的结账做生物识别认证、Agentic Controls（持卡人选择哪些 Agent 可代买、买什么、花多少）、带消费控制的一次性代币化虚拟卡，以及 Mastercard Verifiable Intent 与 Consumer Clarity——银行可拿到订单号之外的订单详情，核对持卡人到底授权 Agent 买了什么。Wio 持卡人此前已可建虚拟卡并设电商与 Agent 交易限额，2026 年初已自动加入 Mastercard 凭证目录并备好 Agent 代币。",
+   "meta": "授权证据层进银行 App：谁授权、买什么、花多少要能事后核对",
+   "source": "Mastercard EEMEA 新闻室（12-17）",
+   "url": "https://mastercardcontentexchange.com/news/eemea/en/newsroom/press-releases/en/2026/december/wio-to-stay-at-the-forefront-of-agentic-commerce-becoming-the-first-fully-agentic-commerce-ready-bank-in-the-uae/"
+  },
+  {
+   "name": "CloudWalk JIM.com 向 AI 购物 Agent 开放数万美国小店，Visa 完成实单演示",
+   "tag": "产品动态",
+   "score": "★★★★",
+   "detail": "12 月 17 日 CloudWalk 宣布，其面向独立卖家的 JIM.com 上、遍布美国 50 州的数万家小企业现可直接接受 AI 购物 Agent 的订单。每个店面默认对 AI 发现开放：发布结构化商家数据、llms.txt 机器可读指南，以及 Markdown 与 JSON 格式的实时商品与价格目录，Agent 无需抓取网页即可核对库存价格并在卖家站点结账，无需插件、SEO 或写代码。CloudWalk 用 Visa Intelligent Commerce 能力在旧金山一家花店演示了 Agent 驱动的真实买花结账；公司自报 JIM.com 内置 Agent 九个月完成超 260 万个任务（更新目录、建付款链接等），数字为厂商口径、未经独立审计。",
+   "meta": "小商家侧的 Agent 就绪：机器可读目录成标配，结账仍走卡网络代币",
+   "source": "CloudWalk / Business Wire（12-17）",
+   "url": "https://www.cloudwalk.io/newsroom/cloudwalks-jim-com-tops-2-6-million-ai-tasks-as-small-shops-open-to-ai-buyers"
+  },
+  {
+   "name": "Solid 完成 $6M 种子轮：给每个 Agent 自己的机器、账户与批准预算",
+   "tag": "融资",
+   "score": "★★★",
+   "detail": "12 月 17 日旧金山公司 Solid 宣布完成 600 万美元种子轮，Glasswing Ventures 与 Runa Capital 领投，OpenAI、Nvidia 等公司天使投资人参与，未披露估值。Solid 做端到端跑企业业务流程的自主 Agent，每个 Agent 有专属运行环境——自己的机器、自己的账户和批准的预算，组织可设护栏（例如营销放宽、财务付款需人工批准），并可调用 Codex、Claude Code 等第三方编码 Agent。资金用于扩 Agent 能力、基础设施与工程和前线部署团队。它不是支付协议公司，但卖点正是 Agent 付费的瓶颈：没有自己的账户和预算，Agent 每一步都要人开户或批付款。",
+   "meta": "资本押注 Agent 的账户与预算层，与 x402 的按次付费层互补",
+   "source": "SiliconANGLE（12-17）",
+   "url": "https://siliconangle.com/2026/12/17/business-automation-startup-solid-raises-6m-for-autonomous-ai-agents/"
+  },
+  {
+   "name": "端点目录快照更新：99,830 个付费端点，验证可付 46,643 个（单日 +990）",
+   "tag": "市场数据",
+   "score": "★★★",
+   "detail": "Script Master Labs 12 月 17 日 08:10 UTC 快照（较昨日一期为实质进展）：x402 付费端点目录 99,830 个，单日 +1,223；验证可实际付款 46,643 个，单日 +990；运营方 2,451 个，8 条支付轨道（Base USDC/EURC、Arc USDC、BNB Chain USDC、Solana USDC、XRPL、Xahau、MultiversX）。目录与验证可付之间的缺口扩大到 53,187 个——供给增长仍快于可付验证。单一来源口径、未经第三方复核，适合看供给侧趋势，不适合当需求证据；与今日 Base 数据对照，端点近十万、真 Agent 付款钱包两位数，冷热差距是当前生态最真实的写照。",
+   "meta": "供给膨胀未停，验证缺口同步扩大，需求侧仍是短板",
+   "source": "Script Master Labs（12-17）",
+   "url": "https://scriptmasterlabs.com/402-daily"
+  },
+  {
+   "name": "MCP 工具收费四条路线实测对比：Cloudflare、Zuplo、Stripe 与 Coinbase facilitator",
+   "tag": "产品动态",
+   "score": "★★★",
+   "detail": "12 月 17 日更新的开发者对比（逐项读了四家官方文档核实）：给 MCP 工具按次收费的主流方式是 x402——服务器对未付款调用回 HTTP 402 与价格，Agent 付 USDC 后重试、工具才运行。四条路线：Cloudflare Agents SDK 的 paidTool（适合跑在 Workers 的 MCP 服务器，几行代码、可混合免费与付费工具）；Zuplo x402 Payments 策略（适合已有 MCP 服务器或 API，网关配置、按工具定价、成功响应后才收款，Beta）；Stripe x402（每笔记为 PaymentIntent，美国业务除纽约州外可用、30 多国需申请，卡支付则走 MPP）；Coinbase CDP facilitator（底层结算层，验证免费、每月前 1,000 笔链上交易免费、之后每笔 $0.001，批量结算每张凭证 $0.0001）。价格与可用性为当日文档口径，厂商可随时调整。",
+   "meta": "开发者选型地图清晰化：网关、支付平台与 facilitator 分层竞争",
+   "source": "andrew.ooo（12-17 核实）",
+   "url": "https://andrew.ooo/answers/how-to-charge-for-mcp-tools-x402-2026/"
+  }
+ ]
+}

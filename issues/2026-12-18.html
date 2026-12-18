@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sui 把 x402 搬上主网：50+ API 按次付费，限额写进智能合约 · x402 Agent 付费日报</title><meta name="description" content="过去 24 小时最热的一条是 Sui：12 月 17 日 Agent Payments 在主网进入公开 Beta，基于 x402 让 Agent 用 USDC 按次购买 50 多个 API 服务，总预算、单笔上限和到期时间由智能合约在链上强制执行——这是又一条公链把 x402 做成官方产品，而不只是社区 facilitator。另一边，卡网络继续扩围：Visa 把 Agentic Ready 验收计划扩到 CEMEA、50 多个参与方，Mastercard 与阿联酋 Wio Bank 宣布做该国首家全面 Agent 商务就绪银行（目标 2027 年一季度上线，尚未落地）。数据面依然冷静：Base 过去 24 小时 208,325 笔 x402 式签名支付里，只有 73 个付款钱包属于已注册 AI Agent。供给和巨头都在加速，真实 Agent 付费需求仍待证明。今天收 8 条，均在 24 小时窗口内核实。">
+<meta property="og:title" content="Sui 把 x402 搬上主网：50+ API 按次付费，限额写进智能合约 · x402 Agent 付费日报"><meta property="og:description" content="过去 24 小时最热的一条是 Sui：12 月 17 日 Agent Payments 在主网进入公开 Beta，基于 x402 让 Agent 用 USDC 按次购买 50 多个 API 服务，总预算、单笔上限和到期时间由智能合约在链上强制执行——这是又一条公链把 x402 做成官方产品，而不只是社区 facilitator。另一边，卡网络继续扩围：Visa 把 Agentic Ready 验收计划扩到 CEMEA、50 多个参与方，Mastercard 与阿联酋 Wio Bank 宣布做该国首家全面 Agent 商务就绪银行（目标 2027 年一季度上线，尚未落地）。数据面依然冷静：Base 过去 24 小时 208,325 笔 x402 式签名支付里，只有 73 个付款钱包属于已注册 AI Agent。供给和巨头都在加速，真实 Agent 付费需求仍待证明。今天收 8 条，均在 24 小时窗口内核实。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>Sui 把 x402 搬上主网：50+ API 按次付费，限额写进智能合约</h2><span class="date">2026-12-18 · 第 3 期 · 8 条</span></div>
+<p class="intro">过去 24 小时最热的一条是 Sui：12 月 17 日 Agent Payments 在主网进入公开 Beta，基于 x402 让 Agent 用 USDC 按次购买 50 多个 API 服务，总预算、单笔上限和到期时间由智能合约在链上强制执行——这是又一条公链把 x402 做成官方产品，而不只是社区 facilitator。另一边，卡网络继续扩围：Visa 把 Agentic Ready 验收计划扩到 CEMEA、50 多个参与方，Mastercard 与阿联酋 Wio Bank 宣布做该国首家全面 Agent 商务就绪银行（目标 2027 年一季度上线，尚未落地）。数据面依然冷静：Base 过去 24 小时 208,325 笔 x402 式签名支付里，只有 73 个付款钱包属于已注册 AI Agent。供给和巨头都在加速，真实 Agent 付费需求仍待证明。今天收 8 条，均在 24 小时窗口内核实。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">新链上线</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. Sui Agent Payments 主网公开 Beta：x402 按次买 API，限额由合约强制</h3><p>12 月 17 日 Sui 官方宣布 Agent Payments 在 Sui 主网进入公开 Beta（10 月 Basecamp 宣布、此前为测试网邀请制）。基于 x402 标准：用户用任意 Sui 钱包登录控制台、把 USDC 存入自托管金库，通过 MCP 服务器连接自己的 Agent 框架，并设定总预算、单笔上限与到期时间，智能合约在链上强制执行这些限额，用户可随时停止 Agent 或提回资金，无需逐笔批准、无需为每个服务单独开账户或买 API Key，每次付款有链上回执。首发目录 50 多个 API 服务，含 Qwen、DeepSeek 等模型的 LLM 推理按次调用。据 SuiWire 核查，服务目录 llms.txt 列出 54 个可付费服务，12 月 17 日上午公开结算流 24 分钟内有 25 笔主网 USDC 付款，含一笔 0.005 USDC 的 Workers AI 文本调用。官方未公布 Beta 结束时间。</p>
+<div class="meta"><b>影响：</b> 公链官方下场做 x402 产品层：金库+限额合约是与裸 facilitator 的关键区别</div>
+<div class="foot"><span>来源：Sui 官方博客（12-17）</span><a class="go" href="https://www.sui.io/blog/sui-agent-payments-launches-on-sui-in-public-beta" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. Base 24 小时数据：208,325 笔 x402 式支付，仅 73 个钱包是已注册 Agent</h3><p>Agentic Finance Graph 12 月 18 日 00:17 UTC 更新的链上统计：截至 12 月 17 日 23:52 UTC 的 24 小时，Base 上 USDC 出现 208,325 笔以 x402 方式签名（EIP-3009、付款方签名他人提交）的支付，随机抽样 3,669 笔中 89.0% 由已知 x402 facilitator 发送；付款钱包共 8,317 个，其中属于已注册 AI Agent 的只有 73 个。注意这批支付金额合计 $2,383,904，但抽样中已知 facilitator 只承载金额的 0.4%——大额转账多是借同种签名做别的事，不能读成 x402 交易额。Coinbase x402 目录中 835 个卖家在 Base 收到钱，合计 $98,037；Solana 同期 1,815 笔、$77,602。作者强调：签名的是程序，不等于 AI Agent 在付款；未收录 facilitator 的支付不在内，标记量是下限。</p>
+<div class="meta"><b>影响：</b> 与前两期拆账互证：笔数热闹、金额小、真 Agent 占比极低</div>
+<div class="foot"><span>来源：Agentic Finance Graph（12-18 更新）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★</span></div>
+<h3>3. Visa Agentic Ready 扩到 CEMEA：50 多个验收参与方加入测试</h3><p>12 月 17 日 Visa 宣布把 Agentic Ready 计划扩到中东欧、中东和非洲（CEMEA）的验收生态，属 Visa Intelligent Commerce 的一部分：商户、支付服务商与收单机构加入共同框架，测试可信 Agent 发起的交易如何被识别、认证与处理。这一阶段以 50 多个区域验收参与方启动，全球伙伴包括 Adyen、Checkout.com、Fiserv、Global Payments、PayPal、Revolut 与 Stripe，区域名单含 Al Rajhi、QNB、Network International、Tap Payments 等；更多机构预计 2027 年内加入。这是继 11 月全球验收扩围（140 多个参与方、175 多家发卡行）后的区域落地，性质是准备与测试框架，不是已大规模上线的 Agent 结账量，Visa 未披露交易数据。</p>
+<div class="meta"><b>影响：</b> 卡网络路线继续扩围：先把验收侧准备好，再谈 Agent 交易量</div>
+<div class="foot"><span>来源：Visa 中东新闻室（12-17）</span><a class="go" href="https://km.visamiddleeast.com/en_KM/about-visa/newsroom/press-releases/visa-agentic-ready-acceptance-cemea.html" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. Wio Bank 联手 Mastercard：目标 2027 年一季度成阿联酋首家 Agent 就绪银行</h3><p>12 月 17 日 Mastercard 与阿联酋 Wio Bank 宣布合作，目标是让 Wio 成为该国首家提供全面 Agent 商务能力的银行，集成开发进行中、计划 2027 年一季度末上线，尚未落地。规划能力包括：App 内开启 Payment Passkeys 并对含 Agent 发起的结账做生物识别认证、Agentic Controls（持卡人选择哪些 Agent 可代买、买什么、花多少）、带消费控制的一次性代币化虚拟卡，以及 Mastercard Verifiable Intent 与 Consumer Clarity——银行可拿到订单号之外的订单详情，核对持卡人到底授权 Agent 买了什么。Wio 持卡人此前已可建虚拟卡并设电商与 Agent 交易限额，2026 年初已自动加入 Mastercard 凭证目录并备好 Agent 代币。</p>
+<div class="meta"><b>影响：</b> 授权证据层进银行 App：谁授权、买什么、花多少要能事后核对</div>
+<div class="foot"><span>来源：Mastercard EEMEA 新闻室（12-17）</span><a class="go" href="https://mastercardcontentexchange.com/news/eemea/en/newsroom/press-releases/en/2026/december/wio-to-stay-at-the-forefront-of-agentic-commerce-becoming-the-first-fully-agentic-commerce-ready-bank-in-the-uae/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. CloudWalk JIM.com 向 AI 购物 Agent 开放数万美国小店，Visa 完成实单演示</h3><p>12 月 17 日 CloudWalk 宣布，其面向独立卖家的 JIM.com 上、遍布美国 50 州的数万家小企业现可直接接受 AI 购物 Agent 的订单。每个店面默认对 AI 发现开放：发布结构化商家数据、llms.txt 机器可读指南，以及 Markdown 与 JSON 格式的实时商品与价格目录，Agent 无需抓取网页即可核对库存价格并在卖家站点结账，无需插件、SEO 或写代码。CloudWalk 用 Visa Intelligent Commerce 能力在旧金山一家花店演示了 Agent 驱动的真实买花结账；公司自报 JIM.com 内置 Agent 九个月完成超 260 万个任务（更新目录、建付款链接等），数字为厂商口径、未经独立审计。</p>
+<div class="meta"><b>影响：</b> 小商家侧的 Agent 就绪：机器可读目录成标配，结账仍走卡网络代币</div>
+<div class="foot"><span>来源：CloudWalk / Business Wire（12-17）</span><a class="go" href="https://www.cloudwalk.io/newsroom/cloudwalks-jim-com-tops-2-6-million-ai-tasks-as-small-shops-open-to-ai-buyers" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">融资</span><span class="hot">热度 ★★★</span></div>
+<h3>6. Solid 完成 $6M 种子轮：给每个 Agent 自己的机器、账户与批准预算</h3><p>12 月 17 日旧金山公司 Solid 宣布完成 600 万美元种子轮，Glasswing Ventures 与 Runa Capital 领投，OpenAI、Nvidia 等公司天使投资人参与，未披露估值。Solid 做端到端跑企业业务流程的自主 Agent，每个 Agent 有专属运行环境——自己的机器、自己的账户和批准的预算，组织可设护栏（例如营销放宽、财务付款需人工批准），并可调用 Codex、Claude Code 等第三方编码 Agent。资金用于扩 Agent 能力、基础设施与工程和前线部署团队。它不是支付协议公司，但卖点正是 Agent 付费的瓶颈：没有自己的账户和预算，Agent 每一步都要人开户或批付款。</p>
+<div class="meta"><b>影响：</b> 资本押注 Agent 的账户与预算层，与 x402 的按次付费层互补</div>
+<div class="foot"><span>来源：SiliconANGLE（12-17）</span><a class="go" href="https://siliconangle.com/2026/12/17/business-automation-startup-solid-raises-6m-for-autonomous-ai-agents/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★</span></div>
+<h3>7. 端点目录快照更新：99,830 个付费端点，验证可付 46,643 个（单日 +990）</h3><p>Script Master Labs 12 月 17 日 08:10 UTC 快照（较昨日一期为实质进展）：x402 付费端点目录 99,830 个，单日 +1,223；验证可实际付款 46,643 个，单日 +990；运营方 2,451 个，8 条支付轨道（Base USDC/EURC、Arc USDC、BNB Chain USDC、Solana USDC、XRPL、Xahau、MultiversX）。目录与验证可付之间的缺口扩大到 53,187 个——供给增长仍快于可付验证。单一来源口径、未经第三方复核，适合看供给侧趋势，不适合当需求证据；与今日 Base 数据对照，端点近十万、真 Agent 付款钱包两位数，冷热差距是当前生态最真实的写照。</p>
+<div class="meta"><b>影响：</b> 供给膨胀未停，验证缺口同步扩大，需求侧仍是短板</div>
+<div class="foot"><span>来源：Script Master Labs（12-17）</span><a class="go" href="https://scriptmasterlabs.com/402-daily" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★</span></div>
+<h3>8. MCP 工具收费四条路线实测对比：Cloudflare、Zuplo、Stripe 与 Coinbase facilitator</h3><p>12 月 17 日更新的开发者对比（逐项读了四家官方文档核实）：给 MCP 工具按次收费的主流方式是 x402——服务器对未付款调用回 HTTP 402 与价格，Agent 付 USDC 后重试、工具才运行。四条路线：Cloudflare Agents SDK 的 paidTool（适合跑在 Workers 的 MCP 服务器，几行代码、可混合免费与付费工具）；Zuplo x402 Payments 策略（适合已有 MCP 服务器或 API，网关配置、按工具定价、成功响应后才收款，Beta）；Stripe x402（每笔记为 PaymentIntent，美国业务除纽约州外可用、30 多国需申请，卡支付则走 MPP）；Coinbase CDP facilitator（底层结算层，验证免费、每月前 1,000 笔链上交易免费、之后每笔 $0.001，批量结算每张凭证 $0.0001）。价格与可用性为当日文档口径，厂商可随时调整。</p>
+<div class="meta"><b>影响：</b> 开发者选型地图清晰化：网关、支付平台与 facilitator 分层竞争</div>
+<div class="foot"><span>来源：andrew.ooo（12-17 核实）</span><a class="go" href="https://andrew.ooo/answers/how-to-charge-for-mcp-tools-x402-2026/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：Base 数据为 Agentic Finance Graph 按 EIP-3009 签名方式统计的链上支付，89% 为抽样中由已知 x402 facilitator 发送的比例，不等于全部是 AI Agent 付款；端点目录为 Script Master Labs 单一来源快照，未经第三方复核。Beta、计划中与已上线已在条目中区分。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
