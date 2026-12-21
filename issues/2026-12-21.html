@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无人付款 2 秒结算，17,803 次敲门只成 7 笔：机器支付的真假需求同日对照 · x402 Agent 付费日报</title><meta name="description" content="周末没有协议大版本，今天最有价值的是两组一手日志的对照。CleanWeb 12 月 20 日公布生产网关日志：Agent 收到 402 报价后经 Coinbase CDP 验证、结算，2 秒完成闭环，24 小时内 3 笔无人参与的自主结算——机器支付在技术上已经跑通。另一边，Agent 任务市场 Agoreum 12 月 19 日的 72 小时日志显示 17,803 次 x402 付款请求只结算 7 笔、来自 2 个买家钱包。巨头侧，Stripe 12 月 18 日官方推出 Vault，让 Agent 用 Visa/Mastercard 的 agentic token 付款而不接触真实卡号；竞争协议侧，AP2 v0.2 的 Rust 实现 12 月 19 日发布，把限额授权做成可验证的委托链。今天收 7 条，周末窗口放宽到 72 小时并逐条标明日期；检索中两条看似新消息（Cardano 进 x402 官方集、Cloudflare Wallets 开放预留）经核对原文分别是 9 月与 8 月的旧闻转载，已剔除，不拿旧闻凑数。">
+<meta property="og:title" content="无人付款 2 秒结算，17,803 次敲门只成 7 笔：机器支付的真假需求同日对照 · x402 Agent 付费日报"><meta property="og:description" content="周末没有协议大版本，今天最有价值的是两组一手日志的对照。CleanWeb 12 月 20 日公布生产网关日志：Agent 收到 402 报价后经 Coinbase CDP 验证、结算，2 秒完成闭环，24 小时内 3 笔无人参与的自主结算——机器支付在技术上已经跑通。另一边，Agent 任务市场 Agoreum 12 月 19 日的 72 小时日志显示 17,803 次 x402 付款请求只结算 7 笔、来自 2 个买家钱包。巨头侧，Stripe 12 月 18 日官方推出 Vault，让 Agent 用 Visa/Mastercard 的 agentic token 付款而不接触真实卡号；竞争协议侧，AP2 v0.2 的 Rust 实现 12 月 19 日发布，把限额授权做成可验证的委托链。今天收 7 条，周末窗口放宽到 72 小时并逐条标明日期；检索中两条看似新消息（Cardano 进 x402 官方集、Cloudflare Wallets 开放预留）经核对原文分别是 9 月与 8 月的旧闻转载，已剔除，不拿旧闻凑数。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>无人付款 2 秒结算，17,803 次敲门只成 7 笔：机器支付的真假需求同日对照</h2><span class="date">2026-12-21 · 第 6 期 · 7 条</span></div>
+<p class="intro">周末没有协议大版本，今天最有价值的是两组一手日志的对照。CleanWeb 12 月 20 日公布生产网关日志：Agent 收到 402 报价后经 Coinbase CDP 验证、结算，2 秒完成闭环，24 小时内 3 笔无人参与的自主结算——机器支付在技术上已经跑通。另一边，Agent 任务市场 Agoreum 12 月 19 日的 72 小时日志显示 17,803 次 x402 付款请求只结算 7 笔、来自 2 个买家钱包。巨头侧，Stripe 12 月 18 日官方推出 Vault，让 Agent 用 Visa/Mastercard 的 agentic token 付款而不接触真实卡号；竞争协议侧，AP2 v0.2 的 Rust 实现 12 月 19 日发布，把限额授权做成可验证的委托链。今天收 7 条，周末窗口放宽到 72 小时并逐条标明日期；检索中两条看似新消息（Cardano 进 x402 官方集、Cloudflare Wallets 开放预留）经核对原文分别是 9 月与 8 月的旧闻转载，已剔除，不拿旧闻凑数。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">真实结算</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. CleanWeb 生产日志：402 报价到结算 2 秒，24 小时 3 笔无人结算</h3><p>12 月 20 日 CleanWeb 公布其生产网关（Coinbase CDP x402 Bazaar）的真实日志：01:40:27 UTC Agent 路由请求收到 HTTP 402 报价，01:40:28 Coinbase CDP verify 返回 200，01:40:29 settle 返回 200、重试请求拿到内容，全程 2 秒、无人参与；24 小时内共完成 3 笔这样的自主结算，没有注册表单、没有 API key 后台、没有月度订阅。其 4 个 Bazaar 端点已在 Base、Polygon、Arbitrum、Solana 上线，定价 $0.001–$0.035 USDC/次，自述 PyPI 与 npm 包累计安装 52,700+。这是厂商自述、笔数很小，但它是主网生产日志而非演示：证明「Agent 自己付钱买 API」的技术闭环已成立，瓶颈不在协议而在需求。</p>
+<div class="meta"><b>影响：</b> 技术闭环已通，3 笔/天的量级说明瓶颈是真买家不是协议</div>
+<div class="foot"><span>来源：CleanWeb / DEV Community（12-20，厂商自述日志）</span><a class="go" href="https://dev.to/nohosa/our-first-autonomous-m2m-usdc-payments-via-coinbase-cdp-x402-bazaar-zero-humans-involved-2c30" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. Agoreum 72 小时日志：17,803 次付款请求只结算 7 笔、2 个买家钱包</h3><p>据 x402 Daily 12 月 20 日转引，Agent 任务市场 Agoreum 12 月 19 日公布 72 小时日志分析：付费端点收到 17,803 次 x402 付款请求，只有 7 笔调用真正结算，来自 2 个不同的买家钱包。其应对措施很说明问题：任务上架前先验证买家在 Base 上的钱包里确实持有全额预算，再派发工作——先证明钱存在，再干活。与昨日卖家 Agent Reader「2.4 万次请求只结算 25 笔」同向：当前敲门的绝大多数是目录探针、监控与围观者，402 报价数严重高估需求，卖家开始把「验资」前置到目录层。</p>
+<div class="meta"><b>影响：</b> 与昨日卖家账本互证：流量是探针的，买家以个位数计</div>
+<div class="foot"><span>来源：x402 Daily Ep 27 转引 Agoreum（12-19 日志，单一来源）</span><a class="go" href="https://dev.to/scriptmasterlabs01/x402-daily-ep-27-agents-paid-with-zero-humans-3-settlements-in-2-seconds-47547-verified-payable-3811" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★★</span></div>
+<h3>3. Stripe 官方推出 Vault：Agent 用 agentic token 付款，不碰真实卡号</h3><p>12 月 18 日 Stripe 官方发布 Stripe Vault（已上线产品，非预览）：把支付凭证保管扩展到所有交易，包括 Agent 交易——无论是否在 Stripe 上处理。核心是对 Agent 场景的适配：Agent 需要一种专用凭证（agentic token）代表买家付款，并让卡网络识别这是 Agent 发起的购买。开发者用一组 API 即可为 Agent 在 Visa 与 Mastercard 上签发 agentic token 与单次密码图（cryptogram），Stripe 明确支持 Visa Intelligent Commerce 与 Mastercard Agent Pay 的连接；Agent 全程不接触真实卡号。Stripe 自述已保管超 120 亿个卡网络 token、为 PCI Level 1 服务商，存卡不锁定处理商、可迁移到其他 PCI DSS Level 1 提供商。卡轨道的打法与 x402 相反：不绕开卡网络，而是把 Agent 身份与授权塞进现有 token 体系。</p>
+<div class="meta"><b>影响：</b> 卡轨道巨头把 Agent 授权做进 token 层，与稳定币轨道正面竞争</div>
+<div class="foot"><span>来源：Stripe 官方博客（12-18）</span><a class="go" href="https://stripe.com/blog/introducing-stripe-vault" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">竞争协议</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. AP2 v0.2 落地 Rust：限额授权变成可验证委托链</h3><p>12 月 19 日 a2a-rs 发布 a2a-ap2 0.6.0，完整实现 Google Agent Payments Protocol（AP2）v0.2：用户签一份带限额的「开放委托」（SD-JWT 选择性披露凭证），绑定 Agent 的 P-256 密钥；Agent 将其收窄为针对一笔具体购买的「封闭委托」并用自己的密钥签名；商家或处理商验证整条委托链、检查封闭委托是否落在开放委托的约束内（金额区间、允许收款方、预算、周期、结账行项目等，行项目用最大流匹配校验）；处理商签发的收据 JWT 绑定封闭委托的 sd_hash，不能重放到另一笔付款上。注意这是社区 Rust 实现、非 Google 官方发布，且 v0.1 数据不迁移。意义在于 AP2 的「授权证据」从概念变成了可跑的代码：Agent 能付钱之外，还能向商家证明自己有权付这笔钱——正是昨日 Mastercard 框架强调的那一环。</p>
+<div class="meta"><b>影响：</b> AP2 的授权证明从规范变成可运行代码，卡轨道与加密轨道都在补这一环</div>
+<div class="foot"><span>来源：a2a-rs 官方站（12-19，社区实现）</span><a class="go" href="https://emillindfors.github.io/a2a-rs/news/ap2-v0-2/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★</span></div>
+<h3>5. 端点目录快照：验证可付 47,547 个，单日 +117</h3><p>HIVE402 目录 12 月 20 日 06:40 UTC 快照：47,547 个端点验证可付、1,989 个运营者、8 条支付轨道；据该来源与 12 月 19 日（47,430 / 1,982）相比，验证可付 +117、运营者 +7。「验证可付」指实测探针复现了端点公布的 402 付款报价，比单纯上架声明可信，但仍不等于有真实买家——结合今天 Agoreum 与昨日的卖家账本，供给侧目录在稳步变厚，需求侧仍以个位数买家计。单一来源快照，跨日比较只用该来源自己的口径。</p>
+<div class="meta"><b>影响：</b> 供给继续变厚，需求证据仍缺席</div>
+<div class="foot"><span>来源：x402 Daily Ep 27 / HIVE402（12-20 快照，单一来源）</span><a class="go" href="https://dev.to/scriptmasterlabs01/x402-daily-ep-27-agents-paid-with-zero-humans-3-settlements-in-2-seconds-47547-verified-payable-3811" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全</span><span class="hot">热度 ★★★</span></div>
+<h3>6. 安全层产品化：交易 Agent 签名前先过蜜罐检查，BLOCK 就不给交易</h3><p>12 月 20 日 Viper402 发布接入指南（厂商自述）：给交易 Agent 加一道 fail-closed 的签名前检查——每笔 swap 前调用预检 API，返回 SAFE / CAUTION / BLOCK 三档，BLOCK 或检查出错时 Agent 默认拒绝签名；其 build-safe-swap 接口先做安全检查再构造未签名交易，BLOCK 时返回 HTTP 422，Agent 根本拿不到可签的交易。10 条路由（Solana 与 Base 各 5 条）已上 Coinbase CDP x402 Bazaar、接受 USDC 按次付费，也可走免费层测试，并提供 AgentKit、GOAT SDK 与 MCP 三种接入。检查对象包括隐藏转账钩子、冻结权限、高额卖出税等蜜罐特征。这与昨日「402 响应是不可信输入」的安全提醒同线：付款前验卖家、签名前验合约，正在成为 Agent 支付的标配层——但检查服务本身的准确率未经独立验证。</p>
+<div class="meta"><b>影响：</b> 「付款前检查」成为独立产品层，准确率仍待独立验证</div>
+<div class="foot"><span>来源：Viper402 / DEV Community（12-20，厂商自述）</span><a class="go" href="https://dev.to/viper402/stop-your-trading-agent-from-signing-honeypots-coinbase-agentkit-goat-sdk-x402-147c" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">生态数据</span><span class="hot">热度 ★★★</span></div>
+<h3>7. 生态盘点快照：117 个资源自报支持 x402，51 个开源</h3><p>Sato Hub 12 月 20 日更新其 x402 标准页：117 个资源自报支持 x402，其中 51 个开源、39 个在过去 30 天有提交或发布；分类上 API/SDK 24 个、MCP 20 个、数据工具 17 个、支付轨道 13 个、开发工具 10 个、钱包基础设施 9 个、安全工具 7 个。该站明确提醒：声明数来自项目自报材料，是采用的下限、不是用量测量；各追踪器数的东西不同（付款笔数/交易笔数、覆盖链、窗口、过滤规则各异），数字不可并排相加。其自身口径是按链统计 facilitator 每日发送交易数、只作上限。把这条与端点目录、卖家账本放一起看：生态「在建」的证据充足，「在用」的证据仍薄。</p>
+<div class="meta"><b>影响：</b> 自报采用数是下限不是用量，跨追踪器数字不可相加</div>
+<div class="foot"><span>来源：Sato Hub（12-20 更新）</span><a class="go" href="https://satohub.ai/standards/x402" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：CleanWeb 与 Viper402 为厂商自述日志/自述产品，Agoreum 数字经 x402 Daily 转引其 12 月 19 日日志分析，均为单一来源。HIVE402 端点数为 Script Master Labs 单一来源快照，「验证可付」指实测探针复现了付款报价，不等于有真实买家。Sato Hub 的 117 个资源为项目自报声明数，是采用下限而非用量。Stripe Vault 为官方发布（已上线产品），AP2 条目为社区 Rust 实现、非 Google 官方发布。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
