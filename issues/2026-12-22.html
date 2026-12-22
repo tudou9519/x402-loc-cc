@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>x402 迎来首个跨链支付选项，Stripe 让商家一眼看清哪个 Agent 在买单 · x402 Agent 付费日报</title><meta name="description" content="过去 24 小时机器支付有三条主线。协议侧，NEAR Intents 12 月 21 日宣布其跨链支付规范已于 12 月 16 日被 x402 Foundation 批准合并，成为 x402 第一个跨链支付选项——但只是规范，SDK 尚未发布、无日期，离能用还差一步。巨头侧，Stripe 同日给 Dashboard 加上「Agentic transactions」筛选与 Agent 列，商家第一次能在账本里直接分辨哪笔付款是 Agent 发起的；其旗下 Bridge 的联邦信托银行也拿到 OCC 最终批准，稳定币发行搬进联邦监管。数据侧，Base 链上 24 小时 40.97 万笔 x402 式签名付款里，注册 Agent 钱包只有 70 个——量在涨，真正的 Agent 买家仍是极少数。印度 Razorpay 则把 5,000+ 品牌接进 AI 助手、用 UPI 付款。今天收 6 条，均为 12 月 21 日事件（北京时间 22 日晨确认），不拿旧闻凑数。">
+<meta property="og:title" content="x402 迎来首个跨链支付选项，Stripe 让商家一眼看清哪个 Agent 在买单 · x402 Agent 付费日报"><meta property="og:description" content="过去 24 小时机器支付有三条主线。协议侧，NEAR Intents 12 月 21 日宣布其跨链支付规范已于 12 月 16 日被 x402 Foundation 批准合并，成为 x402 第一个跨链支付选项——但只是规范，SDK 尚未发布、无日期，离能用还差一步。巨头侧，Stripe 同日给 Dashboard 加上「Agentic transactions」筛选与 Agent 列，商家第一次能在账本里直接分辨哪笔付款是 Agent 发起的；其旗下 Bridge 的联邦信托银行也拿到 OCC 最终批准，稳定币发行搬进联邦监管。数据侧，Base 链上 24 小时 40.97 万笔 x402 式签名付款里，注册 Agent 钱包只有 70 个——量在涨，真正的 Agent 买家仍是极少数。印度 Razorpay 则把 5,000+ 品牌接进 AI 助手、用 UPI 付款。今天收 6 条，均为 12 月 21 日事件（北京时间 22 日晨确认），不拿旧闻凑数。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>x402 迎来首个跨链支付选项，Stripe 让商家一眼看清哪个 Agent 在买单</h2><span class="date">2026-12-22 · 第 7 期 · 6 条</span></div>
+<p class="intro">过去 24 小时机器支付有三条主线。协议侧，NEAR Intents 12 月 21 日宣布其跨链支付规范已于 12 月 16 日被 x402 Foundation 批准合并，成为 x402 第一个跨链支付选项——但只是规范，SDK 尚未发布、无日期，离能用还差一步。巨头侧，Stripe 同日给 Dashboard 加上「Agentic transactions」筛选与 Agent 列，商家第一次能在账本里直接分辨哪笔付款是 Agent 发起的；其旗下 Bridge 的联邦信托银行也拿到 OCC 最终批准，稳定币发行搬进联邦监管。数据侧，Base 链上 24 小时 40.97 万笔 x402 式签名付款里，注册 Agent 钱包只有 70 个——量在涨，真正的 Agent 买家仍是极少数。印度 Razorpay 则把 5,000+ 品牌接进 AI 助手、用 UPI 付款。今天收 6 条，均为 12 月 21 日事件（北京时间 22 日晨确认），不拿旧闻凑数。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">协议规范</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. x402 首个跨链支付选项：NEAR Intents 规范已合并，SDK 还没影</h3><p>NEAR Intents 12 月 21 日宣布，x402 Foundation 已于 12 月 16 日批准并合并其跨链支付规范，称之为 x402 的第一个跨链支付选项。设计上把「Agent 花什么」与「商家收什么」解耦：例如 Agent 持有以太坊上的 USDT、API 只收 Polygon 上的 USDC，Agent 先拿到含兑换与路由费的报价，再把 USDT 转入一次性存款地址，由 NEAR Intents 的 solvers（结算中介）在 Polygon 交付足额 USDC，API 确认收款后才返回数据；多余的滑点缓冲自动退回 Agent 在原链的地址。但必须分清状态：合并的只是规范文档，截至 12 月 21 日收盘，生产或测试网可用的 SDK 尚未发布，团队只说 SDK 是下一个里程碑、未给日期，结算时长、最小金额与小额 API 费率也都没公布。背景是 NEAR Foundation 今年 7 月加入 x402 Foundation，NEAR Intents 同月已确认接入 Stripe 与 Tempo 的 MPP——同一套跨链结算同时押注两条 402 轨道。</p>
+<div class="meta"><b>影响：</b> 跨链从「自己先桥」变成协议内选项，但规范≠产品，SDK 与费率是真考题</div>
+<div class="foot"><span>来源：NEAR Intents 12-21 宣布，多家媒体 12-21/22 报道</span><a class="go" href="https://coinswage.com/2026/12/22/x402-approves-near-intents-route-for-cross-chain-api-payments-but-sdk-is-not-yet-available/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. Stripe Dashboard 上线 Agent 交易筛选：商家能看见哪个 Agent 在买单</h3><p>Stripe 12 月 21 日在 X 宣布：「现在可以在 Stripe Dashboard 里看到哪些 Agent 在向你的生意买单。」Payments 账本新增 Agentic transactions 筛选，打开后多出一列 Agent，显示发起付款的 Agent 名称与图标；演示中出现了 ChatGPT、Perplexity、Gemini、Claude Duet、Manus、Browserbase 等。口径很关键，Stripe Support 同日澄清：只统计 Agent 亲自结账并发起付款的交易，Agent 只推荐、人类自己结账的不算。识别靠三层信号：Agent 出示的加密身份（如 Web Bot Auth，Stripe 称最强）、agentic 支付凭证（Shared Payment Token 与网络 token）、以及 Stripe.js/Radar.js 的浏览器信号，覆盖程度取决于商家接入方式；Radar 里同一判断以 is_agent_initiated 属性暴露，可按策略放行、审查或拦截。演示里的 12 笔 0.50–25 美元是演示值，不代表真实量；是否收费、哪些账户可用，宣布未说明。继 12 月 18 日 Vault 之后，Stripe 补的是另一块：让商家能计量与风控 Agent 流量——没有这层，Agent 渠道就无法算账。</p>
+<div class="meta"><b>影响：</b> Agent 付款从「能付」进入「可计量、可风控」，商家侧账本补齐</div>
+<div class="foot"><span>来源：Stripe 12-21 官方宣布（X），多家媒体转述</span><a class="go" href="https://www.b2bcentr.com/stripe-agentic-transactions/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★★</span></div>
+<h3>3. Base 24 小时链上账本：40.97 万笔 x402 式付款，注册 Agent 钱包只有 70 个</h3><p>Agentic Finance Graph 12 月 22 日 00:13 UTC 更新的链上统计：截至 12 月 21 日 23:52 UTC 的 24 小时内，Base 上 USDC 出现 409,707 笔「付款人签名、他人代发」（EIP-3009，即 x402 的签名方式）的付款，抽样 3,791 笔中 93.3% 由已知 x402 facilitator 发送；付款钱包共 7,925 个，其中属于注册 AI Agent 的只有 70 个。同期 Coinbase x402 目录里的卖家有 863 个在 Base 收到钱，合计 43,183 美元。作为对照，该站 11 月 26–30 日的均值约为每天 25 万笔、总价值约 9,000 美元、单笔约 4 美分。口径要看清：这是 EIP-3009 签名付款的链上计数，已知 facilitator 占比来自抽样，未登记的 facilitator 会落入剩余部分，所以 facilitator 标记量是下限；「注册 Agent」是其注册表口径，未注册的 Agent 不在内。即便如此，方向与昨日卖家日志一致：付款笔数在涨，但能确认的 Agent 买家仍是极少数，量主要来自未登记身份的钱包与自动化流量。</p>
+<div class="meta"><b>影响：</b> 笔数创新高与 Agent 买家稀少并存，身份登记是数据黑洞</div>
+<div class="foot"><span>来源：Agentic Finance Graph（12-22 更新，链上统计）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">监管</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. Stripe 旗下 Bridge 拿到联邦信托银行最终批准，稳定币发行搬进 OCC 监管</h3><p>Stripe 12 月 21 日官方宣布，Bridge National Trust Bank 获得美国货币监理署（OCC）最终批准，可作为联邦特许的全国信托银行运营，受 OCC 监督。该行是 Bridge（Stripe 旗下稳定币基础设施公司）的新设子公司，将提供美元支持的稳定币发行与稳定币托管钱包，并让合格开发者及其用户买卖、兑换法币与受支持的稳定币；Bridge 表示未来几周把新建与现有的稳定币发行活动迁入该行。进程上，OCC 今年 2 月 12 日给出有条件批准，最终批准意味着开业前的资本、合规与技术要求已满足；据报道条件包括至少 4,500 万美元一级资本与覆盖 180 天运营支出的流动资产。边界也要说清：全国信托银行不是全能银行，无 FDIC 存款保险、不做零售存款与商业贷款；且联邦稳定币法（GENIUS Act）2027 年 1 月 18 日才生效，报道指出在该法下发行支付稳定币可能仍需单独批准。对机器支付的意义在于：Stripe 一边做卡轨道的 agentic token，一边把稳定币发行与托管放进联邦银行框架，两条轨道的合规底座都在补齐。</p>
+<div class="meta"><b>影响：</b> 巨头稳定币业务进入联邦银行框架，卡与稳定币双轨并进</div>
+<div class="foot"><span>来源：Stripe 官方新闻稿（12-21）</span><a class="go" href="https://stripe.com/newsroom/news/bridge-national-trust-bank-receives-final-occ-approval" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. 印度 Razorpay 上线 Agentic Commerce Engine：5,000+ 品牌进 AI 助手，UPI 付款</h3><p>印度支付公司 Razorpay 12 月 21 日宣布上线 Agentic Commerce Engine（ACE）：一次接入把 5,000 多个印度消费品牌的实时目录、价格、库存、结账与支付轨道接进 ChatGPT、Claude、Grokbot、WhatsApp 上的 Shop by Razorpay 以及 10 多个印度本土个人 AI Agent，覆盖 19 个品类。购物者可在一次 AI 会话里跨品牌组车，用一笔统一的 UPI 交易付款；ACE 还通过 WebMCP 把 Agent 结账延伸到商家自有网站——Agent 填资料、选配送、用优惠券，生成 UPI 付款链接或二维码。关键的克制点：每笔付款仍需购物者在自己的 UPI 应用里用 PIN 批准，Agent 不能自主扣款。此外 ACE 经 Bharat Connect 接入水电、手机、信用卡、FASTag、保险与贷款等账单支付（公司称 32 个类别、23,136 家账单机构）。以上均为公司自述数字，未经独立审计。这是即时支付市场（UPI）版本的 Agent 商务：不走稳定币、不走卡 token，而是把目录与结账塞进助手、把最终授权留在用户 PIN 上，与 x402 的无人自主付款形成对照。</p>
+<div class="meta"><b>影响：</b> UPI 市场的 Agent 商务样本：目录进助手，授权留给用户 PIN</div>
+<div class="foot"><span>来源：Razorpay 12-21 宣布，多家印度媒体报道（公司自述数字）</span><a class="go" href="https://indiapress.live/blog/razorpay-agentic-commerce-engine-ai-shopping-upi" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★</span></div>
+<h3>6. HashKey 与港科大发布 2027 展望：43.9% 受访者看好 AI 支付，累计结算口径差一倍</h3><p>HashKey Holdings 与香港科技大学研究团队 12 月 21 日发布第三版《2027 年数字资产行业十大展望》，其中 AI 支付被列为方向之一，标题数字是 43.9% 的调查支持度（机构自述口径，样本与问法以原文为准）。更值得看的是它引用的结算量对照：以 x402 为主的 Agent 支付协议累计结算约 4,000 万至 8,300 万美元、1.9 亿至 2.8 亿笔交易，取决于用哪个计数器——例如 Paymentscan 截至 12 月初计 2.67 亿笔、8,340 万美元，单笔约 31 美分；而链上注册 Agent 口径下，12 月 21 日付款的 7,955 个钱包里只有 65 个与注册 Agent 相关。展望同时梳理了基础设施进展：x402 已转入 Linux Foundation 下的 x402 Foundation、AWS Bedrock AgentCore Payments 已商用、11 月起 Agent 可在 AWS Marketplace 买 x402 数据与软件并记在 AWS 账单上。机构展望的价值不在预测本身，而在把「民调热度」与「真实结算的计数分歧」摆在同一页：叙事跑在可验证的量前面，引用任何累计数字都必须注明计数器与口径。</p>
+<div class="meta"><b>影响：</b> 民调 43.9% 对累计结算口径差一倍，引用数字必须带计数器</div>
+<div class="foot"><span>来源：HashKey/港科大 12-21 展望，AInvest 报道</span><a class="go" href="https://www.ainvest.com/news/hashkeys-43-point-9-percent-ai-payments-poll-meets-a-four-cent-market-2612/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：NEAR Intents 条目为「规范已合并、SDK 未发布」，不是已上线功能，结算时长与小额费率均未公布。Base 数据来自 Agentic Finance Graph 的链上统计（EIP-3009 签名付款口径，93.3% 为抽样中已知 facilitator 发送占比），「注册 Agent 钱包」为其注册表口径，不等于全部 Agent。Stripe Dashboard 与 Razorpay 数字为官方宣布/公司自述，演示金额不代表真实交易量；HashKey 调查为机构自述口径。Bridge 牌照为 Stripe 官方宣布，GENIUS Act 下支付稳定币发行可能仍需单独批准。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
