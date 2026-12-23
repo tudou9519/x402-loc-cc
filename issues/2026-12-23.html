@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 开始自己买额度、自己付账：MPP 拿下 OpenRouter，x402 目录里买家仍稀缺 · x402 Agent 付费日报</title><meta name="description" content="过去 24 小时机器支付的主线是「Agent 自主付款」从演示走向真实账户。OpenRouter 12 月 22 日让 Agent 通过 MPP 自己买模型额度，稳定币一秒内结算、卡付款仍可能要人批准；Checkout.com 同日为 WhatsApp 助手 Twin 提供每笔一次性的付款凭证；日本 JCB 与 Google Cloud 签 MOU，要验证 Agent 交易确实出自用户意图，SmartBank 则公布 AI 专用预付卡两周数百笔的真实账本与五处卡点。数据侧，Coinbase x402 公开目录 12 月 22 日列出 52,316 个 API，但 71% 在过去 30 天只有一个或零个付费钱包。供给和管道都在加速，买家仍是瓶颈。今天收 6 条，均为 12 月 22 日事件或当日发布的数据，不拿旧闻凑数。">
+<meta property="og:title" content="Agent 开始自己买额度、自己付账：MPP 拿下 OpenRouter，x402 目录里买家仍稀缺 · x402 Agent 付费日报"><meta property="og:description" content="过去 24 小时机器支付的主线是「Agent 自主付款」从演示走向真实账户。OpenRouter 12 月 22 日让 Agent 通过 MPP 自己买模型额度，稳定币一秒内结算、卡付款仍可能要人批准；Checkout.com 同日为 WhatsApp 助手 Twin 提供每笔一次性的付款凭证；日本 JCB 与 Google Cloud 签 MOU，要验证 Agent 交易确实出自用户意图，SmartBank 则公布 AI 专用预付卡两周数百笔的真实账本与五处卡点。数据侧，Coinbase x402 公开目录 12 月 22 日列出 52,316 个 API，但 71% 在过去 30 天只有一个或零个付费钱包。供给和管道都在加速，买家仍是瓶颈。今天收 6 条，均为 12 月 22 日事件或当日发布的数据，不拿旧闻凑数。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>Agent 开始自己买额度、自己付账：MPP 拿下 OpenRouter，x402 目录里买家仍稀缺</h2><span class="date">2026-12-23 · 第 8 期 · 6 条</span></div>
+<p class="intro">过去 24 小时机器支付的主线是「Agent 自主付款」从演示走向真实账户。OpenRouter 12 月 22 日让 Agent 通过 MPP 自己买模型额度，稳定币一秒内结算、卡付款仍可能要人批准；Checkout.com 同日为 WhatsApp 助手 Twin 提供每笔一次性的付款凭证；日本 JCB 与 Google Cloud 签 MOU，要验证 Agent 交易确实出自用户意图，SmartBank 则公布 AI 专用预付卡两周数百笔的真实账本与五处卡点。数据侧，Coinbase x402 公开目录 12 月 22 日列出 52,316 个 API，但 71% 在过去 30 天只有一个或零个付费钱包。供给和管道都在加速，买家仍是瓶颈。今天收 6 条，均为 12 月 22 日事件或当日发布的数据，不拿旧闻凑数。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">竞争协议</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. OpenRouter 让 Agent 自己买额度：MPP 稳定币一秒结算，卡付款仍要人批</h3><p>OpenRouter 12 月 22 日宣布，Agent 可通过 Stripe 与 Tempo 的 Machine Payments Protocol（MPP）自主购买账户额度，不必等人在账单后台充值。流程是 HTTP 402 的经典形态：Agent 向额度购买端点发未付款请求，服务端返回 402 报价（含币种、总额与费用，报价 10 分钟过期），付款后返回 202 与购买 ID，Agent 轮询状态直到 credited。权限上必须用带 billing:write 的账户级管理密钥，普通 API 密钥与 workspace 密钥会被拒。稳定币走 Tempo，支持 OUSD 与 USDC.e，Tempo 自述一秒内结算、无需额外批准；卡付款走 Link，仅限美国与加拿大账户，仍可能要人在 Link 应用里批准。价格不便宜：最低买 5 美元额度，Tempo 稳定币默认费率 5%（含费上限 1 万美元），Link 卡 5.5%、最低 0.80 美元。文档还警告：链上转账超时后不能盲目重试，幂等键挡不住第二笔链上付款，必须先查购买状态。这是 MPP 拿到的高频开发者锚点——长任务跑到余额归零的静默失败，第一次有了协议级的自救路径；代价是 5% 的便利费，远高于链上结算本身的成本。</p>
+<div class="meta"><b>影响：</b> MPP 抢下模型额度这个高频场景，x402 与 MPP 的 402 之争进入真实账户</div>
+<div class="foot"><span>来源：Tempo/OpenRouter 12-22 宣布，OpenRouter 开发者文档，多家媒体报道</span><a class="go" href="https://cryptomode.com/news/openrouter-stablecoin-payments-tempo/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. Checkout.com 为 WhatsApp 助手 Twin 供付款：每笔批准发一张一次性凭证</h3><p>Checkout.com 12 月 22 日宣布为欧洲个人 AI 助手 Twin 提供付款与 agentic 凭证。Twin 是法国团队做的 WhatsApp 免费助手，仍为邀请制，公司自述注册量每天增长约 10%；用户可在对话里让它跨零售商比价、组篮，下单前每笔都要用户批准。关键设计在凭证：Agent 永远不接触真实卡号，用户每批准一笔，Checkout.com 就发一张单独的一次性凭证供 Agent 付款，范围过期或被撤销后即失效；商家收到的仍是自己熟悉的付款方式，无需改造。Checkout.com 称这是其开放、模块化 agentic commerce 路线的一部分，要支持跨平台与跨协议的 Agent 付款。风险面也要看：据报道 Meta 已在 12 月初给 Twin 30 天通知，要求其通用助手自 2027 年 1 月 4 日起在全球多数地区停止运行于 WhatsApp Business 接口，欧洲经济区等地因监管原因除外——入口在平台手里，是这类助手最脆弱的一环。</p>
+<div class="meta"><b>影响：</b> 一次性凭证成为卡轨道 Agent 付款的共识设计，但入口受制于平台</div>
+<div class="foot"><span>来源：Checkout.com 12-22 官方宣布</span><a class="go" href="https://www.checkout.com/newsroom/checkout-com-and-twin-partner-to-power-agentic-commerce-in-europe" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">竞争协议</span><span class="hot">热度 ★★★★</span></div>
+<h3>3. JCB 与 Google Cloud 签 MOU：先证明 Agent 买的是用户真想买的</h3><p>日本卡组织 JCB 12 月 22 日宣布与 Google Cloud Japan 签署 Agentic AI／Agentic Commerce 合作 MOU。三大探索领域：把 Google Cloud 与 AI 服务用进 JCB 会员应用等数字触点；在 Google Cloud 上做技术实证（PoC），验证如何确认并记录「Agent 的交易确实基于用户本人意图」；以及扩大 JCB 卡在 Google Wallet 的使用。JCB 2025 年 10 月已宣布参与 Google 的 Agent Payments Protocol（AP2）构建，本次 MOU 是把 AP2 的意图授权思路落到日本市场的具体合作框架。必须分清状态：这是 MOU 加 PoC，不是产品上线，具体内容与时间都待后续协商，报道称实证最早在 2027 财年。JCB 此前表示美国式支付系统未必适合日本商业习惯——卡网络亲自下场做意图证明，说明「授权可验证」正在从协议卖点变成发卡侧的刚需。</p>
+<div class="meta"><b>影响：</b> AP2 的意图授权从规范走向卡网络实证，但离上线还远</div>
+<div class="foot"><span>来源：JCB 12-22 官方新闻稿（PR TIMES）</span><a class="go" href="https://enterprisezine.jp/news/detail/25837" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">市场数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. 日本 AI 专用预付卡两周账本：数百笔付款，五处卡点全在商家侧</h3><p>日本金融科技 SmartBank 12 月 22 日公布 OneBank AI Card 的使用数据：这张 12 月 8 日上线的 Visa 虚拟预付卡专供 AI Agent 付款，用户预充至多 10 万日元，可设单笔/单日/单月限额，付款后 App 推送通知。截至 12 月 21 日两周内批准付款数百笔，按收款方名称分类：日用品杂货店 17.5%、餐饮外卖 12.8%、综合电商与电器零售 11.3%、爱好游戏周边 10.8%，也有电影票、活动票、新干线与住宿。更有价值的是它列出的五处卡点：商家风控把 AI 操作判为机器人而拒付；3-D Secure 等身份验证 Agent 独自完不成；超限额被拒时拒绝原因传不回 AI；过半付款经支付钱包，账单只显示钱包名、看不出买了什么、哪个 AI 付的；商家发货才扣款导致余额与通知延迟。SmartBank 同日开始招募 AI Agent 开发者与在线商家做联合实验。数字为公司自述、样本仅数百笔，但这是少数公开的真实 Agent 消费账本：卡能发出去，商家侧的验证、归因与错误回传才是瓶颈。</p>
+<div class="meta"><b>影响：</b> 真实账本显示瓶颈不在发卡，而在商家验证、归因与拒付回传</div>
+<div class="foot"><span>来源：SmartBank 12-22 公布，多家日本媒体报道（公司自述）</span><a class="go" href="https://finance.biggo.com/news/93058d23-17a2-4170-bee4-66dedd1d30f8" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★★</span></div>
+<h3>5. x402 目录 52,316 个 API 全量盘点：71% 只有一个或零个付费钱包</h3><p>AsterPay 12 月 22 日全量读取 Coinbase x402 facilitator 的公开发现列表并发布统计：目录列出 52,316 个 API、3,803 台服务器、2,942 个收款钱包；随机抽 600 台服务器询价，592 台给出有效报价，中位价每次调用 0.005 美元，76.5% 定价一美分或更低，99.0% 接受 Base 付款。过去 30 天调用约 467 万次，但十台服务器就拿走了 89% 的调用。买家侧更冷：70.6% 的 API 过去 30 天只有一个或零个付费钱包，25.5% 有 2–4 个，只有 480 个（0.9%）有 10 个或更多。口径要看清：只统计进了 Coinbase 目录的 API，目录外不计；付费钱包不等于独立买家，一个人可有多个钱包，也分不清付款的是 Agent、脚本还是人；API 入目录的前提是有一笔付款结算过。结论与本站连日跟踪一致：供给侧已经过剩——上架不等于有客户，真正稀缺的是会重复付费的买家，且他们只为搜索、读页、模型调用这类自己做不了的事付钱。</p>
+<div class="meta"><b>影响：</b> 供给过剩、买家稀缺，x402 的瓶颈从上架转到获客</div>
+<div class="foot"><span>来源：AsterPay 12-22 统计（Coinbase x402 公开目录全量读取）</span><a class="go" href="https://mta-sts.asterpay.io/learn/x402-statistics/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">巨头接入</span><span class="hot">热度 ★★★</span></div>
+<h3>6. Stripe 插件进 Grok Build：Agent 建站时顺手找服务、开通、付款</h3><p>Stripe 12 月 22 日在 X 宣布为 xAI 的 Grok Build 发布官方插件，已上 Grok 市场并带验证徽章，运行在 Grok Bot 桌面应用内。插件打包 11 项技能，覆盖 Stripe 集成最佳实践、API/SDK 升级指导，以及通过 Stripe MCP 服务器访问账户数据；据报道其 Provisioning 能力让 Agent 在建站过程中发现、开通并为第三方服务付款，涉及托管、数据库、域名等 60 多家服务商，付费层走 Shared Payment Token 与用户设定的支出限额，服务商凭证由 Stripe 保管注入、模型不接触原始密钥。边界要说清：这是开发者工具插件，不是面向消费者的付款产品；Agent 能触及账户数据意味着权限配置与人工审查更重要，且开通的服务会持续计费，活动结束不等于账单结束。继 OpenRouter 买额度之后，Stripe 同日把「Agent 采购」推进到建站全流程——卖铲子的同时，也在卖 Agent 的采购通道。</p>
+<div class="meta"><b>影响：</b> Agent 采购从买额度扩到开通整套服务，权限与持续计费是新风险</div>
+<div class="foot"><span>来源：Stripe 12-22 宣布（X），多家媒体报道</span><a class="go" href="https://cryptobriefing.com/stripe-plugin-xai-grok-build/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：OpenRouter 费率与限额来自其开发者文档与多家 12-22 报道，Tempo 结算时长为 Tempo 自述；Checkout.com 注册增速为公司自述，Twin 仍为邀请制。JCB 为 MOU 与 PoC 阶段，无上线日期。SmartBank 数字为公司自述，样本为数百笔、按收款方名称分类。x402 目录统计为 AsterPay 12-22 全量读取 Coinbase facilitator 公开发现列表，目录外 API 不计，付费钱包不等于独立买家或 Agent。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
