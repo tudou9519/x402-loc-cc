@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收据在 Node 外验不过、MPP 只有 7 家真开价：圣诞前夜机器支付全是实测账 · x402 Agent 付费日报</title><meta name="description" content="圣诞假期没有巨头新产品发布，过去 24 小时最有价值的是五组实测。LLM4Agents 12 月 24 日拿 21 家卖家的真实签名报价在五个运行时验证：Node 过 19 家，Bun、Deno 与 Cloudflare Workers 只过 6 家，Chrome 只过 4 家，根因是官方 SDK 少传一个参数，修复 PR 还没合并。API Evangelist 同日首测竞争协议 MPP：探了 196 家最可能接入的服务商，只有 7 家返回合格的付款挑战，其中 6 家本来就在做 x402。链上账本一侧，Base 过去 24 小时有 166,094 笔 x402 式签名付款，但已知 facilitator 只承载约 0.4% 的金额，付款钱包里能对上注册 Agent 的只有 69 个。新链一侧，Sui 上一个独立 facilitator 宣布主网上线、买家不用持有 SUI；TRON 的 x402 则被查出全生命周期只有 39 次合约调用。今天收 8 条，实测与一手来源优先，单一来源逐条标明。">
+<meta property="og:title" content="收据在 Node 外验不过、MPP 只有 7 家真开价：圣诞前夜机器支付全是实测账 · x402 Agent 付费日报"><meta property="og:description" content="圣诞假期没有巨头新产品发布，过去 24 小时最有价值的是五组实测。LLM4Agents 12 月 24 日拿 21 家卖家的真实签名报价在五个运行时验证：Node 过 19 家，Bun、Deno 与 Cloudflare Workers 只过 6 家，Chrome 只过 4 家，根因是官方 SDK 少传一个参数，修复 PR 还没合并。API Evangelist 同日首测竞争协议 MPP：探了 196 家最可能接入的服务商，只有 7 家返回合格的付款挑战，其中 6 家本来就在做 x402。链上账本一侧，Base 过去 24 小时有 166,094 笔 x402 式签名付款，但已知 facilitator 只承载约 0.4% 的金额，付款钱包里能对上注册 Agent 的只有 69 个。新链一侧，Sui 上一个独立 facilitator 宣布主网上线、买家不用持有 SUI；TRON 的 x402 则被查出全生命周期只有 39 次合约调用。今天收 8 条，实测与一手来源优先，单一来源逐条标明。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>收据在 Node 外验不过、MPP 只有 7 家真开价：圣诞前夜机器支付全是实测账</h2><span class="date">2026-12-25 · 第 10 期 · 8 条</span></div>
+<p class="intro">圣诞假期没有巨头新产品发布，过去 24 小时最有价值的是五组实测。LLM4Agents 12 月 24 日拿 21 家卖家的真实签名报价在五个运行时验证：Node 过 19 家，Bun、Deno 与 Cloudflare Workers 只过 6 家，Chrome 只过 4 家，根因是官方 SDK 少传一个参数，修复 PR 还没合并。API Evangelist 同日首测竞争协议 MPP：探了 196 家最可能接入的服务商，只有 7 家返回合格的付款挑战，其中 6 家本来就在做 x402。链上账本一侧，Base 过去 24 小时有 166,094 笔 x402 式签名付款，但已知 facilitator 只承载约 0.4% 的金额，付款钱包里能对上注册 Agent 的只有 69 个。新链一侧，Sui 上一个独立 facilitator 宣布主网上线、买家不用持有 SUI；TRON 的 x402 则被查出全生命周期只有 39 次合约调用。今天收 8 条，实测与一手来源优先，单一来源逐条标明。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. 签名收据跨运行时翻车：21 家卖家 Node 过 19 家，Workers 只过 6 家</h3><p>LLM4Agents 12 月 24 日发布实测：从 Coinbase Bazaar 与 PayAI 两目录取 5,554 个卖家主机发未付款请求，4,957 个返回 402 报价，其中只有 51 个附带签名报价（约 1%），30 个用 EIP-712、21 个用 JWS。拿这 21 份真实 JWS 报价用官方 SDK 的验签函数在五个运行时各验一遍：Node 通过 19 家，Bun、Deno、Cloudflare Workers 运行时各只通过 6 家，Chrome 只通过 4 家，报价本身完全相同。根因是 SDK 少传一个参数：其依赖库 jose 在非 Node 运行时走 WebCrypto 构建，导入公钥时必须显式给出算法，SDK 没传，签名头里明明有。官方指南的示例公钥文件也没写算法字段，卖家照抄，于是 19 家正常卖家里 13 家在 Node 之外验不过；SDK 示例客户端把异常一律当签名无效，跑在 Bun 上的买家会直接放弃这 13 家诚实卖家。修复 PR #4877 发稿时仍未合并，且修不了两个问题：Chrome 还会被 7 家卖家公钥文件缺 CORS 头挡住；规范示例用的 ES256K 算法在 WebCrypto 里根本不支持，照示例做的卖家将是第一个踩坑的。更危险的是 12 月 23 日已合并未发布的 PR #4811：允许把公钥塞进签名头里验签，实测用攻击者密钥冒充卖家能被新函数接受，待合并的指南改动又把该函数设为示例默认且不比对密钥归属。EIP-712 的 30 家则在五运行时全过。</p>
+<div class="meta"><b>影响：</b> 收据是买家事后维权的凭据，验不过等于没收据；卖家先用 EIP-712 更稳</div>
+<div class="foot"><span>来源：LLM4Agents 12-24 实测分析（自测）</span><a class="go" href="https://www.llm4agents.com/blog/x402-signed-offers-receipts-jws-verify-outside-node-census-audit" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">竞争协议</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. MPP 首测：探 196 家只有 7 家真开价，6 家本来就在做 x402</h3><p>API Evangelist 12 月 24 日首次实测 Stripe 与 Tempo 的机器支付协议 MPP：挑目录里 17 家自标 MPP/Tempo 加 180 家自标 x402 的服务商（去重后 196 家），无凭证调用其 OpenAPI 文档里标记付费的操作，只认带齐 id、realm、method、intent 四个参数的合格 Payment 挑战，并用不存在的路径做对照防全站乱挑战。结果只有 7 家返回合格挑战：PostalForm、Emboss 走 Stripe，Delx、Merit Systems（AgentCash）、Counterparty Check 走 Tempo，SCVD General Store、Agent Ready 走 EVM 链；另有 2 家只在文档里声明、实际不开价。三个信号值得记：一是自标 MPP 的 17 家里只有 1 家真在服务，标签不等于接入；二是 7 家里 6 家本来就在做 x402、两条付费路径还带着 x402 字样，MPP 是叠在 x402 之上而非替代，同一端点挂两种挑战格式；三是结算方式已分三路（Tempo 3、Stripe 2、EVM 2），但 7 家全部只用一次性 charge，规范里的计量 session 无人启用。同一目录里 x402 的验证接入方为 23 家，MPP 约为其三分之一。须注意样本只含目录已收录且文档写明付费路径的服务商，7 是下限不是全网总数。</p>
+<div class="meta"><b>影响：</b> 竞争协议的真实接入仍在个位数，双协议同端点成卖家默认打法</div>
+<div class="foot"><span>来源：API Evangelist 12-24 实测（单一来源）</span><a class="go" href="https://apievangelist.com/2026/12/24/machine-payments-protocol-measured-at-seven/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★★</span></div>
+<h3>3. Base 24 小时链上账本：166,094 笔签名付款，注册 Agent 钱包只有 69 个</h3><p>Agentic Finance Graph 12 月 25 日 01:30 UTC 更新的链上计数显示，截至 12 月 25 日 00:52 UTC 的 24 小时内，Base 上 USDC 出现 166,094 笔以 x402 方式签名的付款（EIP-3009 签名授权、他人上链），随机抽样 3,751 笔中 87.8% 由已知 x402 facilitator 发出。付款钱包共 7,852 个，其中能对上注册 AI Agent 的只有 69 个。金额口径则完全是另一回事：这批付款总额 228 万美元，但已知 facilitator 承载的只占约 0.4%，绝大部分是大额转账借用了同一种签名方式、并非 x402 消费；Coinbase x402 目录里在 Base 收到钱的卖家 630 个、合计约 4.2 万美元，Solana 一侧为 1,996 笔、约 6.7 万美元。12 月 19 至 23 日逐日拆分还显示单个卖家主导波动：其最忙一天收 271,444 笔、最闲 17,507 笔，其余所有卖家合计每天 8.7 万至 10.5 万笔。读这类数字要分清三件事：签名方式相同不等于 x402 交易，笔数大不等于金额大，程序签名不等于注册 Agent 在买东西。</p>
+<div class="meta"><b>影响：</b> 笔数与金额必须分开读，真实 Agent 买家仍是极少数</div>
+<div class="foot"><span>来源：Agentic Finance Graph 12-25 链上统计（EIP-3009 口径）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. facilitator 集中度快照：18 家在册，Coinbase 与 PayAI 占累计笔数过半</h3><p>AgentEconomy 12 月 24 日快照：其跟踪的 x402 facilitator 共 18 家，按累计交易笔数计，Coinbase 占 27.4%、PayAI 占 23.8%，两家合计约 51.2%；Dexter 占 15.2%、DayDreams 占 5.4%、Pieverse 占 0.6%，其余多家合并的 Other 占 27.6%。facilitator 负责验证付款并上链结算，卖家因此不用自建链上基础设施；但结算越集中在一个两个 facilitator，开放标准之上就越长出一层事实上的守门人，费率、可用性与合规审查都由这一层决定。口径须注意：份额按笔数算、专做大额少笔的 facilitator 排名会被低估；facilitator 身份来自社区维护的链上注册表，新入局者开始结算后才进入统计。同一来源的累计口径为 12 条链 2.164 亿笔、总转账约 4,464 万美元，含重复请求与测试交易，与上一条 Base 单链口径不可直接相加。</p>
+<div class="meta"><b>影响：</b> 开放协议的结算层正在集中，守门人风险与便利同源</div>
+<div class="foot"><span>来源：AgentEconomy 12-24 快照（已知 facilitator 口径）</span><a class="go" href="https://agenteconomy.to/stats/x402-facilitators" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. Sui 独立 x402 facilitator 主网上线：买家不用持有 SUI，最低 0.01</h3><p>Sui 开发者论坛 12 月 24 日更新：一个独立运营的 x402 facilitator 已在 Sui 主网与测试网同时结算，零手续费、不托管密钥与资金。USDC 与 USDSUI 付款走免 gas 转账，Agent 钱包可以只持有稳定币、不必备 SUI 付手续费，最低金额 0.01；作者称两种币都已在主网用真钱跑通，交易摘要放在仓库 PROOF.md。配套给了一个单文件、无依赖的示例商店，改内容与价格即可把自己的 API 变成按次收费。作者同时更正标题里的「首个」无法证明，应读作「一个独立 facilitator」，并明说这仍是单个小服务器、已知限制写在 SECURITY.md、可自行部署副本。这是新链接入的典型形态：先有个人维护的结算服务与可复制示例，离有规模的卖家与买家还很远，稳定性与持续维护都系于单人。</p>
+<div class="meta"><b>影响：</b> 免 gas 加零费降低试用门槛，但单人维护的可用性要打折看</div>
+<div class="foot"><span>来源：Sui 开发者论坛 12-24 开发者自述（单一来源）</span><a class="go" href="https://forums.sui.io/t/the-first-live-x402-facilitator-on-sui-agents-pay-usdc-per-api-call-verified-humans-read-free/49391/8" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★★</span></div>
+<h3>6. TRON 上的 x402 实查：规范已合并、官方 SDK 未到，合约全生命周期 39 次调用</h3><p>Tronergy 12 月 24 日只读核查 TRON 上的 x402：规范 12 月 8 日已合并，但官方 SDK 尚无 TRON 代码（PR #4629 仍开着），现有实现靠 BANK OF AI 自有 SDK 与 facilitator。主网付款合约从 7 月 2 日到 12 月 8 日全生命周期只有 39 次调用，33 次成功、5 次被合约拒绝、1 次能量不足，之后再无调用。成本是硬伤：TRON 的 USDT 没有签名授权函数，x402 只能借 Permit2 合约，Agent 须先花一笔正常交易做授权，且有客户端会批无限额度；两笔真实 x402 付款的网络成本分别约 10.22 与 16.82 TRX（由 facilitator 承担），几美分的按次收费在这种成本下不成立，作者结论是 TRON 上更适合预付额度或大额订单。须注意 Tronergy 本身卖 TRON 能量、不支持 x402，立场已自报；计数不含 GasFree 的另一合约。</p>
+<div class="meta"><b>影响：</b> 规范合并离能用还有 SDK 与成本两道坎，新链别只看合并新闻</div>
+<div class="foot"><span>来源：Tronergy 12-24 只读核查（单一来源，利益相关已自报）</span><a class="go" href="https://tronergy.io/blog/ai-agent-payments-tron" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">协议实测</span><span class="hot">热度 ★★★★</span></div>
+<h3>7. 100 个付费 API 探针：98 个没有卡支付退路，15 个已双挂 MPP</h3><p>StoreGate 12 月 24 日对 100 个不同主机的付费 Agent API 做只读未付款探针（样本来自 Coinbase CDP Bazaar 55 个、PayAI Bazaar 44 个、402.shop 1 个）：91 个返回活的 402 挑战，7 个已是 404 死链；81 个只支持 x402 v2、8 个 v1 与 v2 双支持、1 个只有 v1；15 个同时挂了 MPP 的 Payment 挑战，与上一条 MPP 实测互相印证。最刺眼的是 98 个完全没有 Stripe 或卡支付退路——不能持有链上 USDC 的企业采购与人类开发者直接被挡在门外；只有 9 个同时给出 v2 与 v1 两套发现结构，旧爬虫读不到其余卖家的请求格式；还有 4 个目录价与实时报价不一致，最夸张的一个目录标 0.005 USDC、实时开价 2 USDC，相差 400 倍，按缓存价做预算的 Agent 会当场放弃。须注意这是卖修复服务的厂商自测、样本仅 100 个主机，比例只能当方向参考。</p>
+<div class="meta"><b>影响：</b> 只收链上稳定币等于放弃企业卡预算，目录价不可信须以实时报价为准</div>
+<div class="foot"><span>来源：StoreGate 12-24 厂商自测基准（单一来源）</span><a class="go" href="https://storegate.samedaydesk.com/guides/x402-98-percent-stripe-card-fallback-gap-dec-2026" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">融资</span><span class="hot">热度 ★★★</span></div>
+<h3>8. TermiX 完成 Pre-A：估值 5,000 万美元自报，融资金额未披露</h3><p>据 12 月 24 日报道，Agent 链上商业协议 TermiX 完成 Pre-A 轮，公司自报估值 5,000 万美元，12 月 23 日宣布，投资方包括 DWF Ventures、ZeroBase、OGV、GoPlus、Andes Ventures、TFund 与 CGV，未披露融资金额、无领投方被点名；连同种子轮累计十余家机构，包括 YZi Labs。TermiX 的设计是让 Agent 互相雇佣、付款与评价：智能合约做托管、质押、信誉、交付验证与争议仲裁，产品含 Agent 任务市场与按次付费的 x402 API 市场。公司自报截至 12 月 22 日约 69.86 万个 Agent 任务、总交易量约 3,540 万美元、累计协议收入约 68.5 万美元（服务订单初始费率 2%），均未经独立审计。估值无金额、无领投、运营数字自报，这轮融资能证明的是资本愿意为 Agent 商业叙事付费，不能证明上述交易量是真实外部需求。</p>
+<div class="meta"><b>影响：</b> 资本继续押注 Agent 互市，但自报量与真实需求之间没有审计桥梁</div>
+<div class="foot"><span>来源：CMO Intern 12-24 报道，汇总 CryptoRank、PANews 等（单一汇总来源）</span><a class="go" href="https://www.cmointern.com/2026/12/termix-closes-pre-round-at-50m.html" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：Base 数字为 Agentic Finance Graph 按 EIP-3009 签名付款（x402 exact 方案的签名方式）统计，含同签名方式的非 x402 大额转账，金额口径与笔数口径不可混读；facilitator 份额为 AgentEconomy 按累计交易笔数统计，非金额份额。MPP 的 7 家是 API Evangelist 在其目录 196 家样本内的下限，未收录的服务商不在样本内。StoreGate 为厂商自测基准、样本 100 个主机。Sui facilitator 为开发者自述，作者已更正「首个」无法证明。TRON 调用数为 Tronergy 只读链上计数，不含 GasFree 合约。TermiX 估值为公司自报、融资金额未披露，运营数字未经独立审计。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
