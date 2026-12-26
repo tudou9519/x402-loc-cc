@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayAI 上 BSC、Stripe 给 MPP 点名四家：圣诞周末机器支付在扩链与扩卖家 · x402 Agent 付费日报</title><meta name="description" content="周末窗口放宽到 72 小时，今天的主线是扩围。PayAI 12 月 25 日宣布 facilitator 在 BNB Smart Chain 上线，首家卖家 Elfa 已在该链结算；Stripe 12 月 23 日点名 Fly.io、OpenRouter、Extend、Higgsfield 四家可经 MPP 被 Agent 直接付费（OpenRouter 本刊 12 月 23 日已报，今天补的是四家名单与托管/模型账单这个场景）。可靠性一侧，LLM4Agents 12 月 25 日实测 x402 2.35.0 的「facilitator 没 gas」修复：TypeScript 示例默认不接、10 个缺 gas 案例仍全报交易失败；Coinbase Bazaar 则被卖家实报结算成功却在 54,319 条目录里查无此店。链上账本更新到 12 月 25 日晚：Base 24 小时 181,935 笔签名付款，注册 Agent 钱包只剩 56 个。今天收 8 条，单一来源逐条标明。">
+<meta property="og:title" content="PayAI 上 BSC、Stripe 给 MPP 点名四家：圣诞周末机器支付在扩链与扩卖家 · x402 Agent 付费日报"><meta property="og:description" content="周末窗口放宽到 72 小时，今天的主线是扩围。PayAI 12 月 25 日宣布 facilitator 在 BNB Smart Chain 上线，首家卖家 Elfa 已在该链结算；Stripe 12 月 23 日点名 Fly.io、OpenRouter、Extend、Higgsfield 四家可经 MPP 被 Agent 直接付费（OpenRouter 本刊 12 月 23 日已报，今天补的是四家名单与托管/模型账单这个场景）。可靠性一侧，LLM4Agents 12 月 25 日实测 x402 2.35.0 的「facilitator 没 gas」修复：TypeScript 示例默认不接、10 个缺 gas 案例仍全报交易失败；Coinbase Bazaar 则被卖家实报结算成功却在 54,319 条目录里查无此店。链上账本更新到 12 月 25 日晚：Base 24 小时 181,935 笔签名付款，注册 Agent 钱包只剩 56 个。今天收 8 条，单一来源逐条标明。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>PayAI 上 BSC、Stripe 给 MPP 点名四家：圣诞周末机器支付在扩链与扩卖家</h2><span class="date">2026-12-26 · 第 11 期 · 8 条</span></div>
+<p class="intro">周末窗口放宽到 72 小时，今天的主线是扩围。PayAI 12 月 25 日宣布 facilitator 在 BNB Smart Chain 上线，首家卖家 Elfa 已在该链结算；Stripe 12 月 23 日点名 Fly.io、OpenRouter、Extend、Higgsfield 四家可经 MPP 被 Agent 直接付费（OpenRouter 本刊 12 月 23 日已报，今天补的是四家名单与托管/模型账单这个场景）。可靠性一侧，LLM4Agents 12 月 25 日实测 x402 2.35.0 的「facilitator 没 gas」修复：TypeScript 示例默认不接、10 个缺 gas 案例仍全报交易失败；Coinbase Bazaar 则被卖家实报结算成功却在 54,319 条目录里查无此店。链上账本更新到 12 月 25 日晚：Base 24 小时 181,935 笔签名付款，注册 Agent 钱包只剩 56 个。今天收 8 条，单一来源逐条标明。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. PayAI facilitator 上 BNB Smart Chain：首家卖家 Elfa 已结算，BSC 稳定币走 Permit2</h3><p>PayAI 12 月 25 日宣布其 x402 facilitator 在 BNB Smart Chain 上线，与 Solana、Base、Arbitrum、Polygon 等并列；已在用 PayAI 的卖家只需在 x402 v2 路由里加一个 BSC 付款选项。首家在 BSC 结算的卖家是卖实时市场情报的 Elfa，它此前已通过 PayAI 收 x402 付款、同时保留 Stripe。技术细节值得记：BSC 主流稳定币 Binance-Peg USDC 与 USDT 不支持 EIP-3009 签名授权，PayAI 改走 Permit2 结算——这意味着买家侧多一层授权语义，与 Base 上一次签名即付的体验不同。PayAI 引 8004scan 称 BNB Chain 有 389,139 个 ERC-8004 注册 Agent、为各链最多，并把身份（ERC-8004）加 x402 付款加商业标准打包成「全栈」叙事；注册数不等于活跃买家，本刊连日账本显示真实付费 Agent 仍是极少数。BSC 测试网在 PayAI 免费。</p>
+<div class="meta"><b>影响：</b> 第二大 facilitator 把卖家带进 BSC，但 Permit2 授权与注册数注水都要打折看</div>
+<div class="foot"><span>来源：PayAI 12-25 官方博客（公司自述）</span><a class="go" href="https://blog.payai.network/payai-live-on-bnb-smart-chain/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">竞争协议</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. Stripe 点名 MPP 四家：Fly.io 托管、OpenRouter 模型额度，Agent 先付自己的账单</h3><p>据 12 月 25 日报道，Stripe 12 月 23 日点名四家可经 Machine Payments Protocol 被 Agent 直接付费的服务：Fly.io（应用托管）、OpenRouter（模型 API，本刊 12 月 23 日已报其 12 月 22 日上线）、Extend（文档转数据）、Higgsfield（视频生成）。新信息在场景与边界：Fly.io 11 月已让 Agent 买 5 至 100 美元固定档位额度，但每笔仍要在 Stripe Link 应用里由人批准，Agent 还须附一句人话说明花钱理由；OpenRouter 稳定币走 Tempo 费率 5%、卡走 Link 5.5%、最低买 5 美元。Stripe 同时向所有企业开放向 Agent 收费，卡最低 0.50 美元、稳定币最低 0.01 美元。限制一串：稳定币收款需 Stripe 先批准且不对纽约企业开放，Link 卡付款限美国/加拿大账户；OpenRouter 文档警告幂等键挡不住第二笔链上转账，重试可能付两次。与昨日 MPP 实测只有 7 家真开价对照，Stripe 的打法是先拿下托管与推理这两张 Agent 真实账单，再谈长尾。</p>
+<div class="meta"><b>影响：</b> MPP 从协议名单走向真实账单，但人批、地域与双付风险都在</div>
+<div class="foot"><span>来源：Product Watch 12-25 报道，转述 Stripe 12-23 点名（单一来源）</span><a class="go" href="https://test.productwatch.io/stories/your-ai-agent-can-now-pay-its-own-hosting-and-model-bills-through-stripe" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
+<h3>3. facilitator 没 gas 的修复已发布却默认不接：10 个案例仍全报交易失败</h3><p>LLM4Agents 12 月 25 日周报实测 x402 2.35.0（12 月 21 日发布）：新错误码能明说「facilitator 余额不足、别重新签名」，但 TypeScript 是 opt-in——facilitator 的 signer 须额外提供三个读方法才启用，官方仓库九个示例文件一个都没接。在 Base Sepolia 分叉上 10 个 relayer 缺 gas 的案例里，2.35.0 示例配置 0 个说清原因、全报交易失败（旧版还有 2 个误报签名无效，升级至少去掉了最坏答案）；补上三个读方法后 10 个全对，Python 2.32.0 默认也全对，但代价是固定 50 万 gas 上限让它在 4 个本可结算的案例里提前拒绝。买家侧更没跟上：新错误码在 @x402/core、fetch、axios 2.35.0 里都不出现，官方客户端不会据此行动，Agent 得自己读 errorReason。同周另外三处结算语义修复（Solana Go、支付通道、智能钱包）都在 2.35.0 之后合并、尚未进任何发布；Stellar 仍把被拒与轮询超时报成同一个失败，issue #4900 开着、修复 PR #4901 待合并。公共 facilitator 12 月 25 日 relayer 余额 0.0043 ETH、较一周前回升。</p>
+<div class="meta"><b>影响：</b> 版本号不等于行为：问 facilitator 接没接余额检查，比问版本有用</div>
+<div class="foot"><span>来源：LLM4Agents 12-25 周报实测（自测）</span><a class="go" href="https://llm4agents.com/blog/agentic-week-2026-12-25" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">协议实测</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. 结算成功却查无此店：卖家实报 Bazaar 目录 54,319 条里找不到自己</h3><p>卖家 Chemical Century 12 月 25 日在 coinbase/cdp-sdk 仓库开 issue #917：其 x402 v2 资源经 CDP facilitator 在 Base 主网成功结算 USDC，19 次受控购买里至少 10 次的付款载荷带齐 resource 与 bazaar 扩展元数据，但按收款地址查商家发现接口返回零资源，全量扫描目录 54,319 条也零匹配，品牌域名与 Workers 部署域名都查不到；同一批资源在 x402scan 上有 10 个在册。12 月 25 日当天四笔 0.025 USDC 的受控交易均结算成功。卖家自报局限：没留存 facilitator 的 EXTENSION-RESPONSES 响应头，无法证明元数据是被拒还是被吞，请求 CDP 团队追踪代表性交易；issue 发稿时无官方回复，且与既有 #806、#860 同型。对卖家的含义直接：能收钱不等于能被发现，目录索引是独立的一层故障，入目录要单独验证、不能拿结算成功当证据。</p>
+<div class="meta"><b>影响：</b> 收钱与被发现是两层系统，卖家须分别验证</div>
+<div class="foot"><span>来源：GitHub coinbase/cdp-sdk issue #917，12-25 卖家实报（单一来源）</span><a class="go" href="https://github.com/coinbase/cdp-sdk/issues/917" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. Base 账本更新：24 小时 181,935 笔签名付款，注册 Agent 钱包 56 个</h3><p>Agentic Finance Graph 数据更新到 12 月 25 日 18:11 UTC：截至当日 17:52 UTC 的 24 小时，Base 上 USDC 有 181,935 笔以 x402 方式签名的付款（EIP-3009 签名授权、他人上链），随机抽样 3,998 笔中 88.9% 由已知 x402 facilitator 发出；付款钱包 8,295 个，其中能对上注册 AI Agent 的只有 56 个，较昨日上午口径的 69 个还少。Coinbase 目录卖家一侧，716 个卖家在 Base 收到钱、合计 50,774 美元（截至 16:33 UTC）。该站对 12 月 19 至 23 日的逐日拆分维持昨日结论：单日笔数 11.5 万至 37.7 万之间大幅摆动、主要由单个卖家驱动，其余卖家合计每天 8.7 万至 10.5 万笔，金额每天约 1 万至 2 万美元。这是昨日条目的数据进展而非新事件：笔数热闹、金额小、真实注册 Agent 买家仍在两位数。</p>
+<div class="meta"><b>影响：</b> 同一账本的晚间更新：笔数涨、Agent 买家没涨</div>
+<div class="foot"><span>来源：Agentic Finance Graph 12-25 晚间更新（EIP-3009 口径）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★</span></div>
+<h3>6. 402guard 开源：给 x402 v2 Agent 的本地支出上限与付款前护栏</h3><p>开发者 12 月 25 日在 Dev.to 宣布开源 402guard（MIT）：402guard-core 0.1.0 零运行时依赖，做严格的 PAYMENT-REQUIRED 解析（64KB 上限）、Base USDC 规范校验、收款地址校验与钉住、静态反 SSRF（含十进制/十六进制/八进制 IP）、punycode 检查与提示注入启发式；402guard-sdk 0.1.0 提供 createGuardedFetch 包装，带单笔/每小时/每日原子支出上限、TTL 缓存、Idempotency-Key 与 fail-closed 默认（远程护栏不可用时拒绝付款而非放行）。npm 记录显示 0.1.0 于 12 月 25 日 14:56 UTC 发布。此前其托管版护栏端点与免费验证器已上线，这次是把客户端包开源去厂商锁定。须注意这是个人项目首版、无采用数据，护栏规则的完备性未经第三方审计；但方向与本刊连日实测对齐——目录价会漂移、重试会双付、卖家会先收钱后报错，买家侧本地上限与失败关闭是刚需。</p>
+<div class="meta"><b>影响：</b> 买家护栏开始开源化，fail-closed 是正确默认</div>
+<div class="foot"><span>来源：Dev.to 12-25 发布帖与 npm 记录（开发者自述）</span><a class="go" href="https://feedsmonitor.com/article/releasing-402guard-sdk-mit-local-spend-caps-and-pre-payment-d269f6e35a" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★</span></div>
+<h3>7. Sui 客户端 SDK 补上「付了没拿到答案」：重发原付款取回原答复</h3><p>Sui 开发者论坛 12 月 25 日更新一个 x402 客户端 SDK 与中间件（与昨日主网 facilitator 是不同作者、不同项目）：作者自 8 月起在测试网实测「付款已结算但响应没到买家手里」，官方 @x402/hono 中间件与自家实现都会让买家重发同一付款后吃一个 402、拿不到内容。新版给 Hono、Express、Next.js 加了已保存答复：同一买家重发付款直接返回原答复、处理器不重跑，也可套在官方中间件前面；处理器在结算后失败的，可允许重发重跑至多三次、不再收费，默认关。防冒领靠 payment-identifier 扩展的私密付款 ID，因为链上已结算付款谁都能复制。仍是测试网、内置存储在内存里、多服务器需自备共享存储，作者在招一家卖家试用；Sui 网络 ID 规范（sui:testnet）在 x402 基金会仓库 PR #3081 评审中。这正是昨日 Younanix「付了拿不到货」问题的卖家侧修法之一，但离主网与规模还远。</p>
+<div class="meta"><b>影响：</b> 交付语义在补课：重发取回原答复应成中间件标配</div>
+<div class="foot"><span>来源：Sui 开发者论坛 12-25 开发者自述（单一来源，测试网）</span><a class="go" href="https://forums.sui.io/t/an-x402-client-sdk-middleware-for-sui-testnet-feedback-wanted/49421/2" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★</span></div>
+<h3>8. Api2Pdf 按次付费实测：upto 方案上限 0.05 美元，API key 仍优先</h3><p>Api2Pdf 12 月 25 日发布 x402 按次付费指南并实测未付款报价：无 Authorization 头调用 v2 接口返回 402，PAYMENT-REQUIRED 头解码为 x402 v2、upto 方案——客户端授权上限金额、服务端只结算实际成本，当前单次上限 0.05 美元（50,000 原子单位 USDC，Base）。指南给出 TypeScript 与 Python 客户端、拒绝超上限报价的支出策略、收据读取与多步付费串联（两次渲染加一次合并）。诚实边界写得很清：作者只把客户端跑到解析报价并签名为止，签名后的重试没有发出、没有真付款，付费响应示例来自上线公告。另一个细节：带 API key 调用时 key 优先、照常扣账户额度，x402 是增补路径而非替代。upto 方案对成本可变的服务（渲染、推理、抓取）比 exact 固定价更贴合，但上限授权也意味着买家策略必须自己把关。</p>
+<div class="meta"><b>影响：</b> upto 上限计价落地到具体商户，验证深度只到报价为止</div>
+<div class="foot"><span>来源：Api2Pdf 12-25 指南（商户自述，未真实付款）</span><a class="go" href="https://www.api2pdf.com/Pay-per-PDF-with-x402-A-Hands-On-Guide-to-Calling-Api2Pdf-Without-an-API-Key" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：Base 数字为 Agentic Finance Graph 按 EIP-3009 签名付款统计（截至 12 月 25 日 17:52 UTC 的 24 小时），含同签名方式的非 x402 转账，笔数与金额不可混读；注册 Agent 钱包为其注册表匹配口径。PayAI 的 BSC 注册 Agent 数引 8004scan、为公司转述。Stripe 四家名单据 12 月 25 日报道转述 Stripe 12 月 23 日点名，未见 Stripe 官方原文。Bazaar 查无此店为卖家单方 issue，Coinbase 未回复。402guard 与 Sui SDK 为开发者自述，Sui 仍是测试网。Api2Pdf 指南只验了未付款报价、未真实付款。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>

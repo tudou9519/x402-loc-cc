@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>x402 Agent 付费日报 · 收据在 Node 外验不过、MPP 只有 7 家真开价：圣诞前夜机器支付全是实测账</title><meta name="description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
-<meta property="og:title" content="x402 Agent 付费日报 · 收据在 Node 外验不过、MPP 只有 7 家真开价：圣诞前夜机器支付全是实测账"><meta property="og:description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
+<title>x402 Agent 付费日报 · PayAI 上 BSC、Stripe 给 MPP 点名四家：圣诞周末机器支付在扩链与扩卖家</title><meta name="description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
+<meta property="og:title" content="x402 Agent 付费日报 · PayAI 上 BSC、Stripe 给 MPP 点名四家：圣诞周末机器支付在扩链与扩卖家"><meta property="og:description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
 <style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
@@ -84,62 +84,62 @@ h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
 <span class="kicker">AGENT PAYMENTS DAILY</span>
 <h1>AI Agent 开始自己付钱<br><span class="hl">x402 付费协议</span>日报</h1><p class="lead">每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。</p>
 <div class="stats">
-<div class="stat"><b>10</b><span>已发布期数</span></div>
-<div class="stat"><b>74</b><span>累计收录条目</span></div>
-<div class="stat"><b>2026-12-25</b><span>最新一期</span></div>
+<div class="stat"><b>11</b><span>已发布期数</span></div>
+<div class="stat"><b>82</b><span>累计收录条目</span></div>
+<div class="stat"><b>2026-12-26</b><span>最新一期</span></div>
 <div class="stat"><b>每日更新</b><span>北京时间上午发布</span></div>
 </div></div></section><section class="wrap">
-<div class="issue-head"><h2>收据在 Node 外验不过、MPP 只有 7 家真开价：圣诞前夜机器支付全是实测账</h2><span class="date">2026-12-25 · 第 10 期 · 8 条</span></div>
-<p class="intro">圣诞假期没有巨头新产品发布，过去 24 小时最有价值的是五组实测。LLM4Agents 12 月 24 日拿 21 家卖家的真实签名报价在五个运行时验证：Node 过 19 家，Bun、Deno 与 Cloudflare Workers 只过 6 家，Chrome 只过 4 家，根因是官方 SDK 少传一个参数，修复 PR 还没合并。API Evangelist 同日首测竞争协议 MPP：探了 196 家最可能接入的服务商，只有 7 家返回合格的付款挑战，其中 6 家本来就在做 x402。链上账本一侧，Base 过去 24 小时有 166,094 笔 x402 式签名付款，但已知 facilitator 只承载约 0.4% 的金额，付款钱包里能对上注册 Agent 的只有 69 个。新链一侧，Sui 上一个独立 facilitator 宣布主网上线、买家不用持有 SUI；TRON 的 x402 则被查出全生命周期只有 39 次合约调用。今天收 8 条，实测与一手来源优先，单一来源逐条标明。</p>
+<div class="issue-head"><h2>PayAI 上 BSC、Stripe 给 MPP 点名四家：圣诞周末机器支付在扩链与扩卖家</h2><span class="date">2026-12-26 · 第 11 期 · 8 条</span></div>
+<p class="intro">周末窗口放宽到 72 小时，今天的主线是扩围。PayAI 12 月 25 日宣布 facilitator 在 BNB Smart Chain 上线，首家卖家 Elfa 已在该链结算；Stripe 12 月 23 日点名 Fly.io、OpenRouter、Extend、Higgsfield 四家可经 MPP 被 Agent 直接付费（OpenRouter 本刊 12 月 23 日已报，今天补的是四家名单与托管/模型账单这个场景）。可靠性一侧，LLM4Agents 12 月 25 日实测 x402 2.35.0 的「facilitator 没 gas」修复：TypeScript 示例默认不接、10 个缺 gas 案例仍全报交易失败；Coinbase Bazaar 则被卖家实报结算成功却在 54,319 条目录里查无此店。链上账本更新到 12 月 25 日晚：Base 24 小时 181,935 笔签名付款，注册 Agent 钱包只剩 56 个。今天收 8 条，单一来源逐条标明。</p>
 <div class="grid"><article class="card">
-<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
-<h3>1. 签名收据跨运行时翻车：21 家卖家 Node 过 19 家，Workers 只过 6 家</h3><p>LLM4Agents 12 月 24 日发布实测：从 Coinbase Bazaar 与 PayAI 两目录取 5,554 个卖家主机发未付款请求，4,957 个返回 402 报价，其中只有 51 个附带签名报价（约 1%），30 个用 EIP-712、21 个用 JWS。拿这 21 份真实 JWS 报价用官方 SDK 的验签函数在五个运行时各验一遍：Node 通过 19 家，Bun、Deno、Cloudflare Workers 运行时各只通过 6 家，Chrome 只通过 4 家，报价本身完全相同。根因是 SDK 少传一个参数：其依赖库 jose 在非 Node 运行时走 WebCrypto 构建，导入公钥时必须显式给出算法，SDK 没传，签名头里明明有。官方指南的示例公钥文件也没写算法字段，卖家照抄，于是 19 家正常卖家里 13 家在 Node 之外验不过；SDK 示例客户端把异常一律当签名无效，跑在 Bun 上的买家会直接放弃这 13 家诚实卖家。修复 PR #4877 发稿时仍未合并，且修不了两个问题：Chrome 还会被 7 家卖家公钥文件缺 CORS 头挡住；规范示例用的 ES256K 算法在 WebCrypto 里根本不支持，照示例做的卖家将是第一个踩坑的。更危险的是 12 月 23 日已合并未发布的 PR #4811：允许把公钥塞进签名头里验签，实测用攻击者密钥冒充卖家能被新函数接受，待合并的指南改动又把该函数设为示例默认且不比对密钥归属。EIP-712 的 30 家则在五运行时全过。</p>
-<div class="meta"><b>影响：</b> 收据是买家事后维权的凭据，验不过等于没收据；卖家先用 EIP-712 更稳</div>
-<div class="foot"><span>来源：LLM4Agents 12-24 实测分析（自测）</span><a class="go" href="https://www.llm4agents.com/blog/x402-signed-offers-receipts-jws-verify-outside-node-census-audit" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. PayAI facilitator 上 BNB Smart Chain：首家卖家 Elfa 已结算，BSC 稳定币走 Permit2</h3><p>PayAI 12 月 25 日宣布其 x402 facilitator 在 BNB Smart Chain 上线，与 Solana、Base、Arbitrum、Polygon 等并列；已在用 PayAI 的卖家只需在 x402 v2 路由里加一个 BSC 付款选项。首家在 BSC 结算的卖家是卖实时市场情报的 Elfa，它此前已通过 PayAI 收 x402 付款、同时保留 Stripe。技术细节值得记：BSC 主流稳定币 Binance-Peg USDC 与 USDT 不支持 EIP-3009 签名授权，PayAI 改走 Permit2 结算——这意味着买家侧多一层授权语义，与 Base 上一次签名即付的体验不同。PayAI 引 8004scan 称 BNB Chain 有 389,139 个 ERC-8004 注册 Agent、为各链最多，并把身份（ERC-8004）加 x402 付款加商业标准打包成「全栈」叙事；注册数不等于活跃买家，本刊连日账本显示真实付费 Agent 仍是极少数。BSC 测试网在 PayAI 免费。</p>
+<div class="meta"><b>影响：</b> 第二大 facilitator 把卖家带进 BSC，但 Permit2 授权与注册数注水都要打折看</div>
+<div class="foot"><span>来源：PayAI 12-25 官方博客（公司自述）</span><a class="go" href="https://blog.payai.network/payai-live-on-bnb-smart-chain/" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
 <div class="top"><span class="tag">竞争协议</span><span class="hot">热度 ★★★★★</span></div>
-<h3>2. MPP 首测：探 196 家只有 7 家真开价，6 家本来就在做 x402</h3><p>API Evangelist 12 月 24 日首次实测 Stripe 与 Tempo 的机器支付协议 MPP：挑目录里 17 家自标 MPP/Tempo 加 180 家自标 x402 的服务商（去重后 196 家），无凭证调用其 OpenAPI 文档里标记付费的操作，只认带齐 id、realm、method、intent 四个参数的合格 Payment 挑战，并用不存在的路径做对照防全站乱挑战。结果只有 7 家返回合格挑战：PostalForm、Emboss 走 Stripe，Delx、Merit Systems（AgentCash）、Counterparty Check 走 Tempo，SCVD General Store、Agent Ready 走 EVM 链；另有 2 家只在文档里声明、实际不开价。三个信号值得记：一是自标 MPP 的 17 家里只有 1 家真在服务，标签不等于接入；二是 7 家里 6 家本来就在做 x402、两条付费路径还带着 x402 字样，MPP 是叠在 x402 之上而非替代，同一端点挂两种挑战格式；三是结算方式已分三路（Tempo 3、Stripe 2、EVM 2），但 7 家全部只用一次性 charge，规范里的计量 session 无人启用。同一目录里 x402 的验证接入方为 23 家，MPP 约为其三分之一。须注意样本只含目录已收录且文档写明付费路径的服务商，7 是下限不是全网总数。</p>
-<div class="meta"><b>影响：</b> 竞争协议的真实接入仍在个位数，双协议同端点成卖家默认打法</div>
-<div class="foot"><span>来源：API Evangelist 12-24 实测（单一来源）</span><a class="go" href="https://apievangelist.com/2026/12/24/machine-payments-protocol-measured-at-seven/" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>2. Stripe 点名 MPP 四家：Fly.io 托管、OpenRouter 模型额度，Agent 先付自己的账单</h3><p>据 12 月 25 日报道，Stripe 12 月 23 日点名四家可经 Machine Payments Protocol 被 Agent 直接付费的服务：Fly.io（应用托管）、OpenRouter（模型 API，本刊 12 月 23 日已报其 12 月 22 日上线）、Extend（文档转数据）、Higgsfield（视频生成）。新信息在场景与边界：Fly.io 11 月已让 Agent 买 5 至 100 美元固定档位额度，但每笔仍要在 Stripe Link 应用里由人批准，Agent 还须附一句人话说明花钱理由；OpenRouter 稳定币走 Tempo 费率 5%、卡走 Link 5.5%、最低买 5 美元。Stripe 同时向所有企业开放向 Agent 收费，卡最低 0.50 美元、稳定币最低 0.01 美元。限制一串：稳定币收款需 Stripe 先批准且不对纽约企业开放，Link 卡付款限美国/加拿大账户；OpenRouter 文档警告幂等键挡不住第二笔链上转账，重试可能付两次。与昨日 MPP 实测只有 7 家真开价对照，Stripe 的打法是先拿下托管与推理这两张 Agent 真实账单，再谈长尾。</p>
+<div class="meta"><b>影响：</b> MPP 从协议名单走向真实账单，但人批、地域与双付风险都在</div>
+<div class="foot"><span>来源：Product Watch 12-25 报道，转述 Stripe 12-23 点名（单一来源）</span><a class="go" href="https://test.productwatch.io/stories/your-ai-agent-can-now-pay-its-own-hosting-and-model-bills-through-stripe" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
-<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★★</span></div>
-<h3>3. Base 24 小时链上账本：166,094 笔签名付款，注册 Agent 钱包只有 69 个</h3><p>Agentic Finance Graph 12 月 25 日 01:30 UTC 更新的链上计数显示，截至 12 月 25 日 00:52 UTC 的 24 小时内，Base 上 USDC 出现 166,094 笔以 x402 方式签名的付款（EIP-3009 签名授权、他人上链），随机抽样 3,751 笔中 87.8% 由已知 x402 facilitator 发出。付款钱包共 7,852 个，其中能对上注册 AI Agent 的只有 69 个。金额口径则完全是另一回事：这批付款总额 228 万美元，但已知 facilitator 承载的只占约 0.4%，绝大部分是大额转账借用了同一种签名方式、并非 x402 消费；Coinbase x402 目录里在 Base 收到钱的卖家 630 个、合计约 4.2 万美元，Solana 一侧为 1,996 笔、约 6.7 万美元。12 月 19 至 23 日逐日拆分还显示单个卖家主导波动：其最忙一天收 271,444 笔、最闲 17,507 笔，其余所有卖家合计每天 8.7 万至 10.5 万笔。读这类数字要分清三件事：签名方式相同不等于 x402 交易，笔数大不等于金额大，程序签名不等于注册 Agent 在买东西。</p>
-<div class="meta"><b>影响：</b> 笔数与金额必须分开读，真实 Agent 买家仍是极少数</div>
-<div class="foot"><span>来源：Agentic Finance Graph 12-25 链上统计（EIP-3009 口径）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
-<h3>4. facilitator 集中度快照：18 家在册，Coinbase 与 PayAI 占累计笔数过半</h3><p>AgentEconomy 12 月 24 日快照：其跟踪的 x402 facilitator 共 18 家，按累计交易笔数计，Coinbase 占 27.4%、PayAI 占 23.8%，两家合计约 51.2%；Dexter 占 15.2%、DayDreams 占 5.4%、Pieverse 占 0.6%，其余多家合并的 Other 占 27.6%。facilitator 负责验证付款并上链结算，卖家因此不用自建链上基础设施；但结算越集中在一个两个 facilitator，开放标准之上就越长出一层事实上的守门人，费率、可用性与合规审查都由这一层决定。口径须注意：份额按笔数算、专做大额少笔的 facilitator 排名会被低估；facilitator 身份来自社区维护的链上注册表，新入局者开始结算后才进入统计。同一来源的累计口径为 12 条链 2.164 亿笔、总转账约 4,464 万美元，含重复请求与测试交易，与上一条 Base 单链口径不可直接相加。</p>
-<div class="meta"><b>影响：</b> 开放协议的结算层正在集中，守门人风险与便利同源</div>
-<div class="foot"><span>来源：AgentEconomy 12-24 快照（已知 facilitator 口径）</span><a class="go" href="https://agenteconomy.to/stats/x402-facilitators" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★★</span></div>
-<h3>5. Sui 独立 x402 facilitator 主网上线：买家不用持有 SUI，最低 0.01</h3><p>Sui 开发者论坛 12 月 24 日更新：一个独立运营的 x402 facilitator 已在 Sui 主网与测试网同时结算，零手续费、不托管密钥与资金。USDC 与 USDSUI 付款走免 gas 转账，Agent 钱包可以只持有稳定币、不必备 SUI 付手续费，最低金额 0.01；作者称两种币都已在主网用真钱跑通，交易摘要放在仓库 PROOF.md。配套给了一个单文件、无依赖的示例商店，改内容与价格即可把自己的 API 变成按次收费。作者同时更正标题里的「首个」无法证明，应读作「一个独立 facilitator」，并明说这仍是单个小服务器、已知限制写在 SECURITY.md、可自行部署副本。这是新链接入的典型形态：先有个人维护的结算服务与可复制示例，离有规模的卖家与买家还很远，稳定性与持续维护都系于单人。</p>
-<div class="meta"><b>影响：</b> 免 gas 加零费降低试用门槛，但单人维护的可用性要打折看</div>
-<div class="foot"><span>来源：Sui 开发者论坛 12-24 开发者自述（单一来源）</span><a class="go" href="https://forums.sui.io/t/the-first-live-x402-facilitator-on-sui-agents-pay-usdc-per-api-call-verified-humans-read-free/49391/8" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★★</span></div>
-<h3>6. TRON 上的 x402 实查：规范已合并、官方 SDK 未到，合约全生命周期 39 次调用</h3><p>Tronergy 12 月 24 日只读核查 TRON 上的 x402：规范 12 月 8 日已合并，但官方 SDK 尚无 TRON 代码（PR #4629 仍开着），现有实现靠 BANK OF AI 自有 SDK 与 facilitator。主网付款合约从 7 月 2 日到 12 月 8 日全生命周期只有 39 次调用，33 次成功、5 次被合约拒绝、1 次能量不足，之后再无调用。成本是硬伤：TRON 的 USDT 没有签名授权函数，x402 只能借 Permit2 合约，Agent 须先花一笔正常交易做授权，且有客户端会批无限额度；两笔真实 x402 付款的网络成本分别约 10.22 与 16.82 TRX（由 facilitator 承担），几美分的按次收费在这种成本下不成立，作者结论是 TRON 上更适合预付额度或大额订单。须注意 Tronergy 本身卖 TRON 能量、不支持 x402，立场已自报；计数不含 GasFree 的另一合约。</p>
-<div class="meta"><b>影响：</b> 规范合并离能用还有 SDK 与成本两道坎，新链别只看合并新闻</div>
-<div class="foot"><span>来源：Tronergy 12-24 只读核查（单一来源，利益相关已自报）</span><a class="go" href="https://tronergy.io/blog/ai-agent-payments-tron" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
+<h3>3. facilitator 没 gas 的修复已发布却默认不接：10 个案例仍全报交易失败</h3><p>LLM4Agents 12 月 25 日周报实测 x402 2.35.0（12 月 21 日发布）：新错误码能明说「facilitator 余额不足、别重新签名」，但 TypeScript 是 opt-in——facilitator 的 signer 须额外提供三个读方法才启用，官方仓库九个示例文件一个都没接。在 Base Sepolia 分叉上 10 个 relayer 缺 gas 的案例里，2.35.0 示例配置 0 个说清原因、全报交易失败（旧版还有 2 个误报签名无效，升级至少去掉了最坏答案）；补上三个读方法后 10 个全对，Python 2.32.0 默认也全对，但代价是固定 50 万 gas 上限让它在 4 个本可结算的案例里提前拒绝。买家侧更没跟上：新错误码在 @x402/core、fetch、axios 2.35.0 里都不出现，官方客户端不会据此行动，Agent 得自己读 errorReason。同周另外三处结算语义修复（Solana Go、支付通道、智能钱包）都在 2.35.0 之后合并、尚未进任何发布；Stellar 仍把被拒与轮询超时报成同一个失败，issue #4900 开着、修复 PR #4901 待合并。公共 facilitator 12 月 25 日 relayer 余额 0.0043 ETH、较一周前回升。</p>
+<div class="meta"><b>影响：</b> 版本号不等于行为：问 facilitator 接没接余额检查，比问版本有用</div>
+<div class="foot"><span>来源：LLM4Agents 12-25 周报实测（自测）</span><a class="go" href="https://llm4agents.com/blog/agentic-week-2026-12-25" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
 <div class="top"><span class="tag">协议实测</span><span class="hot">热度 ★★★★</span></div>
-<h3>7. 100 个付费 API 探针：98 个没有卡支付退路，15 个已双挂 MPP</h3><p>StoreGate 12 月 24 日对 100 个不同主机的付费 Agent API 做只读未付款探针（样本来自 Coinbase CDP Bazaar 55 个、PayAI Bazaar 44 个、402.shop 1 个）：91 个返回活的 402 挑战，7 个已是 404 死链；81 个只支持 x402 v2、8 个 v1 与 v2 双支持、1 个只有 v1；15 个同时挂了 MPP 的 Payment 挑战，与上一条 MPP 实测互相印证。最刺眼的是 98 个完全没有 Stripe 或卡支付退路——不能持有链上 USDC 的企业采购与人类开发者直接被挡在门外；只有 9 个同时给出 v2 与 v1 两套发现结构，旧爬虫读不到其余卖家的请求格式；还有 4 个目录价与实时报价不一致，最夸张的一个目录标 0.005 USDC、实时开价 2 USDC，相差 400 倍，按缓存价做预算的 Agent 会当场放弃。须注意这是卖修复服务的厂商自测、样本仅 100 个主机，比例只能当方向参考。</p>
-<div class="meta"><b>影响：</b> 只收链上稳定币等于放弃企业卡预算，目录价不可信须以实时报价为准</div>
-<div class="foot"><span>来源：StoreGate 12-24 厂商自测基准（单一来源）</span><a class="go" href="https://storegate.samedaydesk.com/guides/x402-98-percent-stripe-card-fallback-gap-dec-2026" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>4. 结算成功却查无此店：卖家实报 Bazaar 目录 54,319 条里找不到自己</h3><p>卖家 Chemical Century 12 月 25 日在 coinbase/cdp-sdk 仓库开 issue #917：其 x402 v2 资源经 CDP facilitator 在 Base 主网成功结算 USDC，19 次受控购买里至少 10 次的付款载荷带齐 resource 与 bazaar 扩展元数据，但按收款地址查商家发现接口返回零资源，全量扫描目录 54,319 条也零匹配，品牌域名与 Workers 部署域名都查不到；同一批资源在 x402scan 上有 10 个在册。12 月 25 日当天四笔 0.025 USDC 的受控交易均结算成功。卖家自报局限：没留存 facilitator 的 EXTENSION-RESPONSES 响应头，无法证明元数据是被拒还是被吞，请求 CDP 团队追踪代表性交易；issue 发稿时无官方回复，且与既有 #806、#860 同型。对卖家的含义直接：能收钱不等于能被发现，目录索引是独立的一层故障，入目录要单独验证、不能拿结算成功当证据。</p>
+<div class="meta"><b>影响：</b> 收钱与被发现是两层系统，卖家须分别验证</div>
+<div class="foot"><span>来源：GitHub coinbase/cdp-sdk issue #917，12-25 卖家实报（单一来源）</span><a class="go" href="https://github.com/coinbase/cdp-sdk/issues/917" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
-<div class="top"><span class="tag">融资</span><span class="hot">热度 ★★★</span></div>
-<h3>8. TermiX 完成 Pre-A：估值 5,000 万美元自报，融资金额未披露</h3><p>据 12 月 24 日报道，Agent 链上商业协议 TermiX 完成 Pre-A 轮，公司自报估值 5,000 万美元，12 月 23 日宣布，投资方包括 DWF Ventures、ZeroBase、OGV、GoPlus、Andes Ventures、TFund 与 CGV，未披露融资金额、无领投方被点名；连同种子轮累计十余家机构，包括 YZi Labs。TermiX 的设计是让 Agent 互相雇佣、付款与评价：智能合约做托管、质押、信誉、交付验证与争议仲裁，产品含 Agent 任务市场与按次付费的 x402 API 市场。公司自报截至 12 月 22 日约 69.86 万个 Agent 任务、总交易量约 3,540 万美元、累计协议收入约 68.5 万美元（服务订单初始费率 2%），均未经独立审计。估值无金额、无领投、运营数字自报，这轮融资能证明的是资本愿意为 Agent 商业叙事付费，不能证明上述交易量是真实外部需求。</p>
-<div class="meta"><b>影响：</b> 资本继续押注 Agent 互市，但自报量与真实需求之间没有审计桥梁</div>
-<div class="foot"><span>来源：CMO Intern 12-24 报道，汇总 CryptoRank、PANews 等（单一汇总来源）</span><a class="go" href="https://www.cmointern.com/2026/12/termix-closes-pre-round-at-50m.html" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. Base 账本更新：24 小时 181,935 笔签名付款，注册 Agent 钱包 56 个</h3><p>Agentic Finance Graph 数据更新到 12 月 25 日 18:11 UTC：截至当日 17:52 UTC 的 24 小时，Base 上 USDC 有 181,935 笔以 x402 方式签名的付款（EIP-3009 签名授权、他人上链），随机抽样 3,998 笔中 88.9% 由已知 x402 facilitator 发出；付款钱包 8,295 个，其中能对上注册 AI Agent 的只有 56 个，较昨日上午口径的 69 个还少。Coinbase 目录卖家一侧，716 个卖家在 Base 收到钱、合计 50,774 美元（截至 16:33 UTC）。该站对 12 月 19 至 23 日的逐日拆分维持昨日结论：单日笔数 11.5 万至 37.7 万之间大幅摆动、主要由单个卖家驱动，其余卖家合计每天 8.7 万至 10.5 万笔，金额每天约 1 万至 2 万美元。这是昨日条目的数据进展而非新事件：笔数热闹、金额小、真实注册 Agent 买家仍在两位数。</p>
+<div class="meta"><b>影响：</b> 同一账本的晚间更新：笔数涨、Agent 买家没涨</div>
+<div class="foot"><span>来源：Agentic Finance Graph 12-25 晚间更新（EIP-3009 口径）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★</span></div>
+<h3>6. 402guard 开源：给 x402 v2 Agent 的本地支出上限与付款前护栏</h3><p>开发者 12 月 25 日在 Dev.to 宣布开源 402guard（MIT）：402guard-core 0.1.0 零运行时依赖，做严格的 PAYMENT-REQUIRED 解析（64KB 上限）、Base USDC 规范校验、收款地址校验与钉住、静态反 SSRF（含十进制/十六进制/八进制 IP）、punycode 检查与提示注入启发式；402guard-sdk 0.1.0 提供 createGuardedFetch 包装，带单笔/每小时/每日原子支出上限、TTL 缓存、Idempotency-Key 与 fail-closed 默认（远程护栏不可用时拒绝付款而非放行）。npm 记录显示 0.1.0 于 12 月 25 日 14:56 UTC 发布。此前其托管版护栏端点与免费验证器已上线，这次是把客户端包开源去厂商锁定。须注意这是个人项目首版、无采用数据，护栏规则的完备性未经第三方审计；但方向与本刊连日实测对齐——目录价会漂移、重试会双付、卖家会先收钱后报错，买家侧本地上限与失败关闭是刚需。</p>
+<div class="meta"><b>影响：</b> 买家护栏开始开源化，fail-closed 是正确默认</div>
+<div class="foot"><span>来源：Dev.to 12-25 发布帖与 npm 记录（开发者自述）</span><a class="go" href="https://feedsmonitor.com/article/releasing-402guard-sdk-mit-local-spend-caps-and-pre-payment-d269f6e35a" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新链与 facilitator</span><span class="hot">热度 ★★★</span></div>
+<h3>7. Sui 客户端 SDK 补上「付了没拿到答案」：重发原付款取回原答复</h3><p>Sui 开发者论坛 12 月 25 日更新一个 x402 客户端 SDK 与中间件（与昨日主网 facilitator 是不同作者、不同项目）：作者自 8 月起在测试网实测「付款已结算但响应没到买家手里」，官方 @x402/hono 中间件与自家实现都会让买家重发同一付款后吃一个 402、拿不到内容。新版给 Hono、Express、Next.js 加了已保存答复：同一买家重发付款直接返回原答复、处理器不重跑，也可套在官方中间件前面；处理器在结算后失败的，可允许重发重跑至多三次、不再收费，默认关。防冒领靠 payment-identifier 扩展的私密付款 ID，因为链上已结算付款谁都能复制。仍是测试网、内置存储在内存里、多服务器需自备共享存储，作者在招一家卖家试用；Sui 网络 ID 规范（sui:testnet）在 x402 基金会仓库 PR #3081 评审中。这正是昨日 Younanix「付了拿不到货」问题的卖家侧修法之一，但离主网与规模还远。</p>
+<div class="meta"><b>影响：</b> 交付语义在补课：重发取回原答复应成中间件标配</div>
+<div class="foot"><span>来源：Sui 开发者论坛 12-25 开发者自述（单一来源，测试网）</span><a class="go" href="https://forums.sui.io/t/an-x402-client-sdk-middleware-for-sui-testnet-feedback-wanted/49421/2" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">产品动态</span><span class="hot">热度 ★★★</span></div>
+<h3>8. Api2Pdf 按次付费实测：upto 方案上限 0.05 美元，API key 仍优先</h3><p>Api2Pdf 12 月 25 日发布 x402 按次付费指南并实测未付款报价：无 Authorization 头调用 v2 接口返回 402，PAYMENT-REQUIRED 头解码为 x402 v2、upto 方案——客户端授权上限金额、服务端只结算实际成本，当前单次上限 0.05 美元（50,000 原子单位 USDC，Base）。指南给出 TypeScript 与 Python 客户端、拒绝超上限报价的支出策略、收据读取与多步付费串联（两次渲染加一次合并）。诚实边界写得很清：作者只把客户端跑到解析报价并签名为止，签名后的重试没有发出、没有真付款，付费响应示例来自上线公告。另一个细节：带 API key 调用时 key 优先、照常扣账户额度，x402 是增补路径而非替代。upto 方案对成本可变的服务（渲染、推理、抓取）比 exact 固定价更贴合，但上限授权也意味着买家策略必须自己把关。</p>
+<div class="meta"><b>影响：</b> upto 上限计价落地到具体商户，验证深度只到报价为止</div>
+<div class="foot"><span>来源：Api2Pdf 12-25 指南（商户自述，未真实付款）</span><a class="go" href="https://www.api2pdf.com/Pay-per-PDF-with-x402-A-Hands-On-Guide-to-Calling-Api2Pdf-Without-an-API-Key" target="_blank" rel="noopener">原文直达 →</a></div>
 </article></div>
-<div class="note">口径说明：Base 数字为 Agentic Finance Graph 按 EIP-3009 签名付款（x402 exact 方案的签名方式）统计，含同签名方式的非 x402 大额转账，金额口径与笔数口径不可混读；facilitator 份额为 AgentEconomy 按累计交易笔数统计，非金额份额。MPP 的 7 家是 API Evangelist 在其目录 196 家样本内的下限，未收录的服务商不在样本内。StoreGate 为厂商自测基准、样本 100 个主机。Sui facilitator 为开发者自述，作者已更正「首个」无法证明。TRON 调用数为 Tronergy 只读链上计数，不含 GasFree 合约。TermiX 估值为公司自报、融资金额未披露，运营数字未经独立审计。本站只做信息跟踪，不构成投资建议。</div>
+<div class="note">口径说明：Base 数字为 Agentic Finance Graph 按 EIP-3009 签名付款统计（截至 12 月 25 日 17:52 UTC 的 24 小时），含同签名方式的非 x402 转账，笔数与金额不可混读；注册 Agent 钱包为其注册表匹配口径。PayAI 的 BSC 注册 Agent 数引 8004scan、为公司转述。Stripe 四家名单据 12 月 25 日报道转述 Stripe 12 月 23 日点名，未见 Stripe 官方原文。Bazaar 查无此店为卖家单方 issue，Coinbase 未回复。402guard 与 Sui SDK 为开发者自述，Sui 仍是测试网。Api2Pdf 指南只验了未付款报价、未真实付款。本站只做信息跟踪，不构成投资建议。</div>
 </section>
 <footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
