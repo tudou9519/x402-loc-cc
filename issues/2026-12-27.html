@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>价格算成零就免费、制裁筛查放行黑名单地址：周末机器支付全是可靠性账 · x402 Agent 付费日报</title><meta name="description" content="周末窗口放宽到 72 小时，今天没有巨头新接入，主线是两份实测把「能付」和「付对」之间的距离量了出来。LLM4Agents 12 月 26 日证明：卖家价格低于 USDC 最小单位 0.000001 美元时，官方三套 SDK 一律截断为零，空钱包也能拿到内容、facilitator 还倒贴 gas；LMX Labs 同日公布 234 次真实付费的复盘，可判定的 40 个案例里 7 个答案确证错误，10 家制裁筛查里 2 家放行了 OFAC 名单上的地址。链上账本更新到 12 月 26 日晚：Base 24 小时 168,929 笔签名付款，注册 Agent 钱包 91 个。卖家一侧，xrpc.sh 把 L402 与 x402 双轨塞进多链 RPC，PhysMatlab 上线 5 条按次收费的数据流；护栏一侧，Agent Pocket Money 把支出上限写进本地策略文件。今天收 8 条，单一来源逐条标明。">
+<meta property="og:title" content="价格算成零就免费、制裁筛查放行黑名单地址：周末机器支付全是可靠性账 · x402 Agent 付费日报"><meta property="og:description" content="周末窗口放宽到 72 小时，今天没有巨头新接入，主线是两份实测把「能付」和「付对」之间的距离量了出来。LLM4Agents 12 月 26 日证明：卖家价格低于 USDC 最小单位 0.000001 美元时，官方三套 SDK 一律截断为零，空钱包也能拿到内容、facilitator 还倒贴 gas；LMX Labs 同日公布 234 次真实付费的复盘，可判定的 40 个案例里 7 个答案确证错误，10 家制裁筛查里 2 家放行了 OFAC 名单上的地址。链上账本更新到 12 月 26 日晚：Base 24 小时 168,929 笔签名付款，注册 Agent 钱包 91 个。卖家一侧，xrpc.sh 把 L402 与 x402 双轨塞进多链 RPC，PhysMatlab 上线 5 条按次收费的数据流；护栏一侧，Agent Pocket Money 把支出上限写进本地策略文件。今天收 8 条，单一来源逐条标明。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>价格算成零就免费、制裁筛查放行黑名单地址：周末机器支付全是可靠性账</h2><span class="date">2026-12-27 · 第 12 期 · 8 条</span></div>
+<p class="intro">周末窗口放宽到 72 小时，今天没有巨头新接入，主线是两份实测把「能付」和「付对」之间的距离量了出来。LLM4Agents 12 月 26 日证明：卖家价格低于 USDC 最小单位 0.000001 美元时，官方三套 SDK 一律截断为零，空钱包也能拿到内容、facilitator 还倒贴 gas；LMX Labs 同日公布 234 次真实付费的复盘，可判定的 40 个案例里 7 个答案确证错误，10 家制裁筛查里 2 家放行了 OFAC 名单上的地址。链上账本更新到 12 月 26 日晚：Base 24 小时 168,929 笔签名付款，注册 Agent 钱包 91 个。卖家一侧，xrpc.sh 把 L402 与 x402 双轨塞进多链 RPC，PhysMatlab 上线 5 条按次收费的数据流；护栏一侧，Agent Pocket Money 把支出上限写进本地策略文件。今天收 8 条，单一来源逐条标明。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. 价格低于一微美元就变免费：官方三套 SDK 把小价截断为零，空钱包拿到内容</h3><p>LLM4Agents 12 月 26 日实测：给测试端点定价 0.0000005 美元，用一个没有 ETH、没有 USDC 的新钱包调用，官方代码两次都返回了内容，facilitator 还付了 gas。原因是 USDC 只有六位小数、最小单位 0.000001 美元，价格低于这个数时 TypeScript、Go、Python 三套官方 SDK 的换算函数一律向零截断，后面没有任何一层拦零价付款：v2 规范与 exact 方案没有最小金额（只有分账时主收款方份额须大于零），卖家服务器只查金额是整数，买家客户端的默认 1 美元上限只防太贵，facilitator 查签名、日期、收款方和余额——空钱包付零，余额刚好够。作者请六家公共 facilitator 只读验证一笔空钱包签的零价付款，五家回答有效（PayAI、Dexter、Primer、OpenFacilitator 与测试网的 x402.org），其中 Dexter 明明有动态最低价、1 个单位都被拒，唯独零被放行。风险不在固定价——没人会把 0.0000005 写进配置——而在按 token 动态计价：拿 OpenRouter 12 月 26 日在售的 461 个付费模型按牌价算，10 个输入 token 的小调用有 80 个模型价格变零，embedding 这类无输出、单价极低的调用最容易踩中，等于付费墙对短请求失效、卖家照常跑模型、facilitator 照常付 gas。好消息是存量影响小：作者对两个目录 5,770 个卖家主机逐个发未付费请求核对，真正要价为零的只有 8 个资源、6 个主机，其中 4 个明说免费，没找到确证的意外零价；但 PayAI 目录里挂着 708 条零价资源、535 条共用同一收款地址，按价格排序的买家会先看到一堆并不免费的「免费」货。修复只要十来行：向上取整并拒绝零价，作者给了代码并实测卖家侧或 facilitator 侧任一处拦截都够。附带发现：Go SDK 接受负数金额与带尾巴的价格字符串（修复 PR #4884 待合并），未知代币默认按 18 位小数换算，汇率转换函数报错时被静默跳过、按默认换算出价；旧版 v1 有 0.0001 美元下限，但把「€0.05」当 0.05 美元、「$0,05」当 5 美元。</p>
+<div class="meta"><b>影响：</b> 按 token 计价的卖家先查自己的舍入规则：价格变零，付费墙就没了</div>
+<div class="foot"><span>来源：LLM4Agents 12-26 实测分析（自测）</span><a class="go" href="https://www.llm4agents.com/blog/x402-price-below-one-atomic-unit-free-request-sdk-census-audit" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. 234 次真实付费复盘：可判定案例 17.5% 答错，制裁筛查放行 OFAC 地址</h3><p>LMX Labs 12 月 26 日公布 10 月一轮付费测试的复盘：像普通买家一样付了 83 家 x402 服务、234 次调用、约 2.62 美元 USDC（Base），再逐条核对答案。77 个案例里 7 个确证错误、37 个无法判定；只算能判定的 40 个，错误率 17.5%，作者明说这不是全市场费率——样本以高评分服务为主、案例是自己写的、77 个太小。最该警惕的是制裁筛查：测了 10 家，2 家把现行 OFAC 名单上的地址判为放行，另有 2 家对根本不是地址的输入也回答「clear」——筛查工具解析不了输入时说放行，Agent 会把这读成可以继续的许可。目录与实价的漂移同样普遍：比对 10,070 条目录 listing 与端点实时 402 报价，754 条在价格、网络或收款方上对不上，多数像过期 listing 而非卖家作恶，但信任 listing 的 Agent 照样会吃惊。正面的一面：私下通知后 5 家卖家修了问题，3 家经复测确认，其中一家此前按 listing 价的 10 倍收费。作者也自曝评分器错了四次（按时间窗对账对错交易、链上未确认就判未交付、把每次都变的签名当差异、把源站重复文本怪到抓取方头上），并给出付款前检查清单：先发一次未付费请求比对实时 402 的价格、网络与 payTo，故意喂坏输入看它报不报错，把请求、响应与交易记录绑在一起存档，「查不了」单独成一类、不要并进通过。</p>
+<div class="meta"><b>影响：</b> 能结算不等于答对：买答案之前，先验卖家</div>
+<div class="foot"><span>来源：LMX Labs 12-26 复盘（Dev.to 发布，10 月实测）</span><a class="go" href="https://feedsmonitor.com/article/how-to-check-an-x402-endpoint-before-your-ai-agent-pays-it-lessons-851ae7eba2" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>3. Base 账本更新：24 小时 168,929 笔签名付款，注册 Agent 钱包 91 个</h3><p>Agentic Finance Graph 12 月 27 日凌晨更新的账本：截至 12 月 26 日 23:52 UTC 的 24 小时，Base 上 USDC 出现 168,929 笔 EIP-3009 签名付款（x402 的签名方式），4,036 笔随机抽样里 89.3% 由已知 x402 facilitator 发出；8,032 个付款钱包中 91 个属于注册 Agent，较本刊昨日记的 56 个回升，但仍只是百分之一量级。金额口径要分开读：这 168,929 笔合计约 99.99 万美元，但抽样显示已知 facilitator 只承载其中 1.4% 的金额——大额部分是借同一签名方式做的普通转账，不是 x402 收入。另一口径下，Coinbase 目录里的卖家有 619 家当天在 Base 收到钱、合计 88,328 美元；Solana 一侧同口径 1,935 笔、21,015 美元。作者对 12 月 19 日至 23 日五天的逐笔归类显示，单日笔数在 11.5 万到 37.7 万之间大幅摆动，摆动几乎全来自一家最高收 2 美分的卖家（最忙一天 271,444 笔、最闲 17,507 笔），其余卖家合计稳定在每天 8.7 万到 10.5 万笔——看日笔数先问那家卖家今天开没开张。</p>
+<div class="meta"><b>影响：</b> 笔数被一家卖家左右，金额被非 x402 转账污染，两个数都不能直读</div>
+<div class="foot"><span>来源：Agentic Finance Graph 12-27 更新（EIP-3009 口径）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. 端点普查：1,913 家服务 14.5% 不在线，85,417 个端点两成不健康</h3><p>开发者 Panjinrun 12 月 24 日发布自测普查：拉取 x402-list.com 全量目录 1,913 家服务，在线 1,635 家（85.5%），离线 163 家、降级 115 家，不在线合计 278 家占 14.5%，其中 99 家正在主动探活失败；同一目录口径下，1,889 家可测服务的近 30 天链上量合计 348,225.68 美元，1,268 家有大于零的量、1,269 家有大于零的独立买家。另一目录 402index.io 的 85,417 个 x402 端点里，健康 67,757 个（79.3%），降级 7,222 个、宕机 1,248 个、未知 9,191 个，不健康合计 20.7%。作者还对 70 个不同主机的端点做了只读 GET 探针（不发 POST、不付款），归纳了最常见的合规毛病与修法，排在前面的是 x402 版本、CAIP-2 网络标识与 EIP-712 域参数没写对。与昨日 Bazaar「结算成功却查无此店」、今天 LMX 的 listing 漂移对照看，目录层的问题是系统性的：被收录很容易，被探活、被比对、被持续维护才是稀缺的。数字为作者单日快照、目录口径互不相同，两组百分比不可直接相加。</p>
+<div class="meta"><b>影响：</b> 目录收录量涨得快，探活跟不上，Agent 选店先探活</div>
+<div class="foot"><span>来源：Panjinrun 12-24 普查（Dev.to，作者自测）</span><a class="go" href="https://dev.to/panjinrun_dev0137/i-audited-1913-live-x402-services-85417-endpoints-dec-2026-why-145-fail-probes-4o2l" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新卖家与竞争协议</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. xrpc.sh 上线：15 条链 RPC 同时收 L402 与 x402，Agent 额度见底自己续费</h3><p>独立开发者 12 月 25 日在 Hacker News 发布、12 月 26 日发 Dev.to 教程的 xrpc.sh，把多链 RPC 做成 Agent 可自助购买的服务：覆盖以太坊（含归档与 debug/trace）、Base、Arbitrum、Optimism、Polygon、BSC、Avalanche、Tron、Sepolia、Solana、比特币、莱特币、Zcash、Monero 等 15 个网络，一条命令注册即得 API key 与 25 万免费额度（30 请求/秒），不收邮箱、不做 KYC；MCP 服务端暴露 21 个工具，含 gas 预言机、交易模拟、蜜罐扫描等签名安全工具。付费一侧双轨并行：预付额度包 2 美元起、永不过期；额度见底时服务端返回机器可读的 402，Agent 可用比特币闪电网络 L402（macaroon 加 preimage）或 Base USDC 的 x402 自行续费，全程不用人开户绑卡。这是本刊连日记录的「Agent 先付自己的账单」在基础设施层的又一例，且是少见的 L402 与 x402 同店双收。提醒照旧：零 KYC 与 Tor/I2P 入口是卖点也是合规与滥用风险面，服务很新、单人运营，生产流量接入前应自行核验覆盖与计费权重；本刊未真实付款验证其 402 流程。</p>
+<div class="meta"><b>影响：</b> RPC 这种 Agent 真实账单，开始同时收闪电与稳定币两种 402</div>
+<div class="foot"><span>来源：xrpc.sh 开发者 12-25/26 自述（HN 与 Dev.to）</span><a class="go" href="https://dev.to/juanmenesesxcomsudo/how-to-give-an-ai-agent-multi-chain-blockchain-access-and-its-own-budget-via-l402-x402-og7" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全与护栏</span><span class="hot">热度 ★★★</span></div>
+<h3>6. Agent Pocket Money 开源：本地钱包默认全锁，上限写进只读策略文件</h3><p>Magery AI 12 月 26 日发布开源工具 Agent Pocket Money（MIT），给 Solana 与 Base 上的 Agent 一个本地非托管「零花钱」钱包：密钥只存本机磁盘，无云端、无遥测；新钱包默认全锁、所有上限为零，人类在聊天里报出单笔与单日上限，Agent 把数字写进 policy.json 后将文件改回只读，双方再核对同一组数。两种模式：confirm 模式每笔报价后等人类复述一次性代码，auto 模式在上限内自行支出；账本在广播前先落盘，结果未知就报未知、重试重播相同字节，不猜测已结算。作者把边界说得很直白：它防的是失误与提示注入，防不了有 shell 权限的 Agent——能读密钥文件、能改策略文件的 Agent 不受这层约束；无备份无恢复，密钥文件丢了就是丢了；仅 Linux 与 macOS。演示里一笔付款在 devnet 结算，下载量仍小（作者自报 ClawHub 约 545 次、npm 近一周约 1,350 次）。与昨日 402guard 的付款前护栏对照，护栏层正在分化出两种形态：请求层拦截与钱包层限额，成熟度都还早。</p>
+<div class="meta"><b>影响：</b> 护栏从请求层长到钱包层，但防失误不防 shell</div>
+<div class="foot"><span>来源：Magery AI 12-26 发布帖（开发者自述）</span><a class="go" href="http://dev.to/viiko/how-we-made-an-agent-wallet-where-the-human-sets-the-limit-in-chat-1cil" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新卖家</span><span class="hot">热度 ★★★</span></div>
+<h3>7. PhysMatlab 上线 5 条 x402 数据流：Base 主网 USDC 按次收 0.05–0.25 美元</h3><p>PhysMatlab 12 月 26 日宣布其市场微观结构数据服务接入官方 x402：5 条付费数据流在 Base 主网以 USDC 按次收费，每次 0.05 至 0.25 美元，内容包括订单流状态分类、成交量时钟路由与滑点容量、跨场所资金费率雷达、预测市场做市价差、安全赏金目录；结算走 PayAI 的免 gas EIP-3009 facilitator，另备链上收据直验与原子防重放。配套有 13 个工具的零登录 MCP 网关（单次免费、或 0.05 美元一次 x402、或 39 美元月费 key），以及 MIT 开源的验证器。两个细节值得记：一是它接的是 x402 v1 而非 v2——与今天头条里「v1 有价格下限但解析宽松、仍有 92 个主机在应答 v1」的普查对照，长尾卖家停留在 v1 是常态；二是免费延迟样本先行、付费买实时，是数据类卖家降低 Agent 试错成本的常见打法。数据质量与「可验证」承诺为卖家自述，本刊未付款核验。</p>
+<div class="meta"><b>影响：</b> 数据卖家继续入场，但接的还是 v1</div>
+<div class="foot"><span>来源：PhysMatlab 12-26 发布帖（商户自述）</span><a class="go" href="http://dev.to/physmatlab/shipping-official-x402-v1-base-mainnet-usdc-5-live-verifiable-microstructure-feeds-13-tool-in0" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">格局与监管</span><span class="hot">热度 ★★★★</span></div>
+<h3>8. 年终盘点：轨道都铺好了，购买没跟上，银行在关门</h3><p>独立研究者 Major Matters 12 月 24 日发布《State of the Stack 2026》年终版（事实截至 12 月 10 日，欧盟支付法规与交换费案两条更新到 12 月 23 日）：到 12 月，三家大 AI 平台都已上线 Agent 付款方式——Meta 的 Muse（9 月 8 日）、Anthropic 的 Claude Duet 研究预览（10 月 21 日起可付款）、OpenAI 的 ChatGPT Wallet（11 月 13 日面向部分美国订阅用户），三家都不让 Agent 看见用户卡号、都先要人批准；Visa 11 月 17 日向商户与支付服务商开放 Agentic Ready 测试计划，Mastercard 10 月 20 日开放 Agent Pay for Machines 早期接入。但购买量没有跟上，钱包也只覆盖美国部分市场；战线转移到「门口」：Amazon 在 Muse 上线 12 天后开始封堵，12 月 21 日放行另一家 Agent 展示商品却把结账留给自己，American Banker 统计至少五家美国银行在封堵 Agent。开放轨道在测量下缩水：Visa 与 Artemis Analytics 估算 x402 从 2025 年 5 月到 2026 年 4 月 21 日的调整后量约 1,500 万美元，原始口径 1.357 亿美元。监管一侧，作者截至 12 月 9 日未找到任何监管者或立法对 Agent 付款的约束性规则；欧洲议会 12 月 15 日通过的欧盟新支付法规里也搜不到软件 Agent 相关条款。结论与本刊连日账本一致：基础设施先行、真实需求滞后、准入之争取代协议之争。</p>
+<div class="meta"><b>影响：</b> 2027 年的变量不在协议，在谁允许 Agent 进门</div>
+<div class="foot"><span>来源：Major Matters 12-24 年终报告（独立研究）</span><a class="go" href="https://majormatters.co/p/state-of-the-stack-agentic-commerce-2026-year-end" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：Base 数字为 Agentic Finance Graph 按 EIP-3009 签名付款统计（截至 12 月 26 日 23:52 UTC 的 24 小时），含同签名方式的非 x402 转账，笔数与金额不可混读；facilitator 占比为 4,036 笔随机抽样，注册 Agent 钱包为其注册表匹配口径。LLM4Agents 的零价测试在 Base 分叉与只读 verify 上完成，未要求任何 facilitator 真实结算零价付款。LMX Labs 的付费测试在 10 月进行、12 月 26 日公布复盘，样本以高评分服务为主，错误率不是全市场费率。端点普查为作者 12 月 24 日拉取公开目录的自测。xrpc.sh、PhysMatlab、Agent Pocket Money 均为开发者自述，未经本刊真实付款验证。Major Matters 为独立研究者年终报告，事实截至 12 月 10 日、个别条目更新到 12 月 23 日。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
