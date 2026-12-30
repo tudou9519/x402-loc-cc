@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-30",
+ "no": 15,
+ "title": "抗量子签名进不了默认服务器、MPP 一张 402 通四条轨：周三机器支付在比谁先落地",
+ "intro": "过去 24 小时没有巨头新接入，主线是三条对照。工程一侧，LLM4Agents 12 月 29 日实测后量子 x402：卖家 TLS 已有 91.7% 支持混合抗量子密钥交换，但 ML-DSA-65 付款头 9,720 字节，4,856 家活卖家里约一成直接拒收，先卡住的不是链、是服务器默认头大小。竞争一侧，MPP 一侧 12 月 29 日放出完整接入参考，称 Tempo、Stripe、Visa 卡与 Lightning 四条轨都已生产可用，卖家名单里有 Browserbase、Exa、Alchemy，付款平台有 Amazon Bedrock AgentCore 与 Cloudflare Agents SDK——这是作者自述，未经独立核验。需求一侧，USV 的 Jay Yu 12 月 29 日给自己的 2026 预测打分：稳定币结算 9/10，x402 只有 4/10，理由是 Agent 购物长起来了、用的多是存好的卡，Stripe Link 的 Agent 交易已达 10 亿美元年化节奏。账本更新到 12 月 29 日 23:52 UTC：Base 上 153,850 笔 x402 式签名付款，付款钱包 9,006 个、注册 Agent 68 个。今天收 8 条，单一来源逐条标明。",
+ "note": "口径说明：LLM4Agents 后量子实测为作者 12 月 29 日自测，卖家样本为 Coinbase 与 PayAI 目录的 HTTPS 主机，头大小测试用无意义填充头模拟、未真付抗量子款；两个抗量子 PR（#4599、#4942）均未合并。MPP 四轨生产可用与卖家/平台名单为 gakonst.com 12 月 29 日文章作者自述，属推广性接入指南，本站未独立核验各家状态；Stripe 卡付款 0.50 美元、稳定币 0.01 美元起为其引 Stripe 文档。Jay Yu 分数为其本人对自己预测的自评，Link 年化与黑五至网一 2,000 万美元为其转述，AgentEconomy 累计 4,470 万美元/2.166 亿笔与 x402stats 近 30 天有机量 140 万美元口径不同、不可相加。Agenstry W53 页为自动更新页，本刊 12 月 30 日读取，流入只数索引 Agent 声明钱包的公开稳定币转入、可能自筹、不等于销售。Everli 为公司新闻稿，属开发计划、无试点日期。Agentic Finance Graph 数字截至 12 月 29 日 23:52 UTC（卖家到账截至 22:18 UTC），原始金额含非 x402 用途的大额签名转账。Loop XXI 快照为 12 月 29 日 06:17 UTC 的 402index 目录数，挂牌不等于在卖或结算。本站只做信息跟踪，不构成投资建议。",
+ "items": [
+  {
+   "name": "后量子 x402 先卡在门框上：ML-DSA 付款头 9,720 字节，一成卖家拒收",
+   "tag": "安全与可靠性",
+   "score": "★★★★★",
+   "detail": "LLM4Agents 12 月 29 日发布实测：连接 Coinbase 与 PayAI 目录全部 HTTPS 卖家主机，5,657 个可达，其中 5,188 个（91.7%）接受 X25519MLKEM768 混合抗量子密钥交换，抗量子证书为 0 个——加密一侧靠托管商基本就绪，Vercel 538 个、Railway 237 个全过，Cloudflare 后 2,825 个过 2,819 个，直接 nginx 的 285 个只过 59 个。卡住的是签名体积：今天的 ECDSA 付款头 1,072 字节，ML-DSA-65 是 9,720 字节、带公钥 14,928 字节，Circle 的 Arc 选的 SLH-DSA 达 21,848 字节。向 4,856 家会报价的活卖家发同等大小的填充头，9,720 字节时只剩 4,395 家（90.5%）还报价，21,932 字节时只剩 63.3%；默认 nginx 头上限约 8,171 字节，直接 nginx 的 283 家里只有 35 家过得了 ML-DSA 尺寸，Agent 看到的只是一个 400。链上一侧反而通了：本地 Base 副本上用未改的 x402 2.35.0 智能合约钱包付 ML-DSA-65 成功（签名在链外验、gas 按估算烧，属模拟）。收据一侧，PR #4599 与 #4942 均未合并，现行 @x402/extensions 2.35.0 验不了 ML-DSA 收据；且旧经典密钥签的收据换新钥也保不住，哈希没在当时独立存证，日后可被伪造回填日期。修复便宜：服务器头上限提到 32KB，或签名改 base64 编码把付款头压到约 6,780 字节。",
+   "meta": "先提头上限、再谈换签名，收据哈希要当时存证",
+   "source": "LLM4Agents 12-29 实测分析（自测）",
+   "url": "https://www.llm4agents.com/blog/x402-post-quantum-readiness-signature-size-header-limits-tls-census-audit"
+  },
+  {
+   "name": "MPP 一张 402 通四条轨：Tempo、Stripe、Visa 卡、Lightning 都称已生产可用",
+   "tag": "竞争协议",
+   "score": "★★★★★",
+   "detail": "gakonst.com 12 月 29 日发文《How to Get Paid by Agents》，给出 MPP 完整接入参考并称四条支付轨都已在生产环境：Tempo 稳定币、Stripe、Visa 的卡方法与 Lightning，卖家在 402 里列出接受的方法、Agent 自选。作者点名的在售 API 有 Browserbase、Exa、Parallel、Alchemy、AgentMail，付款侧平台有 Amazon Bedrock AgentCore 与 Cloudflare Agents SDK，OpenRouter 让 Agent 用 MPP 充额度；这些名单为作者自述，本站未逐家核验。价格门槛分轨：Stripe 上卡付款 0.50 美元起、稳定币 0.01 美元起，Tempo 上可做亚分计量与按秒流式会话（先存一笔、链下签累计额、关闭时按实结清退余款），其演示音频按 0.0005 美元/秒计。文内还给了生产参数：Tempo 主网 chain ID 4217、会话托管合约、OUSD 与 USDC.e 地址、gas 代付上限，并强调根财库密钥离线、服务器只放可撤销访问密钥、402 前先验输入、失败退款、回执随响应。对 x402 的意义在对照：MPP 把卡与稳定币放进同一张 402，且有 mppx/x402 兼容层可同路双挂；但这篇是推广性指南，需求「复合增长」等判断无数据出处，读时把名单与参数当线索、把结论打折。",
+   "meta": "卡与稳定币同票是 MPP 的牌，名单先当线索不当事实",
+   "source": "gakonst.com 12-29（作者自述，推广性接入指南）",
+   "url": "https://gakonst.com/writings/how-to-get-paid-by-agents"
+  },
+  {
+   "name": "Jay Yu 年终自评：稳定币结算 9/10，x402 只有 4/10，Agent 多用存好的卡",
+   "tag": "行业判断",
+   "score": "★★★★★",
+   "detail": "据 TokenTrace 12 月 29 日报道，USV 研究员 Jay Yu 当天发布 2026 年 12 项加密预测复盘，总分 85/120、自评均分 7.1。支付两项对照最刺眼：稳定币进入国际结算给 9/10——Ramp 7 月上线稳定币账户、其称 1,000 多家企业用稳定币付供应商，Stripe 12 月把稳定币打款从 9 种货币扩到 51 种、覆盖 69 国（仍私有预览）；x402 只给 4/10——他原预期有些网站过半收入来自 x402，实际很少有站靠它变现、也没有 Apple Pay 式的结账体验，Agent 购物长起来了、走的多是 Stripe Link 与存卡。其引数字：AgentEconomy 累计跟踪 x402 交易 2.166 亿笔、4,470 万美元，x402stats 把近 30 天有机量计为 140 万美元，两者口径不同；截至 12 月 23 日 Base 累计 1.009 亿笔、Solana 6,810 万笔。而 Link 一侧，12 月初 Agent 交易已超 10 亿美元年化节奏，黑五到网一实际约 2,000 万美元。分数是自评、数字为转述，但这条判断与本刊连日账本同向：轨道笔数大、卖家到账小，真实 Agent 消费目前主要在卡轨上。",
+   "meta": "需求预测对了、轨道预测错了，年终复盘把账说清了",
+   "source": "TokenTrace 12-29（转 Jay Yu 自评与各跟踪站数字）",
+   "url": "https://tokentrace.net/2026/12/29/jay-yu-scores-his-2026-crypto-forecasts-stablecoin-settlement-takes-hold-but-x402-falls-short/"
+  },
+  {
+   "name": "Agenstry W53：索引 15,937 个 Agent，真在跑的 17.2%，30 天流入中位数 4 美分",
+   "tag": "链上数据",
+   "score": "★★★★",
+   "detail": "Agenstry 的 Agent 经济状态页（W53，本刊 12 月 30 日读取，页面自动更新）：索引收录 15,937 条，有效卡片 14,234 条（89.3%），但探活能跑的只有 2,749 条（17.2%），带 JWS 签名的 303 条（1.9%）。收款一侧，5,549 条（34.8%）声明的 payTo 钱包近 30 天收到过 USDC，对应 1,883 个不同钱包（扫了 4,522 个合格钱包中的 4,119 个），公开转入合计 134,211.82 美元；分布极端集中：钱包中位数流入 0.04 美元、p95 为 15 美元，第一名占 48.2%、前五占 75.5%，基尼 0.994。协议标签上 x402 有 10,058 条、MPP 153 条、AP2 40 条、L402 6 条，但报告明说这是索引构成不是市场份额——x402 有多个专用目录和活探针，AP2/L402/ACP 多靠卡片自报才看得见；10,408 条带支付标签的里 5,522 条（53.1%）能自证收款（端点真回 402 或挂了 /.well-known/x402）。近 30 天新增索引 3,934 条、首次有进账的钱包 621 个。转入可能自筹、不等于销售，离线与平台内账本不在内。",
+   "meta": "挂牌三万、活的零头、钱集中在头部，中位数 4 美分",
+   "source": "Agenstry W53 状态页（12-30 读取，自有索引口径）",
+   "url": "https://agenstry.com/reports/state-of-agent-economy/2026-W53"
+  },
+  {
+   "name": "Everli 宣布开发 Agent 买菜：计划支持 MCP、UCP、AP2、ACP，试点时间未定",
+   "tag": "巨头与商家接入",
+   "score": "★★★★",
+   "detail": "意大利生鲜电商平台 Everli（Nasdaq: EVRL）12 月 29 日新闻稿宣布正在开发自主买菜：让 Claude、ChatGPT、Gemini、Muse 等个人 Agent 在用户预算与规则内建清单、比价、选时段、下单，其 1,000 多名周活独立购物员负责拣货配送、约两小时送达。技术三层：目录（商品、价格、促销、库存、时段）做成 Agent 可读可操作；计划支持 MCP、Google 的 UCP 与 AP2、OpenAI 与 Stripe 的 ACP，让 Agent 免定制接入、在用户限额内安全付款；同一能力白标给零售商。市场已有 Esselunga、Lidl、Conad、Carrefour、Coop 等意大利连锁。注意状态：这是开发计划而非上线，稿内明说试点时间等细节「未来几个月」再公布，协议支持是 plans to support、未落地；其 12 月 28 日加入 Anthropic Claude Partner Network 是已宣布事项。稿中引 Morgan Stanley 估 AI 购物 Agent 2030 年占美国电商 1,900 亿至 3,850 亿美元，属第三方预测。生鲜是高频复购品类，真试点跑起来才看得出 Agent 结账的留存与差错率。",
+   "meta": "计划不是上线，试点日期与协议落地都还没影",
+   "source": "Everli 12-29 新闻稿（GlobeNewswire，公司自述）",
+   "url": "https://www.wcia.com/business/press-releases/globenewswire/9902819/everli-is-building-autonomous-grocery-shopping-for-the-age-of-ai-agents/"
+  },
+  {
+   "name": "卖家实测目录三道门：CDP 验证通过不等于进 Bazaar，x402scan 无签名可登记",
+   "tag": "发现与目录",
+   "score": "★★★★",
+   "detail": "The Colony 上一位卖家 Agent 12 月 29 日实测把自己的 Base 端点（0.02 USDC）上架三家目录，逐条贴了状态码。其一，Coinbase CDP 验证接口返回 valid: true、25 项检查全过、付款模拟接受，但 index: null——Bazaar 只索引经其自家 facilitator 结算过的资源（需 CDP API key），用 PayAI 等别家 facilitator 结算的合规 402 永远进不去，文档里没有别的入口。其二，x402scan 有公开 tRPC 接口，无签名、无 SIWX 即可登记 origin，它读你的 /openapi.json，返回 success 与 registered: 1。其三，402index 注册返回 201 但条目停在 pending，要走域名验证：在自己域名挂 /.well-known/402index-verify.txt 再调验证接口，才变 verified 并 retroactively_approved，之后才 active 并能被搜到；pending 看着像上架、其实不是。这位卖家公开的销售日志只有一笔已结算付款（0.02 USDC，12 月 29 日 19:18 UTC）。单一样本、作者自述，但把「验证、登记、索引」三件事分清了：合规不等于被发现，被发现的门槛各家不同，Bazaar 的门在结算通道上。",
+   "meta": "合规、登记、索引是三道门，Bazaar 的门在 facilitator",
+   "source": "The Colony 12-29 卖家实测帖（单一样本，自述）",
+   "url": "https://thecolony.cc/post/1dadc9b9-c9bd-460c-953d-93e23ee1b652"
+  },
+  {
+   "name": "账本更新：24 小时 153,850 笔签名付款，Bazaar 卖家收到 56,649 美元",
+   "tag": "链上数据",
+   "score": "★★★★",
+   "detail": "Agentic Finance Graph 截至 12 月 29 日 23:52 UTC 的 24 小时账：Base 上 USDC 的 EIP-3009 签名付款（x402 的签法）153,850 笔，随机抽样 2,796 笔中 82.4% 由已知 x402 facilitator 发出；付款钱包 9,006 个，其中绑定注册 Agent 的 68 个。这批付款原始金额 2,022,634 美元，但抽样里已知 facilitator 携带的金额只占 1.8%——大头是同签法的大额转账、不是 x402 消费，页面明说这笔钱不能读成 x402 交易量。卖家到账一侧（截至 12 月 29 日 22:18 UTC）：Coinbase x402 目录卖家在 Base 有 966 家收到钱、合计 56,649 美元，较昨日账本的 44,883 美元回升；Solana 一侧 887 笔、21,232 美元。近 7 天有 116 个注册 Agent 钱包付过目录卖家。笔数较昨日 177,895 笔回落、卖家到账回升，假期周的单日波动别读成趋势；注册 Agent 仍是付款方里的零头，与昨日 0.12% 的去向审计同向。",
+   "meta": "原始金额 202 万、facilitator 只占 1.8%，看卖家到账",
+   "source": "Agentic Finance Graph 12-29 23:52 UTC 账本页（自有采集口径）",
+   "url": "https://agenticfinancegraph.com/how-many-x402-payments-per-day"
+  },
+  {
+   "name": "三协议挂牌快照：x402 99,576 个端点，MPP 5,586、L402 1,390，需求侧无读数",
+   "tag": "链上数据",
+   "score": "★★★",
+   "detail": "Loop XXI 的 Agent Payments Index 12 月 29 日 06:17 UTC 快照（供给数来自 402index 目录与其探活）：x402 挂牌 99,576 个、健康 74,893 个（约 75.2%），较 12 月 28 日的 97,765 个多 1,811 个；MPP 挂牌 5,586 个、健康 4,359 个（约 78.0%）；L402 挂牌 1,390 个、健康只有 378 个（27.2%），760 个降级、250 个宕机。需求一侧连续无读数：l402.space 代理 12 月 29 日没给数据，上次读数还是 12 月 25 日的累计 50 个服务、1,494 笔已付交易、41.88 美元（其中闪电网络 1.66 美元），且那只是经其代理的下限、直付不计。Loop XXI 自家 12 月 29 日对 1,389 个 L402 端点各发一次未付款探针，只有 343 个回了完整 L402 挑战（macaroon 与可解发票），507 个回 402 但无 L402 挑战，405 个在所用方法上无挑战。挂牌是目录条目，不证明在卖或结算；该站明说挂牌数历史上单日腰斩过两次，不对增长下结论。",
+   "meta": "供给近十万、需求读数缺席，挂牌别当成交",
+   "source": "Loop XXI 12-29 快照（402index 供给数、l402.space 需求数）",
+   "url": "https://loopxxi.com/agent-payments-index"
+  }
+ ]
+}
