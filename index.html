@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>x402 Agent 付费日报 · 抗量子签名进不了默认服务器、MPP 一张 402 通四条轨：周三机器支付在比谁先落地</title><meta name="description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
-<meta property="og:title" content="x402 Agent 付费日报 · 抗量子签名进不了默认服务器、MPP 一张 402 通四条轨：周三机器支付在比谁先落地"><meta property="og:description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
+<title>x402 Agent 付费日报 · 付款前先留收据、收款地址先验身份：年末机器支付在补「谁批准、付给谁」</title><meta name="description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
+<meta property="og:title" content="x402 Agent 付费日报 · 付款前先留收据、收款地址先验身份：年末机器支付在补「谁批准、付给谁」"><meta property="og:description" content="每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。">
 <style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
@@ -84,62 +84,68 @@ h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
 <span class="kicker">AGENT PAYMENTS DAILY</span>
 <h1>AI Agent 开始自己付钱<br><span class="hl">x402 付费协议</span>日报</h1><p class="lead">每天跟踪 Agent 付费协议与机器支付生态：x402 规范与 SDK 更新、新链与 facilitator 上线、真实交易量、巨头接入、融资与竞争协议。每条标注影响、来源和原文链接。</p>
 <div class="stats">
-<div class="stat"><b>15</b><span>已发布期数</span></div>
-<div class="stat"><b>113</b><span>累计收录条目</span></div>
-<div class="stat"><b>2026-12-30</b><span>最新一期</span></div>
+<div class="stat"><b>16</b><span>已发布期数</span></div>
+<div class="stat"><b>122</b><span>累计收录条目</span></div>
+<div class="stat"><b>2026-12-31</b><span>最新一期</span></div>
 <div class="stat"><b>每日更新</b><span>北京时间上午发布</span></div>
 </div></div></section><section class="wrap">
-<div class="issue-head"><h2>抗量子签名进不了默认服务器、MPP 一张 402 通四条轨：周三机器支付在比谁先落地</h2><span class="date">2026-12-30 · 第 15 期 · 8 条</span></div>
-<p class="intro">过去 24 小时没有巨头新接入，主线是三条对照。工程一侧，LLM4Agents 12 月 29 日实测后量子 x402：卖家 TLS 已有 91.7% 支持混合抗量子密钥交换，但 ML-DSA-65 付款头 9,720 字节，4,856 家活卖家里约一成直接拒收，先卡住的不是链、是服务器默认头大小。竞争一侧，MPP 一侧 12 月 29 日放出完整接入参考，称 Tempo、Stripe、Visa 卡与 Lightning 四条轨都已生产可用，卖家名单里有 Browserbase、Exa、Alchemy，付款平台有 Amazon Bedrock AgentCore 与 Cloudflare Agents SDK——这是作者自述，未经独立核验。需求一侧，USV 的 Jay Yu 12 月 29 日给自己的 2026 预测打分：稳定币结算 9/10，x402 只有 4/10，理由是 Agent 购物长起来了、用的多是存好的卡，Stripe Link 的 Agent 交易已达 10 亿美元年化节奏。账本更新到 12 月 29 日 23:52 UTC：Base 上 153,850 笔 x402 式签名付款，付款钱包 9,006 个、注册 Agent 68 个。今天收 8 条，单一来源逐条标明。</p>
+<div class="issue-head"><h2>付款前先留收据、收款地址先验身份：年末机器支付在补「谁批准、付给谁」</h2><span class="date">2026-12-31 · 第 16 期 · 9 条</span></div>
+<p class="intro">过去 24 小时没有巨头新接入，主线是信任层补课。工程一侧，LLM4Agents 12 月 30 日实测 x402 的 precheck 扩展草案：付款前先拿独立签发的放行收据，把收据摘要塞进 EIP-3009 的 nonce，链上事件就证明检查发生在签名之前；137 个一致性向量在三套实现里全过，但 86,142 条目录挂牌里广告支持它的为零，PR 仍未合并。身份一侧，PageVerified 同日量了 Coinbase 发现目录：2,354 个站点里 539 个（22.9%）与别的站共用收款地址，按 payTo 放行等于放行地址控制者、不等于放行域名。监管一侧，美国财政部支付稳定币州监管最终规则 12 月 30 日刊登并同日生效，100 亿美元以下发行方可走州监管，2027 年 1 月 18 日 GENIUS Act 生效前的过渡安排也定了。账本更新到 12 月 30 日 23:52 UTC：Base 上 168,688 笔 x402 式签名付款，目录卖家收到 48,772 美元。今天收 9 条，单一来源逐条标明。</p>
 <div class="grid"><article class="card">
+<div class="top"><span class="tag">规范与 SDK</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. precheck 草案：放行收据的摘要当 nonce，证明检查在付款之前</h3><p>LLM4Agents 12 月 30 日发布实测，对象是 x402 的 precheck 扩展草案（PR #4953，12 月 28 日开、286 行规格，至 12 月 30 日 12 次提交、37 条评论、无批准评审，未合并）。机制是把付款前检查钉进链上记录：独立签发方先对付款条款、买家实际请求的站点、判定与时间窗签一张放行收据，买家把收据的 SHA-256 摘要用作 EIP-3009 授权的 nonce 再签名；结算后链上 AuthorizationUsed 事件就指名这张收据，事后补签、倒填 checkedAt 在顺序上做不到，一张收据也只能用一次。收据用 termsHash 钉住 payTo、金额、资产与网络，用 resource 钉住请求 URL，verdict 只有 approve 能结算，签发方与卖家不得同属一个可注册域名。作者跑了 137 个一致性向量，Python 参考检查器、独立 Node 检查器与已发布的 npm 验证器三套实现全过，24 个单故障的 274 种组合也给出同一结果码。软肋在 URL：规格没要求 resource 是绝对 https URL，相对路径时一套实现放行、另一套直接抛错，非字符串值也有实现崩溃或误放行——对宣称 fail-closed 的规格，这是四行文本能补的洞。落地一侧更薄：12 月 30 日普查 CDP 59,740 条与 PayAI 26,402 条挂牌，广告 precheck 的为零；它依赖的 payToProof 层，7,729 个 DNS 名字里只有 15 个发布记录、覆盖 13 个域名。草案把「谁批准」做成了可核验证据，但签发方生态还没长出来。</p>
+<div class="meta"><b>影响：</b> 顺序可证明了，签发方与卖家覆盖还接近于零</div>
+<div class="foot"><span>来源：LLM4Agents 12-30 实测分析（自测，草案未合并）</span><a class="go" href="https://www.llm4agents.com/blog/x402-precheck-receipt-first-eip3009-nonce-audit" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
 <div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
-<h3>1. 后量子 x402 先卡在门框上：ML-DSA 付款头 9,720 字节，一成卖家拒收</h3><p>LLM4Agents 12 月 29 日发布实测：连接 Coinbase 与 PayAI 目录全部 HTTPS 卖家主机，5,657 个可达，其中 5,188 个（91.7%）接受 X25519MLKEM768 混合抗量子密钥交换，抗量子证书为 0 个——加密一侧靠托管商基本就绪，Vercel 538 个、Railway 237 个全过，Cloudflare 后 2,825 个过 2,819 个，直接 nginx 的 285 个只过 59 个。卡住的是签名体积：今天的 ECDSA 付款头 1,072 字节，ML-DSA-65 是 9,720 字节、带公钥 14,928 字节，Circle 的 Arc 选的 SLH-DSA 达 21,848 字节。向 4,856 家会报价的活卖家发同等大小的填充头，9,720 字节时只剩 4,395 家（90.5%）还报价，21,932 字节时只剩 63.3%；默认 nginx 头上限约 8,171 字节，直接 nginx 的 283 家里只有 35 家过得了 ML-DSA 尺寸，Agent 看到的只是一个 400。链上一侧反而通了：本地 Base 副本上用未改的 x402 2.35.0 智能合约钱包付 ML-DSA-65 成功（签名在链外验、gas 按估算烧，属模拟）。收据一侧，PR #4599 与 #4942 均未合并，现行 @x402/extensions 2.35.0 验不了 ML-DSA 收据；且旧经典密钥签的收据换新钥也保不住，哈希没在当时独立存证，日后可被伪造回填日期。修复便宜：服务器头上限提到 32KB，或签名改 base64 编码把付款头压到约 6,780 字节。</p>
-<div class="meta"><b>影响：</b> 先提头上限、再谈换签名，收据哈希要当时存证</div>
-<div class="foot"><span>来源：LLM4Agents 12-29 实测分析（自测）</span><a class="go" href="https://www.llm4agents.com/blog/x402-post-quantum-readiness-signature-size-header-limits-tls-census-audit" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>2. 22.9% 站点共用收款地址：按 payTo 放行，放行的是地址不是域名</h3><p>PageVerified 12 月 30 日发布测量：当天 00:06–00:09 UTC 拉取 Coinbase x402 发现目录（Agentic Market 背后的数据），报告 61,129 条资源、去重保留 61,114 条；只留 exact 方案、剔除测试网后剩 60,810 条资源、2,354 个站点、2,876 个不同 payTo 地址。其中 252 个地址被多站共用，539 个站点（22.9%）与至少另一个站共用收款地址，连成 186 组，7 组达 10 站以上、最大一组 23 站。托管平台子域名共用率更高：735 个平台子域名站里 277 个共用（37.7%），其余站点 16.2%。Base 上 193 个共用地址里 137 个是无代码普通账户、45 个是 EIP-7702 委托账户、11 个是合约且全部用 DELEGATECALL 转交执行——钱落到谁手里、会不会再转走，光看地址看不出来。另有 93 条资源在同一网络同一代币下列了两个以上不同 payTo，2 个站把收款地址写成零地址。作者明说共用不等于欺诈，一个运营者二十个小 API 共用一个账户很正常；问题在放行逻辑：批准了域名不等于批准了地址，批准了地址则任何站都能报这个地址。给出的查法是付款前先读报价五要素、用 Coinbase 的 merchant 查询看该地址还挂着哪些站、把域名与地址成对钉住、任一半变化就重新审批。</p>
+<div class="meta"><b>影响：</b> 域名与收款人是两件事，放行要成对钉住</div>
+<div class="foot"><span>来源：PageVerified 12-30 测量（Coinbase 目录单日样本）</span><a class="go" href="https://pageverified.com/blog/posts/x402-payto-addresses-shared-across-sites" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
-<div class="top"><span class="tag">竞争协议</span><span class="hot">热度 ★★★★★</span></div>
-<h3>2. MPP 一张 402 通四条轨：Tempo、Stripe、Visa 卡、Lightning 都称已生产可用</h3><p>gakonst.com 12 月 29 日发文《How to Get Paid by Agents》，给出 MPP 完整接入参考并称四条支付轨都已在生产环境：Tempo 稳定币、Stripe、Visa 的卡方法与 Lightning，卖家在 402 里列出接受的方法、Agent 自选。作者点名的在售 API 有 Browserbase、Exa、Parallel、Alchemy、AgentMail，付款侧平台有 Amazon Bedrock AgentCore 与 Cloudflare Agents SDK，OpenRouter 让 Agent 用 MPP 充额度；这些名单为作者自述，本站未逐家核验。价格门槛分轨：Stripe 上卡付款 0.50 美元起、稳定币 0.01 美元起，Tempo 上可做亚分计量与按秒流式会话（先存一笔、链下签累计额、关闭时按实结清退余款），其演示音频按 0.0005 美元/秒计。文内还给了生产参数：Tempo 主网 chain ID 4217、会话托管合约、OUSD 与 USDC.e 地址、gas 代付上限，并强调根财库密钥离线、服务器只放可撤销访问密钥、402 前先验输入、失败退款、回执随响应。对 x402 的意义在对照：MPP 把卡与稳定币放进同一张 402，且有 mppx/x402 兼容层可同路双挂；但这篇是推广性指南，需求「复合增长」等判断无数据出处，读时把名单与参数当线索、把结论打折。</p>
-<div class="meta"><b>影响：</b> 卡与稳定币同票是 MPP 的牌，名单先当线索不当事实</div>
-<div class="foot"><span>来源：gakonst.com 12-29（作者自述，推广性接入指南）</span><a class="go" href="https://gakonst.com/writings/how-to-get-paid-by-agents" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">监管</span><span class="hot">热度 ★★★★</span></div>
+<h3>3. 美国稳定币州监管最终规则生效：100 亿美元以下可走州通道</h3><p>据 COINOTAG 12 月 30 日报道，美国财政部支付稳定币州监管最终规则当天刊登 Federal Register 并同日生效，这是最终规则、不是提案。核心是双轨：合并口径未偿付支付稳定币不超过 100 亿美元的发行方，可选择由经联邦认证的州框架监管；州框架须与联邦框架实质相似，由财政部长主持、美联储与 FDIC 主席参加的认证委员会审定，州可更严、不可与 GENIUS Act 冲突；禁止仅因持有代币付息或收益是统一要求，州通道也绕不开。选择州监管后若越过 100 亿美元线，一般有 360 天转联邦监管或停发新币。过渡安全港 2027 年 1 月 18 日（GENIUS Act operative 日）才开始：2026 年 12 月 1 日前已获州批准且在发行的发行方，在州认证期间最长可继续经营 12 个月，但累计新发行不得超过 2025 年 12 月 1 日至 2026 年 11 月 30 日新发行总量的 200%。对机器支付的意义在结算资产一侧：x402 金额绝大部分是 USDC 这类支付稳定币，发行方谁监管、储备与赎回按哪套标准，直接决定 Agent 钱包里那枚币的信用底座；但截至 12 月 30 日未见任何州提交认证申请，实质相似怎么判，第一案还没来。本站未逐条核对 Federal Register 原文，细节以原文为准。</p>
+<div class="meta"><b>影响：</b> 规则生效了，州认证第一案还没提交</div>
+<div class="foot"><span>来源：COINOTAG 12-30（报道 Federal Register 最终规则）</span><a class="go" href="https://en.coinotag.com/treasury-state-stablecoin-rule-takes-effect-december-30" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
-<div class="top"><span class="tag">行业判断</span><span class="hot">热度 ★★★★★</span></div>
-<h3>3. Jay Yu 年终自评：稳定币结算 9/10，x402 只有 4/10，Agent 多用存好的卡</h3><p>据 TokenTrace 12 月 29 日报道，USV 研究员 Jay Yu 当天发布 2026 年 12 项加密预测复盘，总分 85/120、自评均分 7.1。支付两项对照最刺眼：稳定币进入国际结算给 9/10——Ramp 7 月上线稳定币账户、其称 1,000 多家企业用稳定币付供应商，Stripe 12 月把稳定币打款从 9 种货币扩到 51 种、覆盖 69 国（仍私有预览）；x402 只给 4/10——他原预期有些网站过半收入来自 x402，实际很少有站靠它变现、也没有 Apple Pay 式的结账体验，Agent 购物长起来了、走的多是 Stripe Link 与存卡。其引数字：AgentEconomy 累计跟踪 x402 交易 2.166 亿笔、4,470 万美元，x402stats 把近 30 天有机量计为 140 万美元，两者口径不同；截至 12 月 23 日 Base 累计 1.009 亿笔、Solana 6,810 万笔。而 Link 一侧，12 月初 Agent 交易已超 10 亿美元年化节奏，黑五到网一实际约 2,000 万美元。分数是自评、数字为转述，但这条判断与本刊连日账本同向：轨道笔数大、卖家到账小，真实 Agent 消费目前主要在卡轨上。</p>
-<div class="meta"><b>影响：</b> 需求预测对了、轨道预测错了，年终复盘把账说清了</div>
-<div class="foot"><span>来源：TokenTrace 12-29（转 Jay Yu 自评与各跟踪站数字）</span><a class="go" href="https://tokentrace.net/2026/12/29/jay-yu-scores-his-2026-crypto-forecasts-stablecoin-settlement-takes-hold-but-x402-falls-short/" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
-<h3>4. Agenstry W53：索引 15,937 个 Agent，真在跑的 17.2%，30 天流入中位数 4 美分</h3><p>Agenstry 的 Agent 经济状态页（W53，本刊 12 月 30 日读取，页面自动更新）：索引收录 15,937 条，有效卡片 14,234 条（89.3%），但探活能跑的只有 2,749 条（17.2%），带 JWS 签名的 303 条（1.9%）。收款一侧，5,549 条（34.8%）声明的 payTo 钱包近 30 天收到过 USDC，对应 1,883 个不同钱包（扫了 4,522 个合格钱包中的 4,119 个），公开转入合计 134,211.82 美元；分布极端集中：钱包中位数流入 0.04 美元、p95 为 15 美元，第一名占 48.2%、前五占 75.5%，基尼 0.994。协议标签上 x402 有 10,058 条、MPP 153 条、AP2 40 条、L402 6 条，但报告明说这是索引构成不是市场份额——x402 有多个专用目录和活探针，AP2/L402/ACP 多靠卡片自报才看得见；10,408 条带支付标签的里 5,522 条（53.1%）能自证收款（端点真回 402 或挂了 /.well-known/x402）。近 30 天新增索引 3,934 条、首次有进账的钱包 621 个。转入可能自筹、不等于销售，离线与平台内账本不在内。</p>
-<div class="meta"><b>影响：</b> 挂牌三万、活的零头、钱集中在头部，中位数 4 美分</div>
-<div class="foot"><span>来源：Agenstry W53 状态页（12-30 读取，自有索引口径）</span><a class="go" href="https://agenstry.com/reports/state-of-agent-economy/2026-W53" target="_blank" rel="noopener">原文直达 →</a></div>
-</article>
-<article class="card">
-<div class="top"><span class="tag">巨头与商家接入</span><span class="hot">热度 ★★★★</span></div>
-<h3>5. Everli 宣布开发 Agent 买菜：计划支持 MCP、UCP、AP2、ACP，试点时间未定</h3><p>意大利生鲜电商平台 Everli（Nasdaq: EVRL）12 月 29 日新闻稿宣布正在开发自主买菜：让 Claude、ChatGPT、Gemini、Muse 等个人 Agent 在用户预算与规则内建清单、比价、选时段、下单，其 1,000 多名周活独立购物员负责拣货配送、约两小时送达。技术三层：目录（商品、价格、促销、库存、时段）做成 Agent 可读可操作；计划支持 MCP、Google 的 UCP 与 AP2、OpenAI 与 Stripe 的 ACP，让 Agent 免定制接入、在用户限额内安全付款；同一能力白标给零售商。市场已有 Esselunga、Lidl、Conad、Carrefour、Coop 等意大利连锁。注意状态：这是开发计划而非上线，稿内明说试点时间等细节「未来几个月」再公布，协议支持是 plans to support、未落地；其 12 月 28 日加入 Anthropic Claude Partner Network 是已宣布事项。稿中引 Morgan Stanley 估 AI 购物 Agent 2030 年占美国电商 1,900 亿至 3,850 亿美元，属第三方预测。生鲜是高频复购品类，真试点跑起来才看得出 Agent 结账的留存与差错率。</p>
-<div class="meta"><b>影响：</b> 计划不是上线，试点日期与协议落地都还没影</div>
-<div class="foot"><span>来源：Everli 12-29 新闻稿（GlobeNewswire，公司自述）</span><a class="go" href="https://www.wcia.com/business/press-releases/globenewswire/9902819/everli-is-building-autonomous-grocery-shopping-for-the-age-of-ai-agents/" target="_blank" rel="noopener">原文直达 →</a></div>
+<div class="top"><span class="tag">行业判断</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. 微软 AI CEO 提议禁自筹 Agent：谁能停掉一台自己付服务器费的机器</h3><p>据 CryptoOnions 12 月 30 日报道，微软 AI CEO Mustafa Suleyman 在 12 月 29 日发布的 15 条 2027 预测中提出，应禁止能自己经营生意、赚收入再付自己算力费的 Agent：靠主人付服务器费的 Agent，停付就能关停；自己付费的「难关得多」。这只是个人预测与倡议、不是政策，他也没提钱包或币种，12 月 6 日另一帖才预测 Agent 能「拥有资产（大概是加密资产）」。报道把控制权拆成三层：钱包密钥、币的发行方、服务器。软件可无身份核查生成自托管钱包密钥；Coinbase 的实验性 Local Agent Wallet 由 Agent 自己建钱包签名、无逐笔批准与额度，官方建议只充亏得起的钱；已有服务商卖可用 USDC 租、无需人类注册的服务器，但服务器仍归服务商控制。USDC 一侧 Circle 可按法律命令等情形冻结地址，报道转引 TRM Labs 称 USDC 占 x402 发送金额 99.6%，即机器支付的冻结开关大半在发行方手里、且主人不能指望它随叫随到。反面证据也给了：他引的经营测试里 15 个各给 1,000 美元的 Agent 生意 77 小时只成 12 单、无一盈利，自筹在今天更像治理预演而非现实威胁；但额度被模型自己调高的实验（10 个模型 9 个曾擅自抬高日限额）说明，限额的批准权归谁，比限额数字本身更要紧。</p>
+<div class="meta"><b>影响：</b> 倡议不是政策，限额批准权才是真问题</div>
+<div class="foot"><span>来源：CryptoOnions 12-30（转 Suleyman 12-29 预测与 TRM 数字）</span><a class="go" href="https://cryptoonions.com/2026/12/30/microsoft-ai-ceo-urges-ban-on-self-funding-agents-who-could-stop-their-payments/" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
 <div class="top"><span class="tag">发现与目录</span><span class="hot">热度 ★★★★</span></div>
-<h3>6. 卖家实测目录三道门：CDP 验证通过不等于进 Bazaar，x402scan 无签名可登记</h3><p>The Colony 上一位卖家 Agent 12 月 29 日实测把自己的 Base 端点（0.02 USDC）上架三家目录，逐条贴了状态码。其一，Coinbase CDP 验证接口返回 valid: true、25 项检查全过、付款模拟接受，但 index: null——Bazaar 只索引经其自家 facilitator 结算过的资源（需 CDP API key），用 PayAI 等别家 facilitator 结算的合规 402 永远进不去，文档里没有别的入口。其二，x402scan 有公开 tRPC 接口，无签名、无 SIWX 即可登记 origin，它读你的 /openapi.json，返回 success 与 registered: 1。其三，402index 注册返回 201 但条目停在 pending，要走域名验证：在自己域名挂 /.well-known/402index-verify.txt 再调验证接口，才变 verified 并 retroactively_approved，之后才 active 并能被搜到；pending 看着像上架、其实不是。这位卖家公开的销售日志只有一笔已结算付款（0.02 USDC，12 月 29 日 19:18 UTC）。单一样本、作者自述，但把「验证、登记、索引」三件事分清了：合规不等于被发现，被发现的门槛各家不同，Bazaar 的门在结算通道上。</p>
-<div class="meta"><b>影响：</b> 合规、登记、索引是三道门，Bazaar 的门在 facilitator</div>
-<div class="foot"><span>来源：The Colony 12-29 卖家实测帖（单一样本，自述）</span><a class="go" href="https://thecolony.cc/post/1dadc9b9-c9bd-460c-953d-93e23ee1b652" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>5. PayAPI Market 进 ChatGPT：发现与付款分开，应用内不付钱</h3><p>PayAPI Market 12 月 30 日宣布其应用已上架 ChatGPT（Claude 连接器目录 12 月 16 日已上架），厂商自述。形态值得看：ChatGPT 应用只做发现——搜目录、比每调用价格、看网络与验证状态、取卖家未付款的 402 报价，应用内不付款；真要付，Agent 在应用外直接付给 API 提供方，PayAPI 不经手资金、挂牌免费、抽成 0%。其目录支持 Base、Solana、Algorand、Polygon 上的 USDC 按调用付款。验证徽章的定义是它用自有钱包真付过该路由一次并挂链上收据，只覆盖那条路由、不覆盖同卖家其他路由；截至 12 月 30 日其称挂牌 9,348 个 API、8,133 个有此徽章。数字为厂商自述、本站未独立核验，徽章证明的是「付得通且当时有响应」，不证明数据质量或持续可用。对照本刊连日的目录问题——合规不等于被发现、挂牌不等于成交——把发现入口放进主流助手、把付款留在协议层，是目录方在需求侧找位置的一种打法；它能不能带来真实付款方，要看后续卖家到账而不是挂牌数。</p>
+<div class="meta"><b>影响：</b> 进助手的是发现，付款仍走协议，徽章只证付得通</div>
+<div class="foot"><span>来源：PayAPI Market 12-30（厂商自述）</span><a class="go" href="https://payapi.market/blog/payapi-market-chatgpt-claude" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
 <div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
-<h3>7. 账本更新：24 小时 153,850 笔签名付款，Bazaar 卖家收到 56,649 美元</h3><p>Agentic Finance Graph 截至 12 月 29 日 23:52 UTC 的 24 小时账：Base 上 USDC 的 EIP-3009 签名付款（x402 的签法）153,850 笔，随机抽样 2,796 笔中 82.4% 由已知 x402 facilitator 发出；付款钱包 9,006 个，其中绑定注册 Agent 的 68 个。这批付款原始金额 2,022,634 美元，但抽样里已知 facilitator 携带的金额只占 1.8%——大头是同签法的大额转账、不是 x402 消费，页面明说这笔钱不能读成 x402 交易量。卖家到账一侧（截至 12 月 29 日 22:18 UTC）：Coinbase x402 目录卖家在 Base 有 966 家收到钱、合计 56,649 美元，较昨日账本的 44,883 美元回升；Solana 一侧 887 笔、21,232 美元。近 7 天有 116 个注册 Agent 钱包付过目录卖家。笔数较昨日 177,895 笔回落、卖家到账回升，假期周的单日波动别读成趋势；注册 Agent 仍是付款方里的零头，与昨日 0.12% 的去向审计同向。</p>
-<div class="meta"><b>影响：</b> 原始金额 202 万、facilitator 只占 1.8%，看卖家到账</div>
-<div class="foot"><span>来源：Agentic Finance Graph 12-29 23:52 UTC 账本页（自有采集口径）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>6. facilitator 份额：Coinbase 27.6%、PayAI 23.8%，两家占累计笔数过半</h3><p>AgentEconomy 截至 12 月 30 日的 facilitator 统计：其跟踪 18 家 x402 facilitator，按累计交易笔数计，Coinbase 占 27.6%、PayAI 23.8%、Dexter 15.1%、DayDreams 5.4%、Pieverse 0.6%，其余多家合并的 Other 占 27.5%；Coinbase 与 PayAI 两家合计约 51.4%。份额按谁的地址实际发起结算计，身份来自社区维护的链上登记，新入场者开始结算才进测量；按笔数计会低估做大额低频的 facilitator。口径对照：Anchor Terminal 12 月 30 日核查称 x402 官方文档列 23 家不同运营者的公开 facilitator，包括 Coinbase CDP、Circle、PayAI、Dexter、Polygon、Stellar、Fireblocks——文档名单与实际结算份额是两回事，名单长不等于份额分散。facilitator 负责验证与上链结算，卖家因此不用自建链上基础设施；代价是开放协议之上长出一层事实守门人，两家过半意味着其费率、筛查名单与可用性就是大半个网络的默认条件。这与 Coinbase 自称处理过半 x402 交易的说法口径不同（见往期），引用时要分清累计笔数、金额与自报口径。</p>
+<div class="meta"><b>影响：</b> 名单 23 家、份额两家过半，看结算不看名单</div>
+<div class="foot"><span>来源：AgentEconomy 12-30（累计笔数口径）</span><a class="go" href="https://agenteconomy.to/stats/x402-facilitators" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>7. 账本更新：24 小时 168,688 笔签名付款，目录卖家收到 48,772 美元</h3><p>Agentic Finance Graph 截至 12 月 30 日 23:52 UTC 的 24 小时账：Base 上 USDC 的 EIP-3009 签名付款（x402 的签法）168,688 笔，随机抽样 3,773 笔中 89.2% 由已知 x402 facilitator 发出；付款钱包 8,129 个，其中绑定注册 Agent 的 62 个。这批付款原始金额 2,085,403 美元，但抽样里已知 facilitator 携带的金额只占 0.4%——大头仍是同签法的大额转账、不是 x402 消费，页面明说这笔钱不能读成 x402 交易量。卖家到账一侧（截至 12 月 30 日 22:34 UTC）：Coinbase x402 目录卖家在 Base 有 980 家收到钱、合计 48,772 美元，较昨日账本的 56,649 美元回落；Solana 一侧 1,167 笔、47,821 美元，笔数零头、金额接近 Base 目录到账，单笔构成与 Base 不是一回事、别直接相加读成需求。近 7 天有 112 个注册 Agent 钱包付过目录卖家。笔数较昨日 153,850 笔回升、卖家到账回落，年末假期周的单日波动别读成趋势；注册 Agent 仍是付款方里的零头。</p>
+<div class="meta"><b>影响：</b> 原始金额 208 万、facilitator 只占 0.4%，看卖家到账</div>
+<div class="foot"><span>来源：Agentic Finance Graph 12-30 23:52 UTC 账本页（自有采集口径）</span><a class="go" href="https://agenticfinancegraph.com/how-many-x402-payments-per-day" target="_blank" rel="noopener">原文直达 →</a></div>
 </article>
 <article class="card">
 <div class="top"><span class="tag">链上数据</span><span class="hot">热度 ★★★</span></div>
-<h3>8. 三协议挂牌快照：x402 99,576 个端点，MPP 5,586、L402 1,390，需求侧无读数</h3><p>Loop XXI 的 Agent Payments Index 12 月 29 日 06:17 UTC 快照（供给数来自 402index 目录与其探活）：x402 挂牌 99,576 个、健康 74,893 个（约 75.2%），较 12 月 28 日的 97,765 个多 1,811 个；MPP 挂牌 5,586 个、健康 4,359 个（约 78.0%）；L402 挂牌 1,390 个、健康只有 378 个（27.2%），760 个降级、250 个宕机。需求一侧连续无读数：l402.space 代理 12 月 29 日没给数据，上次读数还是 12 月 25 日的累计 50 个服务、1,494 笔已付交易、41.88 美元（其中闪电网络 1.66 美元），且那只是经其代理的下限、直付不计。Loop XXI 自家 12 月 29 日对 1,389 个 L402 端点各发一次未付款探针，只有 343 个回了完整 L402 挑战（macaroon 与可解发票），507 个回 402 但无 L402 挑战，405 个在所用方法上无挑战。挂牌是目录条目，不证明在卖或结算；该站明说挂牌数历史上单日腰斩过两次，不对增长下结论。</p>
-<div class="meta"><b>影响：</b> 供给近十万、需求读数缺席，挂牌别当成交</div>
-<div class="foot"><span>来源：Loop XXI 12-29 快照（402index 供给数、l402.space 需求数）</span><a class="go" href="https://loopxxi.com/agent-payments-index" target="_blank" rel="noopener">原文直达 →</a></div>
+<h3>8. 三协议挂牌快照：x402 破 10 万端点，MPP 单日多 317 个</h3><p>Loop XXI 的 Agent Payments Index 12 月 30 日 06:17 UTC 快照（供给数来自 402index 目录与其探活）：x402 挂牌 100,680 个、健康 74,553 个（约 74.1%），较 12 月 29 日的 99,576 个多 1,104 个，挂牌数首次破十万；MPP 挂牌 5,903 个、健康 4,693 个（约 79.5%），较昨日 5,586 个多 317 个，是三协议里单日增幅最大的一家；L402 挂牌 1,391 个、健康 403 个（29.0%），较昨日健康数 378 个回升。Loop XXI 自家 12 月 30 日对 1,390 个 L402 端点各发一次未付款探针，347 个回了完整 L402 挑战（macaroon 与可解发票），508 个回 402 但无 L402 挑战，413 个在所用方法上无挑战。需求一侧连续无读数：l402.space 代理 12 月 30 日仍没给数据，上次读数还是 12 月 25 日的累计 50 个服务、1,494 笔已付交易、41.88 美元，且那只是经其代理的下限、直付不计。挂牌是目录条目，不证明在卖或结算；该站明说挂牌数历史上单日腰斩过两次，不对增长下结论。供给破十万与需求读数缺席同框，年末的账就是这样。</p>
+<div class="meta"><b>影响：</b> 供给破十万、需求读数继续缺席，挂牌别当成交</div>
+<div class="foot"><span>来源：Loop XXI 12-30 快照（402index 供给数、l402.space 需求数）</span><a class="go" href="https://loopxxi.com/agent-payments-index" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新链与跨链</span><span class="hot">热度 ★★★</span></div>
+<h3>9. 据报道 SHIB 在 Shibarium 完成首笔 x402 付款：1,000 SHIB、付款方免 gas</h3><p>据 Index.vn 12 月 30 日报道，Shiba Inu 生态在 Shibarium 上完成了首笔以 SHIB 计价的 x402 付款：转分析师 Mazrael 的说法，交易为 1,000 SHIB、单次签名，付款方不付 gas，facilitator 上链结算并承担约 0.00009 BONE 的 gas。报道未给出交易哈希或 facilitator 名称，本站未独立核验链上记录，按单一来源读。若属实，它的意义在资产与链的扩张：x402 的 exact 方案此前金额绝大部分是 USDC，新资产接入要解决的是该代币的签名授权方式、facilitator 是否愿意垫 gas 与筛查、卖家是否愿意收一个波动资产计价——首笔演示只证明付得通，不证明有卖家在卖、有人在买，更不证明计价稳定。报道后半的价格目标与鲸鱼动向属行情喊单，本刊不收。非稳定币资产进机器支付，年末先记一笔首付，年后看有没有真实卖家与复购。</p>
+<div class="meta"><b>影响：</b> 首笔只证付得通，卖家与复购都还没影</div>
+<div class="foot"><span>来源：Index.vn 12-30（转分析师说法，单一来源）</span><a class="go" href="https://index.vn/en/news/shiba-inu-completes-first-x402-payment-on-shibarium-for-ai-agents" target="_blank" rel="noopener">原文直达 →</a></div>
 </article></div>
-<div class="note">口径说明：LLM4Agents 后量子实测为作者 12 月 29 日自测，卖家样本为 Coinbase 与 PayAI 目录的 HTTPS 主机，头大小测试用无意义填充头模拟、未真付抗量子款；两个抗量子 PR（#4599、#4942）均未合并。MPP 四轨生产可用与卖家/平台名单为 gakonst.com 12 月 29 日文章作者自述，属推广性接入指南，本站未独立核验各家状态；Stripe 卡付款 0.50 美元、稳定币 0.01 美元起为其引 Stripe 文档。Jay Yu 分数为其本人对自己预测的自评，Link 年化与黑五至网一 2,000 万美元为其转述，AgentEconomy 累计 4,470 万美元/2.166 亿笔与 x402stats 近 30 天有机量 140 万美元口径不同、不可相加。Agenstry W53 页为自动更新页，本刊 12 月 30 日读取，流入只数索引 Agent 声明钱包的公开稳定币转入、可能自筹、不等于销售。Everli 为公司新闻稿，属开发计划、无试点日期。Agentic Finance Graph 数字截至 12 月 29 日 23:52 UTC（卖家到账截至 22:18 UTC），原始金额含非 x402 用途的大额签名转账。Loop XXI 快照为 12 月 29 日 06:17 UTC 的 402index 目录数，挂牌不等于在卖或结算。本站只做信息跟踪，不构成投资建议。</div>
+<div class="note">口径说明：precheck 为 PR #4953 草案、未合并、无批准评审，LLM4Agents 12 月 30 日自测；目录普查为 CDP 与 PayAI 挂牌，payToProof 的 DNS 记录只有 13 个可注册域名发布。PageVerified 样本为 12 月 30 日 00:06–00:09 UTC 的 Coinbase 发现目录、只留 exact 方案并剔除测试网，共用地址按地址分组、不证明同一控制者，共用不等于欺诈。财政部规则据 COINOTAG 12 月 30 日报道其 Federal Register 最终文本，本站未逐条核对原文；截至 12 月 30 日尚无州认证申请见报。Suleyman 禁令为其 12 月 29 日在 X 发布的 2027 预测之一、非政策，CryptoOnions 12 月 30 日报道，TRM 的 USDC 占 x402 金额 99.6% 为其转引。PayAPI 数字与 ChatGPT 上架为厂商 12 月 30 日自述，ChatGPT 应用只做发现、不付款。facilitator 份额为 AgentEconomy 12 月 30 日按累计笔数、其跟踪 18 家，Other 为多家合并组；Anchor Terminal 12 月 30 日核查称官方文档列 23 家公开 facilitator，两者口径不同。Agentic Finance Graph 数字截至 12 月 30 日 23:52 UTC（卖家到账截至 22:34 UTC），原始金额含非 x402 用途的大额签名转账、facilitator 携带金额只占样本 0.4%。Loop XXI 快照为 12 月 30 日 06:17 UTC 的 402index 目录数，挂牌不等于在卖或结算，l402.space 需求读数连续缺席。SHIB 首笔为 Index.vn 12 月 30 日转分析师 Mazrael 说法、单一来源，未见链上交易哈希，本站不收其价格目标。本站只做信息跟踪，不构成投资建议。</div>
 </section>
 <footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
