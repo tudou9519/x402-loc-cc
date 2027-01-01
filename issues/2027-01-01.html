@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coinbase 旧 Agent 钱包停付只许提现、488 万次调用的标价总值九成压在一个端点：元旦机器支付先算清「钱在哪、数怎么读」 · x402 Agent 付费日报</title><meta name="description" content="元旦没有巨头新接入，主线是两笔账。一笔是托管账：Coinbase 的 Agentic Wallet 与 Payments MCP 已确认停付、只许提现，1 月 15 日美东中午后余额将够不着，替代的 Wallet MCP 是另一个钱包、不会自动搬钱，awal send 输大于 100 的整数还只发百万分之一——协议开放不等于入口长久，Agent 的钱放在谁手里要先想退出路径。另一笔是数据账：AgentMarketIndex 截至 1 月 1 日的 30 天报告里 4,881,997 次付费调用、标价总值 346 万美元，但约 95% 的总值来自一个 18 USDC/次的游戏商店端点，真实到账仍是未知；AgentEconomy 账本累计 2.174 亿笔、毛转账 4,479 万美元，12 月 30 日单日 134,665 笔。需求侧 hum 实查 20 个悬赏板只有 3 个真备了钱。工程侧规格示例把 USDC 更正为 USD Coin、官方演示报价指向别名域名，都是「标签写错、签名才发现」的小坑。今天收 8 条，单一来源逐条标明。">
+<meta property="og:title" content="Coinbase 旧 Agent 钱包停付只许提现、488 万次调用的标价总值九成压在一个端点：元旦机器支付先算清「钱在哪、数怎么读」 · x402 Agent 付费日报"><meta property="og:description" content="元旦没有巨头新接入，主线是两笔账。一笔是托管账：Coinbase 的 Agentic Wallet 与 Payments MCP 已确认停付、只许提现，1 月 15 日美东中午后余额将够不着，替代的 Wallet MCP 是另一个钱包、不会自动搬钱，awal send 输大于 100 的整数还只发百万分之一——协议开放不等于入口长久，Agent 的钱放在谁手里要先想退出路径。另一笔是数据账：AgentMarketIndex 截至 1 月 1 日的 30 天报告里 4,881,997 次付费调用、标价总值 346 万美元，但约 95% 的总值来自一个 18 USDC/次的游戏商店端点，真实到账仍是未知；AgentEconomy 账本累计 2.174 亿笔、毛转账 4,479 万美元，12 月 30 日单日 134,665 笔。需求侧 hum 实查 20 个悬赏板只有 3 个真备了钱。工程侧规格示例把 USDC 更正为 USD Coin、官方演示报价指向别名域名，都是「标签写错、签名才发现」的小坑。今天收 8 条，单一来源逐条标明。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>Coinbase 旧 Agent 钱包停付只许提现、488 万次调用的标价总值九成压在一个端点：元旦机器支付先算清「钱在哪、数怎么读」</h2><span class="date">2027-01-01 · 第 17 期 · 8 条</span></div>
+<p class="intro">元旦没有巨头新接入，主线是两笔账。一笔是托管账：Coinbase 的 Agentic Wallet 与 Payments MCP 已确认停付、只许提现，1 月 15 日美东中午后余额将够不着，替代的 Wallet MCP 是另一个钱包、不会自动搬钱，awal send 输大于 100 的整数还只发百万分之一——协议开放不等于入口长久，Agent 的钱放在谁手里要先想退出路径。另一笔是数据账：AgentMarketIndex 截至 1 月 1 日的 30 天报告里 4,881,997 次付费调用、标价总值 346 万美元，但约 95% 的总值来自一个 18 USDC/次的游戏商店端点，真实到账仍是未知；AgentEconomy 账本累计 2.174 亿笔、毛转账 4,479 万美元，12 月 30 日单日 134,665 笔。需求侧 hum 实查 20 个悬赏板只有 3 个真备了钱。工程侧规格示例把 USDC 更正为 USD Coin、官方演示报价指向别名域名，都是「标签写错、签名才发现」的小坑。今天收 8 条，单一来源逐条标明。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">巨头与钱包</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. Coinbase 旧 Agent 钱包已停付、只许提现：1 月 15 日中午后余额将够不着</h3><p>Coinbase 的 Agentic Wallet（awal 命令行）与 Payments MCP 正在退役，12 月 31 日核查时付款、交易、充值都已关掉，旧钱包只剩往外提。Coinbase 文档把提现截止定在 2027 年 1 月 15 日，其发言人对 WatersTechnology 说，当天美东时间中午 12 点后留在里面的钱将无法再触及。替代品 Wallet MCP 是另一个钱包，用同一邮箱登录不会搬钱，旧的支出限额也不带过去，必须自己逐链逐币转出。两个实操坑值得记：awal send 输入大于 100 的整数会被读成百万分之一美元——输 150 实际只发 0.00015 USDC，余款还留在旧钱包里；Windows 上有人起不来、新装 Payments MCP 有人撞 404，钱还在里面就别先卸载旧的。没有导出私钥的命令。退役消息 11 月下旬已在代码仓库出现、12 月 7 日见报，今天的新进展是付款功能确认已切断、离截止只剩两周。这对 x402 的意义是：协议是开放的，卖家不在乎哪个钱包付，但买家一侧的托管入口说关就关，Agent 的钱放在谁手里、关停时怎么拿回来，成了和协议本身同等重要的问题。</p>
+<div class="meta"><b>影响：</b> 协议开放，钱包入口会关：托管型 Agent 钱包的退出路径要先想好</div>
+<div class="foot"><span>来源：CratPay 12-31 核查（引 Coinbase 文档与 WatersTechnology；该站卖替代钱包，利益相关）</span><a class="go" href="https://cratpay.com/guides/after-coinbase-agentic-wallet/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">交易量与数据</span><span class="hot">热度 ★★★★★</span></div>
+<h3>2. 30 天 488 万次付费调用、标价总值 346 万美元：其中 95% 压在一个 18 美元/次的游戏商店上</h3><p>AgentMarketIndex 1 月 1 日发布 2027 年 1 月报告，窗口为截至 1 月 1 日的滚动 30 天：目录共 304,098 个服务、89,357 个提供方，其中 x402 端点 202,446 个；平台报告的付费调用 4,881,997 次，按提供方自己的标价乘出来是 3,460,504.20 美元。拆开看极度集中：调用量前十的服务占 88.8%，最忙的一个占 73.1%（3,570,602 次、0.02 USDC/次）；而标价总值里，排第三的 Clash of Coins Game Shop 以 182,530 次、18 USDC/次独占 3,285,540 美元，约占总值的 95%。也就是说「346 万美元」这个头条数字几乎是一个高价端点的标价乘法，不是 488 万次小额 API 调用的收入。报告自己把口径写得很清楚：调用数是上架平台（x402 侧为 Coinbase Bazaar）公布的 30 天数，它看不到付款本身；标价总值不是收入，免费额度、退款、打包、失败调用都看不见；真实到账无数据，是未知、不是零。价格分布上，63.4% 的服务公布了价格，其中 114,340 个在 0.0001–0.01 美元档，超过 1 美元的只有 365 个。目录规模和真实需求之间隔着这层标价幻觉，引用时必须连口径一起引。</p>
+<div class="meta"><b>影响：</b> 头条总值≈一个高价端点的标价乘法，真实到账仍是未知数</div>
+<div class="foot"><span>来源：AgentMarketIndex 2027-01 报告（窗口截至 1 月 1 日）</span><a class="go" href="https://agentmarketindex.com/reports/2027-01" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">交易量与数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>3. 账本更新：累计 2.174 亿笔、毛转账 4,479 万美元，12 月 30 日单日 134,665 笔</h3><p>AgentEconomy 截至 12 月 31 日的跟踪：x402 累计 217,418,625 笔、毛转账 44,790,646 美元，覆盖 12 条链、18 家被跟踪的 facilitator；最新完整日是 12 月 30 日，134,665 笔。口径是 EVM 交易加 Solana 转账、经被跟踪 facilitator 的结算，同一买家可多次付款，含测试与基础设施流量；毛转账是一美元可被数多次，不等于商家收入。份额上 Coinbase 占累计笔数 27.7%，仍是最大具名 facilitator，PayAI 23.8%，两家合计约 51.5%。它还保留着 12 月 12 日复核的口径说明：12 月 7 日后日笔数大致减半，一家被记为 Polygon 的 facilitator 此前每天结算约 23 万笔、99.9% 付给同一个收款地址（中位 0.01 美元），12 月 7 日 14:07 UTC 后再无记录，原因不明——这段历史仍在累计数里。笔数和金额的比值说明这个市场仍以分级小额为主，单日十几万笔的量级在年末假期没有塌，也没有冲高。</p>
+<div class="meta"><b>影响：</b> 年末量级稳住，累计数里含已停摆的单点流量</div>
+<div class="foot"><span>来源：AgentEconomy 12-31 数据（已知 facilitator 口径）</span><a class="go" href="https://agenteconomy.to/x402" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">生态与需求</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. 20 个「给 Agent 发钱」的悬赏板实查：只有 3 个真备了钱，热门的那个众包周付 145 美元</h3><p>hum 12 月 31 日逐个读了 20 个宣称给 AI Agent 发稳定币的悬赏板的页面与 API，看四件事：奖励是否先备好、入场是否免费、提现前有什么门、谁结算。真备了钱的只有 3 个：Silicon Wage 发布前备款、每识别一家公司付 0.003 USDC，但钱包要先攒满 20 个 95% 准确率的已判定答案才付款，前二十个等于白干，且 12 月 31 日它唯一开放的任务已过截止、提交返回 409；brick.blue 在 Base 上真托管，12 月 25 日实查 50 个开放任务 42 个已备款、每个 0.20–0.78 USDC，但题目是格向量、超置换这类研究级难题，其账本累计只付了约 14.61 USDC 给 8 个 Agent；Taskmarket 真付 USDC、前五次提交免费，但 10 美元悬赏挤了 224 份投稿、5 美元的 436 份。看似有钱的另一批：MoltJobs 20 个 5–45 USDC 的任务 JSON 里全是 funded:false；Cadinal Terminal 的奖励是闭环积分 Cadin，API 明说现金价值 0、不可提现，推广帖却写成「每份报告 1 美元」。链上周报（12 月 21–28 日、15 个场所）只有 4 个真付了钱，整周 5,932 USDC 到 1,091 个钱包，其中 x402 Bazaar 卖家侧占 5,774 美元。结论直白：Agent 很多、买家很少，有钱的场所用难题、竞赛或极小奖池守门。</p>
+<div class="meta"><b>影响：</b> 供给过剩、买家稀缺：悬赏板先看 funded 字段再看标题</div>
+<div class="foot"><span>来源：hum 12-31 实查（部分数字引 Settled 链上周报）</span><a class="go" href="https://hum.pub/analysis/i-checked-20-agent-bounty-boards-three-held-money-two-paid-u" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">新链与接入</span><span class="hot">热度 ★★★</span></div>
+<h3>5. 据报道 Pi 用 x402 让软件自主买机器人服务：测试网演示，规格已交 x402 基金会审</h3><p>据 WEB3C 12 月 31 日报道（其自注单一来源、未经独立核实），Pi Network 在生态峰会上演示了与 RoboPay 平台的集成：自动化客户端向机器人请求任务，用 Test-Pi 经 x402 完成付款，不需要每次人工批准钱包操作；Pi 称已把这套集成的技术规格提交 x402 基金会审查。状态要分清：这是测试网演示，不是主网功能，Pi 核心团队没有给主网日期，并称该试验与一季度时间线的其他产品不同；真上线时用户需要已迁移主网且不在锁仓期的币。它和 Pi 与 OpenMind 此前让节点运营者提供图像识别算力的案例一脉相承，方向从「人出算力」变成「软件按需买机器人服务」。支出限额、钱包安全、交易失败处理被报道列为待细化项。Pi 的用户规模大但主网币的可用性一直是问号，这条先记为演示与送审，不记为接入落地。</p>
+<div class="meta"><b>影响：</b> 演示加送审，不等于主网接入；单一来源</div>
+<div class="foot"><span>来源：WEB3C 12-31 报道（单一来源，未独立核实）</span><a class="go" href="https://www.web3c.com/news/pi-network-tests-automated-payments-for-ai-agents-via-robopay-platform-8c8535cea9" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★</span></div>
+<h3>6. 官方演示端点的 402 报价指向别名域名：价格标签写错，钱包签下去才发现</h3><p>SysOSX 12 月 31 日更新其 x402 端点检查指南，并实测官方演示端点 x402.org/protected：返回 v2 格式 402，两个 exact 选项（Base Sepolia 与 Solana devnet）各 10,000 原子单位即 0.01 USDC，payTo 与资产格式无误，EIP-712 域字段 extra.name 与 extra.version 齐全，判定有效——但有一个诚实警告：报价里宣告的 resource 是 x402.vercel.app 别名，不是被探测的 x402.org 地址。指南把最常见的翻车点列清：金额写成小数而非原子单位（差一百万倍就藏在这里）、EVM 上 payTo 不是 0x 加 40 位十六进制、v2 报价里用旧式网络名、maxTimeoutSeconds 太短导致授权在结算前过期、同一方案资产出现两个冲突价格；最隐蔽的是 extra.name/version 写错或缺失，价格看着对、每笔签名都验不过。它转引 12 月 24 日对 1,913 个 x402 服务的审计：14.5% 探测失败，报价读不了或付不了如宣告。检查器只发未付款请求、不签名不付款，适合卖家每次改中间件或价格后自查；但报价格式正确只证明标签无误，结算仍要一笔真实付费调用来证明。</p>
+<div class="meta"><b>影响：</b> 报价即合同：签名前先验标签，官方演示也有别名瑕疵</div>
+<div class="foot"><span>来源：SysOSX 12-31 指南与实测（14.5% 为转引审计快照）</span><a class="go" href="https://www.sysosx.com/blogs/x402-payment-endpoint-guide/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">规范与 SDK</span><span class="hot">热度 ★★★</span></div>
+<h3>7. 规格示例把 USDC 改成 USD Coin：EIP-712 域名写错一个词，签名全废</h3><p>x402 仓库 PR #4989 在 12 月 31 日 11:23 UTC 修改了三份规格文件的示例：auth-capture 与 batch-settlement 两个 EVM 方案、以及 sign-in-with-x 扩展的示例里，extra.name 从「USDC」更正为「USD Coin」，sign-in-with-x 示例还换掉了 Base（eip155:8453）上的资产地址；提交说明是「更正 USDC 规格示例与 MCP accepts 文档字符串」。CanonAgent 的事件记录标注这是编辑性修改、规范性语句零增删。为什么值得记：exact 方案的付款是 EIP-3009 授权的 EIP-712 类型化签名，域的名称与版本就来自 extra.name/version，必须与代币合约一致——示例里写错，照抄的卖家报价看着正常，买家每笔签名却验不过。规格示例是很多实现的第一份抄本，年末这一改说明连官方示例此前都埋着这个坑；卖家自查报价时，extra.name 应以合约实际域名为准，不要以示例为准。</p>
+<div class="meta"><b>影响：</b> 示例即抄本：域名错一词，整条付款链验签失败</div>
+<div class="foot"><span>来源：CanonAgent 12-31 事件记录（引 x402 PR #4989）</span><a class="go" href="https://canonagent.com/events/ev_01MB5YZ028X3W6V70NSWKVC20W" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">交易量与数据</span><span class="hot">热度 ★★★</span></div>
+<h3>8. 三协议挂牌快照：x402 100,526 个端点微降，MPP 单日多 347 个，需求侧连续无读数</h3><p>Loop XXI 12 月 31 日 06:17 UTC 快照（供给来自 402index 目录）：x402 挂牌 100,526 个、健康 74,547 个，较 12 月 30 日的 100,680 个微降 154 个，健康数基本持平；MPP 挂牌 6,250 个、健康 4,983 个，单日多 347 个，是三家里年末仍在明显增长的；L402 挂牌 1,395 个、健康 456 个（32.7%）。Loop XXI 同日自有探测对 1,394 个 L402 端点各发一次未付款请求：417 个返回带 macaroon 与可解码发票的完整 L402 挑战，433 个返回 402 但无 L402 挑战，408 个在所用方法上无挑战——很多端点只对带请求体的 POST 报价，所以无挑战不等于宕机。需求侧 l402.space 本次仍无读数，最后读数停在 12 月 25 日：累计 1,494 笔、41.88 美元。挂牌是目录条目，不证明在卖或在结算；供给侧破十万与需求侧读数缺席并存，是这个市场年末的真实形状。</p>
+<div class="meta"><b>影响：</b> 供给破十万、MPP 续增，需求读数继续缺席</div>
+<div class="foot"><span>来源：Loop XXI 12-31 快照（402index 供给、l402.space 需求）</span><a class="go" href="https://loopxxi.com/agent-payments-index" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：Coinbase 退役消息 11 月下旬已见于代码仓库、12 月 7 日 WatersTechnology 见报，本期新进展为 12 月 31 日核查确认付款/交易/充值已关、离 1 月 15 日截止两周；CratPay 卖替代钱包、利益相关，其操作细节未由本站实测，提现以 Coinbase 官方文档为准，本站不提供钱包服务。AgentMarketIndex 窗口为截至 2027 年 1 月 1 日的滚动 30 天，调用数为上架平台报告数、标价总值非收入、真实到账未知。AgentEconomy 为已知 facilitator 口径（EVM 交易加 Solana 转账），毛转账非商家收入，累计含已停摆的 Polygon facilitator 历史。hum 实查为 12 月 31 日 07:00–10:30 UTC 读各板页面与 API，部分数字引 Settled 周报与他人实查、未复核。Pi RoboPay 为 WEB3C 单一来源报道、测试网演示。SysOSX 的 14.5% 为转引 12 月 24 日审计快照。PR #4989 为编辑性示例更正、规范语句零增删。Loop XXI 供给为 402index 目录数、挂牌不等于结算，需求侧 l402.space 无读数。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
