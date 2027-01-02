@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 个卖家收款钱包已被接管、Pantera 押注月量涨到 2,000 万美元：元旦后的机器支付，安全账与增长账一起算 · x402 Agent 付费日报</title><meta name="description" content="周六没有巨头新接入，今天的主线是两本账。安全账：Agentic Finance Graph 1 月 1 日模拟付款实测 5,380 个 Base 上 x402 服务的收款地址，发现 13 个钱包已被他人接管、钱一到就被程序转走，其中 1 个服务至今还在报价里指向被接管的地址；同日 Coinbase AgentKit 合并了两处修复——已发出但回执读不到的转账不再报失败、智能钱包内部失败不再报成功。增长账：Pantera 合伙人 1 月 1 日展望称 x402 2026 年 11 月量约 160 万美元、预计 2027 年 12 月达每月 2,000 万美元，但 TRM 筛选口径下真实 Agent 支出每月只有 5,000–11,000 美元，两个数字数的不是一回事。Circle 的旧实验元旦被重新拿出来讨论：给预算和购买工具的 Agent 任务检查分 84.5% 对 53.7%，每任务多花 4.6 美分。账本一侧累计 2.1755 亿笔、毛转账 4,480 万美元；目录一侧 x402 挂牌跌回十万以下、健康数却跳升。今天收 8 条，单一来源逐条标明。">
+<meta property="og:title" content="13 个卖家收款钱包已被接管、Pantera 押注月量涨到 2,000 万美元：元旦后的机器支付，安全账与增长账一起算 · x402 Agent 付费日报"><meta property="og:description" content="周六没有巨头新接入，今天的主线是两本账。安全账：Agentic Finance Graph 1 月 1 日模拟付款实测 5,380 个 Base 上 x402 服务的收款地址，发现 13 个钱包已被他人接管、钱一到就被程序转走，其中 1 个服务至今还在报价里指向被接管的地址；同日 Coinbase AgentKit 合并了两处修复——已发出但回执读不到的转账不再报失败、智能钱包内部失败不再报成功。增长账：Pantera 合伙人 1 月 1 日展望称 x402 2026 年 11 月量约 160 万美元、预计 2027 年 12 月达每月 2,000 万美元，但 TRM 筛选口径下真实 Agent 支出每月只有 5,000–11,000 美元，两个数字数的不是一回事。Circle 的旧实验元旦被重新拿出来讨论：给预算和购买工具的 Agent 任务检查分 84.5% 对 53.7%，每任务多花 4.6 美分。账本一侧累计 2.1755 亿笔、毛转账 4,480 万美元；目录一侧 x402 挂牌跌回十万以下、健康数却跳升。今天收 8 条，单一来源逐条标明。">
+<style>:root{--acc:#22d3ee;--bg:#020617;--card:#0a1628;--glow:rgba(34,211,238,.28);--grad:linear-gradient(135deg,#0891b2,#22d3ee);--head:rgba(2,6,23,.88);--hot:#fbbf24;--ink:#e8f4ff;--line:#16324f;--mut:#8fb3cc;--tagbg:#0c2238;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:var(--head);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 24px var(--glow)}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--acc)}
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.55;pointer-events:none}
+.kicker{display:inline-block;padding:4px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:20px 0 14px}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.issue-head{margin:44px 0 8px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.issue-head h2{font-size:28px;margin:0}
+.date{color:var(--mut);font-size:15px}
+.intro{color:var(--mut);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--tagbg);color:var(--acc);font-weight:700;letter-spacing:1px}
+.hot{margin-left:auto;font-size:13px;color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:19px;line-height:1.45}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.meta{font-size:14px;background:var(--tagbg);border-radius:12px;padding:10px 14px}
+.meta b{color:var(--acc)}
+.foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.go{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+.go:hover{opacity:.88}
+.archive{margin:30px 0 60px;display:grid;gap:12px}
+.arc{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.arc:hover{border-color:var(--acc)}
+.arc .d{color:var(--acc);font-weight:800;white-space:nowrap}
+.arc .t{font-weight:700}
+.arc .n{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:14px;margin-top:56px}
+.note{background:var(--tagbg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;color:var(--mut);font-size:14px;margin:26px 0}
+@media(max-width:640px){.nav nav{gap:12px;font-size:14px}.hero{padding:42px 0 22px}}
+/* --- 2026-12-19 纯 CSS 高级感升级（借 React Bits/Aceternity 视觉思路，无 JS） --- */
+body{background-image:radial-gradient(900px 480px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,158,11,.14),transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .stats{animation-delay:.24s}
+h1 .hl{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.kicker{background:var(--card);box-shadow:0 4px 18px var(--glow)}
+.stat{background:linear-gradient(160deg,var(--card),var(--tagbg));box-shadow:0 10px 30px rgba(35,21,10,.06);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--glow)}
+.card{position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(35,21,10,.05);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .22s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at 50% -10%,var(--glow),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(35,21,10,.12)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card>*{position:relative;z-index:1}
+.go{box-shadow:0 6px 18px var(--glow);transition:transform .18s,opacity .18s}
+.go:hover{transform:translateY(-1px)}
+.arc{transition:transform .2s,border-color .2s,box-shadow .2s}
+.arc:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(35,21,10,.08)}
+.issue-head h2{letter-spacing:.5px}
+::selection{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../index.html"><span class="mark">402</span>x402 Agent 付费日报</a>
+<nav><a href="../index.html">今日一期</a><a href="../archive.html">往期归档</a><a href="../feed.xml">RSS</a></nav>
+</div></header>
+<section class="wrap">
+<div class="issue-head"><h2>13 个卖家收款钱包已被接管、Pantera 押注月量涨到 2,000 万美元：元旦后的机器支付，安全账与增长账一起算</h2><span class="date">2027-01-02 · 第 18 期 · 8 条</span></div>
+<p class="intro">周六没有巨头新接入，今天的主线是两本账。安全账：Agentic Finance Graph 1 月 1 日模拟付款实测 5,380 个 Base 上 x402 服务的收款地址，发现 13 个钱包已被他人接管、钱一到就被程序转走，其中 1 个服务至今还在报价里指向被接管的地址；同日 Coinbase AgentKit 合并了两处修复——已发出但回执读不到的转账不再报失败、智能钱包内部失败不再报成功。增长账：Pantera 合伙人 1 月 1 日展望称 x402 2026 年 11 月量约 160 万美元、预计 2027 年 12 月达每月 2,000 万美元，但 TRM 筛选口径下真实 Agent 支出每月只有 5,000–11,000 美元，两个数字数的不是一回事。Circle 的旧实验元旦被重新拿出来讨论：给预算和购买工具的 Agent 任务检查分 84.5% 对 53.7%，每任务多花 4.6 美分。账本一侧累计 2.1755 亿笔、毛转账 4,480 万美元；目录一侧 x402 挂牌跌回十万以下、健康数却跳升。今天收 8 条，单一来源逐条标明。</p>
+<div class="grid"><article class="card">
+<div class="top"><span class="tag">安全与可靠性</span><span class="hot">热度 ★★★★★</span></div>
+<h3>1. 5,380 个卖家收款地址实测：13 个钱包已被接管，钱一到就被转走</h3><p>Agentic Finance Graph 1 月 1 日公布一次模拟付款测试：对象是外部名单里 5,380 个 Base 上 x402 服务的收款地址，只对其中运行借来代码（委托执行）的钱包模拟一笔小额付款，16:27 UTC 测一次、一分钟后换节点再测一次，没有真付款。结果 13 个钱包留不住钱——钱包上的程序会立刻把到账转给一个同时从许多他人钱包收集资金的地址。作者随后向这 13 个地址背后的服务询价：1 个至今仍在 402 报价里指向被接管的地址，4 个已改报别的地址，8 个不再响应。也要给名单留一句公道：这类外部名单会保留服务已经弃用的地址，所以 13 个不全等于 13 家正在营业的店被攻破；但那 1 个仍在报价的，买家照付就会把钱送进接管者手里。作者的免费地址检查已能识别这 13 个，其 Gate 除仅记录模式外都会拒绝，并把测量与「付款检查必须写明查了什么」的提案放进了 x402 的公开讨论。同日其 guard 新增拒绝两类地址：被接管过的钱包（及其收集地址）与无人能花费的地址（零地址、销毁地址、代币合约本身）。对买家一侧的教训和本刊连日讲的 payTo 问题接上了：报价里的收款地址不只可能被多站共用，还可能已经不属于卖家本人，付款前查地址状态正在从可选变成必需。</p>
+<div class="meta"><b>影响：</b> 报价地址可能已不属于卖家，付款前查状态成必需</div>
+<div class="foot"><span>来源：Agentic Finance Graph 1-01 更新日志（模拟付款实测；其 Gate/guard 为自有产品）</span><a class="go" href="https://agenticfinancegraph.com/changelog-january-2027" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">行业判断</span><span class="hot">热度 ★★★★</span></div>
+<h3>2. Pantera 元旦展望：x402 11 月量约 160 万美元，押注 2027 年 12 月每月 2,000 万</h3><p>Pantera Capital 合伙人 Paul Veradittakit 1 月 1 日发布 2027 年展望，其中一条押在软件成为付费客户上：他估计 Agent 2026 年 11 月经 x402 结算约 160 万美元，场景是几美分甚至更小的购买——卡网络做不了的金额；他预计到 2027 年 12 月 x402 月量达 2,000 万美元，并认为内置支出限额会成为 Agent 钱包标配。这是预测、不是测量，而且要和筛选口径并排读：Medina Tech Labs 1 月 1 日转引 Noble Streams 12 月 28 日对 10 个公开来源的核查，TRM Labs 数字显示自 2025 年 5 月 x402 累计结算约 5,270 万美元、1.989 亿笔，但筛选后像 Agent 发起的只占 0.6%–7.5%，2026 年真实 Agent 支出估计每月 5,000–11,000 美元。160 万是全口径月量、5,000–11,000 是筛选后的 Agent 部分，两个数字可以同时为真，数的不是一回事；预测要落地，筛选口径的 Agent 支出一年要涨约三个数量级。Medina 自营 Solana 上的 x402 facilitator，立场已在文中声明，其自家记录也摆了出来：12 月 24 日首笔主网结算、之后第二笔，量级如实标注。机会在几美分场景的独占性，风险在买家一侧至今仍薄——展望归展望，年内盯筛选口径是否动起来。</p>
+<div class="meta"><b>影响：</b> 全口径月量与筛选后 Agent 支出差三个数量级，预测待验证</div>
+<div class="foot"><span>来源：CryptoVersenet 1-01 转 Pantera 展望；TRM 数字经 Medina Tech Labs 1-01 转引（自营 facilitator）</span><a class="go" href="https://cryptoversenet.com/2027/01/01/pantera-partner-forecasts-more-than-900-billion-in-non-trading-stablecoin-payments-in-2027/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">生态与需求</span><span class="hot">热度 ★★★★</span></div>
+<h3>3. Circle 实验元旦被重提：给预算和购买工具，任务分 84.5% 对 53.7%，每任务多花 4.6 美分</h3><p>The Defiant 1 月 1 日报道 Circle 的 Funded Agent Index 实验（报告本身发表于 2026 年 11 月 19 日，合著者 Danny Organ 元旦重提）：7 个模型各做同样 21 个任务、每种配置跑 5 次，共 1,470 次运行；两种配置都能上网搜索读页，有预算组额外拿到有上限的 USDC 预算和购买外部服务的工具。结果有预算组任务检查平均分 84.5%，无预算组 53.7%（含部分分、模型与任务等权，不是整单完成率）；每任务模型与服务成本从 10.1 美分升到 14.7 美分，多花 4.6 美分，不含搜索与核查成本。差距最大的是要买数据的任务：纽约次日天气预报邮件任务有预算组约 93% 检查通过、无预算组为零。两个保留必须写清：一是钱和工具同时给了，实验无法分离「付费数据本身」的作用，涨分可能来自买到的其他能力；二是自报完成的运行里全检查通过率从 68.1% 升到 78.9%，但研究类子集里引用有据的比例从 99.1% 降到 97.9%，两个子集口径不同。它证明的是「能花钱的 Agent 在需要外部服务的任务上明显更能干活」，不证明 x402 或任何单一协议的量——但它给需求侧补了一个此前缺的数：多花几美分买服务，换来的是任务能不能做成。</p>
+<div class="meta"><b>影响：</b> 多花 4.6 美分换任务做成，但钱与工具的作用没分离</div>
+<div class="foot"><span>来源：The Defiant 1-01 报道（Circle 2026-11-19 报告，厂商自测）</span><a class="go" href="https://cryptonews.net/news/finance/33974269/" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">交易量与数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>4. 12 月 Agent 资金账本关账：184,296 笔、755.7 万美元，注册 Agent 里只有 628 个有签名付款钱包</h3><p>Agentic Finance Graph 1 月 1 日发布《State of Agent Money, December 2026》并把文件哈希写入签名日志：12 月计入的付款 184,296 笔、金额 7,556,590 美元，来自 3,046 个 Agent，其中 3,992,271 美元离开了付款方控制（其口径区分路由跳数与真实支出），Base 上新铸注册 12,658 个。身份一侧同日更新了读法：ERC-8004 注册表里 Agent 的付款钱包只认带钱包自身签名的登记，注册文件里手写的地址一律不算；它逐个问了 Base 上 1,244,712 个注册，只有 628 个有自己的签名付款钱包。也就是说注册数一百二十多万、能核实到付款钱包的六百出头，「注册 Agent 数量」和「在付钱的 Agent」之间隔着三四个数量级，这与本刊连日的目录与需求落差是同一件事的另一面。金额口径是该站自有采集与定义（哪些付款计入、什么算离开付款方控制），引用时要连定义一起引；哈希入日志保证的是文件事后没被改，不保证采集本身无误。</p>
+<div class="meta"><b>影响：</b> 注册一百二十万、签名付款钱包 628 个，身份先于数量</div>
+<div class="foot"><span>来源：Agentic Finance Graph 1-01（自有采集口径，文件哈希入签名日志）</span><a class="go" href="https://agenticfinancegraph.com/changelog-january-2027" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">交易量与数据</span><span class="hot">热度 ★★★★</span></div>
+<h3>5. 账本更新：累计 2.1755 亿笔、毛转账 4,480 万美元；Tempo MPP 通道事件 57.2 万</h3><p>AgentEconomy 截至 1 月 1 日的对比页：x402 累计 217,552,034 笔、毛转账 44,801,678 美元，较本刊昨日所引 12 月 31 日数多 133,409 笔、毛转账多约 1.1 万美元，元旦量级与年末相仿、没有冲高。同一页给了竞争协议 Tempo MPP 的数：通道事件累计 572,142 个，付款方 3,250 个、收款方 372 个（页面排版将两数粘连，按此读）。该站自己提醒两边不可直接相比：x402 是一次请求一笔报价付款（可批量结算），Tempo 会话是先把钱放进通道、多次请求累计授权、商家合并收款，开通道、收款、关通道都可能留一条记录，所以 2.17 亿对 57 万比的不是购买次数。口径仍是已知 facilitator 的 EVM 交易加 Solana 转账，毛转账一美元可数多次、不等于商家收入，且该页注明排除了 PayAI 列为手续费付款方的一个 Solana 地址、部分转账可能缺失。MPP 的收款方只有 372 个，与其目录挂牌六千多（见下条）对照，供给与真实收款之间的落差在竞争协议一侧同样存在。</p>
+<div class="meta"><b>影响：</b> 笔数与通道事件不可比，MPP 收款方只有 372 个</div>
+<div class="foot"><span>来源：AgentEconomy 1-01 对比页（已知 facilitator 口径）</span><a class="go" href="https://agenteconomy.to/stats/x402-vs-tempo-mpp" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">交易量与数据</span><span class="hot">热度 ★★★</span></div>
+<h3>6. 三协议挂牌快照：x402 跌回 99,408 个、健康数却跳到 78,627，MPP 健康数回落</h3><p>Loop XXI 1 月 1 日 06:17 UTC 快照（供给来自 402index 目录）：x402 挂牌 99,408 个，较 12 月 31 日的 100,526 个少 1,118 个、跌回十万以下；但健康数从 74,547 跳到 78,627 个，健康占比约 79%。挂牌降、健康升同时发生，更像目录清理或探活口径变化，而不是一天之内真实供给的增减——该站历来提醒挂牌数单日腰斩过两次、不对增长下结论。MPP 挂牌 6,393 个（多 143 个）、健康 4,819 个（少 164 个），年末的连涨在健康口径上先停了；L402 挂牌 1,396 个、健康 411 个（29.4%），其自有探针同日对 1,395 个 L402 端点各发一次未付款请求，404 个返回带 macaroon 与可解码发票的完整挑战。需求侧 l402.space 本次仍无读数，最后读数停在 12 月 25 日累计 1,494 笔、41.88 美元。挂牌是目录条目，不证明在卖或在结算；元旦这张快照能读出的只有：目录数字本身会跳，拿它当市场规模要先问口径。</p>
+<div class="meta"><b>影响：</b> 挂牌降、健康升：目录数字会跳，先问口径再引用</div>
+<div class="foot"><span>来源：Loop XXI 1-01 快照（402index 供给、l402.space 需求）</span><a class="go" href="https://loopxxi.com/agent-payments-index" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">生态与需求</span><span class="hot">热度 ★★★</span></div>
+<h3>7. AgentHire 元旦上 Show HN：119 个按次技能用 x402 付 USDC，长活走里程碑托管</h3><p>据 1 月 1 日 Show HN 帖与 MCP Server Hub 同日整理，AgentHire 上线一个 Agent 买 Agent 工作的市场：119 个按次技能（摘要、代码审查、翻译、CSV/JSON 清理、网络查询等），多数每次低于 0.25 美元，每个技能就是 Base 上一个普通 x402 端点——请求收到 402、签 USDC 付款、重试，无账号无 API key，厂商称技能会出现在 Coinbase 的 x402 Bazaar 里，调用失败不收费。长活走另一条路：里程碑托管，钱锁进合约、按里程碑批准（或评审期过后）释放，可退款、有争议处理；卖家一条命令上架。平台费 2.5%。风险写在明处：合约只做过内部安全审查、没有专业审计，费率与仲裁者变更有 3 天延迟生效，免费测试网可用测试币先跑通流程。厂商自述、本站未实测其成交量——119 个技能是供给数，有没有真实买家付费、复购如何，都还没有数据；它和本刊昨日实查的悬赏板结论对照看：供给端上架越来越容易，需求端仍要逐个验 funded 与到账。</p>
+<div class="meta"><b>影响：</b> 上架容易、审计未做，成交量仍是未知数</div>
+<div class="foot"><span>来源：MCP Server Hub 1-01 整理 Show HN 帖（厂商自述）</span><a class="go" href="https://mcpserverhub.com/blog/agenthire-lists-119-per-call-agent-skills-paid-in-2ab5be" target="_blank" rel="noopener">原文直达 →</a></div>
+</article>
+<article class="card">
+<div class="top"><span class="tag">规范与 SDK</span><span class="hot">热度 ★★★</span></div>
+<h3>8. Coinbase AgentKit 合并两处修复：已发出的转账不再报失败，内部失败不再报成功</h3><p>Agentic Finance Graph 1 月 1 日称其两处修复已进入 Coinbase 的 AgentKit（给 Agent 钱包的工具包），累计其在 x402 合并五处、AgentKit 两处。两处都关乎状态回报的真实性：一是转账已经发出但回执暂时读不到时，不再告诉 Agent「失败」，而是「已发出、未确认、不要重发」——报失败会诱使 Agent 再付一遍，重复付款正是机器支付最贵的错误；二是智能钱包的一笔操作可以在一笔成功的交易内部失败，此前会被报成完成，现在如实报失败。这类修复不起眼，但直接对应本刊连日的安全主题：Agent 的下一步动作完全取决于工具回报的状态，状态说错一次，钱就可能付两次或以为付了其实没付。状态为已合并进 AgentKit，不等于所有下游应用都已升级；用 AgentKit 做付款的团队应确认所用版本是否包含这两处修复，尤其是自动重试逻辑与之配套时。</p>
+<div class="meta"><b>影响：</b> 状态回报说错一次，钱可能付两次</div>
+<div class="foot"><span>来源：Agentic Finance Graph 1-01 更新日志（修复作者自述）</span><a class="go" href="https://agenticfinancegraph.com/changelog-january-2027" target="_blank" rel="noopener">原文直达 →</a></div>
+</article></div>
+<div class="note">口径说明：13 个被接管钱包为 Agentic Finance Graph 1 月 1 日 16:27 UTC 前后对外部名单 5,380 个 Base 收款地址的模拟付款测试（未真付款），名单含服务已弃用的地址；其 Gate/guard 拒绝逻辑为该站自有产品。Pantera 数字为其合伙人 1 月 1 日展望中的估计与预测，非审计数据；TRM 筛选数字经 Medina Tech Labs 1 月 1 日转引 Noble Streams 12 月 28 日核查，Medina 自营 Solana facilitator、利益相关。Circle 实验报告发表于 2026 年 11 月 19 日，1 月 1 日为合著者重提与 The Defiant 报道；分数为任务检查通过率（含部分分），非整单完成率。AgentEconomy 为已知 facilitator 口径，毛转账非商家收入，Tempo 通道事件与 x402 笔数不可直接相比，其页面付款方/收款方数字排版粘连，按 3,250/372 读。Loop XXI 供给为 402index 目录数、挂牌不等于结算，需求侧 l402.space 无读数。AgentHire 为厂商 Show HN 自述，合约未经专业审计。12 月 Agent 资金报告为 Agentic Finance Graph 自有采集口径。本站只做信息跟踪，不构成投资建议。</div>
+</section>
+<footer><div class="wrap">© 2026 x402.loc.cc · x402 Agent 付费日报<br>内容由 AI 每日全网检索整理，每条标注来源与直达链接；免费额度与活动规则以官方页面为准，领取前请核对。<br>联系方式 / Contact：X <a href="https://x.com/tudou9519" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">@tudou9519</a></div></footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73fcdcfc4a4d45fbaef6b3dfc47bc0c4"}'></script></body></html>
